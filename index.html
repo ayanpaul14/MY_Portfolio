@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ayan Paul — Portfolio</title>
+<title>Ayan Paul — Full-Stack Developer & AI/ML Engineer</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
@@ -150,14 +150,15 @@ nav{
 .stat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--accent);display:block;line-height:1;}
 .stat-label{font-size:.57rem;text-transform:uppercase;letter-spacing:.18em;color:var(--dim);font-family:'JetBrains Mono',monospace;}
 .tech-stack{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;width:100%;opacity:0;animation:rise .6s 1.6s forwards;}
-.tech-pill{font-size:.57rem;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;padding:.28rem .7rem;border:1px solid var(--border);color:var(--dim);transition:border-color .2s,color .2s;}
-.tech-pill:hover{border-color:var(--accent);color:var(--accent);}
+.tech-pill{display:inline-flex;align-items:center;gap:.42rem;font-size:.58rem;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;padding:.32rem .75rem;border:1px solid var(--border);color:var(--dim);background:rgba(8,10,22,.7);border-radius:4px;transition:border-color .2s,color .2s,transform .2s,background .2s;}
+.tech-pill:hover{border-color:var(--accent);color:var(--white);transform:translateY(-2px);background:rgba(108,99,255,.14);}
+.tech-icon{width:15px;height:15px;object-fit:contain;flex-shrink:0;}
 @keyframes rise{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
 .mq{background:linear-gradient(90deg,var(--accent),var(--cyan),var(--green),var(--orange),var(--accent));background-size:400% 100%;animation:mqs 6s linear infinite;padding:.55rem 0;overflow:hidden;white-space:nowrap;}
 @keyframes mqs{0%{background-position:0%}100%{background-position:400%}}
-.mq-track{display:inline-block;animation:mqr 24s linear infinite;}
-.mq-track span{font-family:'Bebas Neue',sans-serif;font-size:.8rem;letter-spacing:.18em;color:rgba(0,0,0,.7);padding:0 2rem;}
-.mq-track span::before{content:'★ ';}
+.mq-track{display:inline-block;animation:mqr 28s linear infinite;}
+.mq-track span{display:inline-flex;align-items:center;gap:.5rem;font-family:'Bebas Neue',sans-serif;font-size:.88rem;letter-spacing:.18em;color:rgba(0,0,0,.85);padding:0 1.8rem;}
+.mq-icon{width:16px;height:16px;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));}
 @keyframes mqr{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
 section{padding:6rem 3.5rem;}
 .sh{display:flex;align-items:center;gap:1.5rem;margin-bottom:3.5rem;}
@@ -202,7 +203,7 @@ section{padding:6rem 3.5rem;}
 .exp-period{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--dim);letter-spacing:.1em;margin-bottom:.95rem;}
 .exp-desc{font-size:.84rem;line-height:1.88;color:var(--dim);font-weight:300;margin-bottom:.9rem;}
 .exp-tags{display:flex;flex-wrap:wrap;gap:.38rem;}
-.exp-tag{font-size:.57rem;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;padding:.22rem .58rem;border:1px solid var(--border);color:var(--dim);}
+.exp-tag{display:inline-flex;align-items:center;gap:.38rem;font-size:.57rem;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;padding:.24rem .6rem;border:1px solid var(--border);color:var(--dim);background:rgba(8,10,22,.5);border-radius:3px;}
 .skills{background:rgba(6,7,16,.8);}
 .sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
 .sk-card{background:rgba(4,5,10,.95);padding:2rem 1.8rem;position:relative;overflow:hidden;transition:background .25s;}
@@ -211,8 +212,9 @@ section{padding:6rem 3.5rem;}
 .sk-card:hover{background:rgba(8,10,22,.9);}
 .sk-ico{font-size:1.55rem;margin-bottom:1rem;display:block;}
 .sk-name{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--white);margin-bottom:.8rem;letter-spacing:.06em;}
-.sk-tags{display:flex;flex-wrap:wrap;gap:.33rem;}
-.sk-tag{font-size:.57rem;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;padding:.22rem .5rem;border:1px solid var(--border);color:var(--dim);}
+.sk-tags{display:flex;flex-wrap:wrap;gap:.38rem;}
+.sk-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.57rem;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;padding:.28rem .6rem;border:1px solid var(--border);color:var(--dim);background:rgba(6,8,18,.8);border-radius:4px;transition:all .2s;}
+.sk-tag:hover{border-color:var(--accent);color:var(--white);background:rgba(108,99,255,.14);transform:translateY(-1px);}
 .projects{background:rgba(4,5,10,.88);}
 .pj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
 .pj-card{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:4px;background:rgba(8,10,22,.95);cursor:none;transition:border-color .35s ease,transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;}
@@ -234,8 +236,8 @@ section{padding:6rem 3.5rem;}
 .pj-stack{font-family:'JetBrains Mono',monospace;font-size:.57rem;color:var(--cyan);letter-spacing:.1em;}
 .pj-desc{font-size:.8rem;line-height:1.8;color:var(--dim);font-weight:300;}
 .pj-tags{display:flex;flex-wrap:wrap;gap:5px;}
-.pj-tag{font-size:.55rem;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;padding:.22rem .58rem;border:1px solid var(--border);color:var(--dim);transition:border-color .2s,color .2s;}
-.pj-card:hover .pj-tag{border-color:rgba(108,99,255,.25);}
+.pj-tag{display:inline-flex;align-items:center;gap:.38rem;font-size:.55rem;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;padding:.24rem .58rem;border:1px solid var(--border);color:var(--dim);background:rgba(8,10,22,.6);border-radius:3px;transition:border-color .2s,color .2s,background .2s;}
+.pj-card:hover .pj-tag{border-color:rgba(108,99,255,.35);color:var(--white);background:rgba(108,99,255,.08);}
 .pj-actions{display:flex;gap:14px;align-items:center;margin-top:4px;}
 .pl{display:inline-flex;align-items:center;gap:.4rem;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--white);text-decoration:none;font-weight:600;font-family:'Space Grotesk',sans-serif;transition:color .2s;}
 .pl::after{content:'↗';transition:transform .2s;}
@@ -379,9 +381,10 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
       <span class="nl c1" id="nl1">HI I'M</span>
       <span class="nl c2" id="nl2">AYAN PAUL</span>
     </h1>
-    <p class="hero-desc">Bridging the gap between robust <strong>backend architecture</strong> and <strong>pixel-perfect frontend</strong> design. As a <strong>MERN Stack developer</strong> with a passion for <strong>AI/ML integration</strong>, I build secure, data-driven applications that solve real-world problems.</p>
+    <p class="hero-desc">Final-year <strong>CSE (AI &amp; ML)</strong> student specializing in <strong>Full-Stack MERN Development</strong>, <strong>LLM-Integrated Web Applications</strong>, and <strong>Applied Machine Learning</strong>. Building production-grade web applications, REST/JWT-secured backends, and deploying AI models end-to-end.</p>
     <div class="hero-cta">
       <a href="#contact" class="btn btn-fill">Let's Connect ↗</a>
+      <a href="Ayan_Paul_Resume.pdf" target="_blank" download="Ayan_Paul_Resume.pdf" class="btn btn-out" style="border-color:var(--accent);color:var(--white);background:rgba(108,99,255,.1);">Resume ⤓</a>
       <a href="#projects" class="btn btn-out">View Work</a>
     </div>
     <div class="scroll-hint"><span class="sh-line"></span>Scroll to explore</div>
@@ -393,20 +396,46 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
       </div>
     </div>
     <div class="stats-grid">
-      <div class="stat"><span class="stat-num">150+</span><span class="stat-label">DSA Solved on Leetcode</span></div>
-      <div class="stat"><span class="stat-num">3+</span><span class="stat-label">LIVE Projects</span></div>
-      <div class="stat"><span class="stat-num">MERN</span><span class="stat-label">STACK</span></div>
+      <div class="stat"><span class="stat-num">150+</span><span class="stat-label">DSA Solved (LeetCode)</span></div>
+      <div class="stat"><span class="stat-num">8.32</span><span class="stat-label">CGPA (Brainware Univ)</span></div>
+      <div class="stat"><span class="stat-num">MERN+AI</span><span class="stat-label">TECH STACK</span></div>
     </div>
     <div class="tech-stack">
-      <span class="tech-pill">React</span><span class="tech-pill">Node.js</span><span class="tech-pill">TypeScript</span><span class="tech-pill">MongoDB</span><span class="tech-pill">Express.js</span><span class="tech-pill">Tailwind</span><span class="tech-pill">GitHub</span><span class="tech-pill">Figma</span>
+      <span class="tech-pill"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
+      <span class="tech-pill"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
+      <span class="tech-pill"><img src="https://cdn.simpleicons.org/express/ffffff" class="tech-icon" alt="Express">Express.js</span>
+      <span class="tech-pill"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB</span>
+      <span class="tech-pill"><img src="https://cdn.simpleicons.org/python/3776ab" class="tech-icon" alt="Python">Python</span>
+      <span class="tech-pill"><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" class="tech-icon" alt="PyTorch">PyTorch</span>
+      <span class="tech-pill"><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" class="tech-icon" alt="Tailwind">Tailwind CSS</span>
+      <span class="tech-pill"><img src="https://cdn.simpleicons.org/github/ffffff" class="tech-icon" alt="GitHub">GitHub</span>
     </div>
   </div>
 </section>
 
 <div class="mq" style="position:relative;z-index:2;">
   <div class="mq-track">
-    <span>React</span><span>Node.js</span><span>TypeScript</span><span>MongoDB</span><span>Express.js</span><span>Tailwind</span><span>GitHub</span><span>Figma</span><span>Python</span>
-    <span>React</span><span>Node.js</span><span>TypeScript</span><span>MongoDB</span><span>Express.js</span><span>Tailwind</span><span>GitHub</span><span>Figma</span><span>Python</span>
+    <span><img src="https://cdn.simpleicons.org/react/61dafb" class="mq-icon" alt="React">React.js</span>
+    <span><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="mq-icon" alt="Node.js">Node.js</span>
+    <span><img src="https://cdn.simpleicons.org/express/ffffff" class="mq-icon" alt="Express">Express.js</span>
+    <span><img src="https://cdn.simpleicons.org/mongodb/47a248" class="mq-icon" alt="MongoDB">MongoDB</span>
+    <span><img src="https://cdn.simpleicons.org/python/3776ab" class="mq-icon" alt="Python">Python</span>
+    <span><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" class="mq-icon" alt="PyTorch">PyTorch</span>
+    <span><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" class="mq-icon" alt="Tailwind">Tailwind CSS</span>
+    <span><img src="https://cdn.simpleicons.org/vite/646cff" class="mq-icon" alt="Vite">Vite</span>
+    <span><img src="https://cdn.simpleicons.org/flask/ffffff" class="mq-icon" alt="Flask">Flask</span>
+    <span><img src="https://cdn.simpleicons.org/github/ffffff" class="mq-icon" alt="GitHub">Git/GitHub</span>
+
+    <span><img src="https://cdn.simpleicons.org/react/61dafb" class="mq-icon" alt="React">React.js</span>
+    <span><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="mq-icon" alt="Node.js">Node.js</span>
+    <span><img src="https://cdn.simpleicons.org/express/ffffff" class="mq-icon" alt="Express">Express.js</span>
+    <span><img src="https://cdn.simpleicons.org/mongodb/47a248" class="mq-icon" alt="MongoDB">MongoDB</span>
+    <span><img src="https://cdn.simpleicons.org/python/3776ab" class="mq-icon" alt="Python">Python</span>
+    <span><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" class="mq-icon" alt="PyTorch">PyTorch</span>
+    <span><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" class="mq-icon" alt="Tailwind">Tailwind CSS</span>
+    <span><img src="https://cdn.simpleicons.org/vite/646cff" class="mq-icon" alt="Vite">Vite</span>
+    <span><img src="https://cdn.simpleicons.org/flask/ffffff" class="mq-icon" alt="Flask">Flask</span>
+    <span><img src="https://cdn.simpleicons.org/github/ffffff" class="mq-icon" alt="GitHub">Git/GitHub</span>
   </div>
 </div>
 
@@ -419,18 +448,19 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
   </div>
   <div class="about-wrap">
     <div class="about-bio fi">
-      <p>I'm a <strong>full-stack developer</strong> specializing in the <strong>MERN stack</strong> and <strong>AI-driven applications</strong>. My journey is fueled by a passion for building practical, scalable products that solve real-world problems—taking ideas from initial concept all the way to production-ready deployment.</p>
-      <p>I think in <strong>systems</strong>: before writing a single line of code, I focus on architecture and clean UI/UX. With a strong foundation in <strong>Data Structures & Algorithms</strong> and over <strong>150+ problems solved on LeetCode</strong>, I prioritize logical thinking and coding efficiency in every project.</p>
-      <p>Outside of code, I'm currently pursuing my <strong>B.Tech in CSE (AI & ML)</strong> at <strong>Brainware University</strong>. I don't just learn new technologies; I apply them to build live, tested tools like <strong>SubTrack</strong> and <strong>NotMon AI</strong>.</p>
+      <p>I'm a <strong>final-year Computer Science and Engineering student</strong> specializing in <strong>AI &amp; Machine Learning</strong> at <strong>Brainware University</strong> (CGPA: 8.32/10.0). My technical expertise spans <strong>Full-Stack MERN Development</strong>, <strong>LLM-Integrated Web Applications</strong>, and <strong>Applied Machine Learning</strong>.</p>
+      <p>I build production-grade web applications with a focus on system architecture, clean UX, REST/JWT security, and efficient data pipelines. With over <strong>150+ problems solved on LeetCode</strong>, I bring rigorous algorithmic problem solving and optimization to every project.</p>
+      <p>From building full-stack AI interview scoring platforms (<strong>MockMentor AI</strong>) to deploying computer vision inference pipelines (<strong>WasteAI</strong>), secure voting systems (<strong>SecureVote</strong>), and live subscription managers (<strong>SubTrack</strong>), I take ideas from concept to deployment.</p>
     </div>
     <div class="info-table fi">
       <div class="info-row"><span class="info-k">Name</span><span class="info-v">Ayan Paul</span></div>
-      <div class="info-row"><span class="info-k">Location</span><span class="info-v">Greater Kolkata Area, India</span></div>
-      <div class="info-row"><span class="info-k">University</span><span class="info-v">Brainware University</span></div>
-      <div class="info-row"><span class="info-k">Degree</span><span class="info-v">B.Tech CSE (AI &amp; ML) — 2027</span></div>
+      <div class="info-row"><span class="info-k">Location</span><span class="info-v">Tribeni, West Bengal, India</span></div>
+      <div class="info-row"><span class="info-k">University</span><span class="info-v">Brainware University, Kolkata</span></div>
+      <div class="info-row"><span class="info-k">Degree</span><span class="info-v">B.Tech CSE (AI &amp; ML) — Aug 2023 – Jul 2027</span></div>
+      <div class="info-row"><span class="info-k">CGPA</span><span class="info-v">8.32 / 10.0</span></div>
       <div class="info-row"><span class="info-k">Email</span><span class="info-v">ayanpaul626@gmail.com</span></div>
-      <div class="info-row"><span class="info-k">Freelance</span><span class="info-v">Available</span></div>
-      <div class="info-row"><span class="info-k">Status</span><span class="info-v gr">● Open to Work</span></div>
+      <div class="info-row"><span class="info-k">Status</span><span class="info-v gr">● Open to Work / Internships</span></div>
+      <div class="info-row" style="background:rgba(108,99,255,.08);"><span class="info-k">Resume</span><span class="info-v"><a href="Ayan_Paul_Resume.pdf" target="_blank" download="Ayan_Paul_Resume.pdf" style="color:var(--accent);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:4px;">Download PDF <span style="font-size:14px;">⤓</span></a></span></div>
     </div>
   </div>
 </section>
@@ -440,36 +470,41 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
   <div class="edu-grid">
     <div class="edu-card fi">
       <div class="edu-icon">🎓</div>
-      <div class="edu-deg">B.Tech — Computer Science & Engineering (AI &amp; ML)</div>
+      <div class="edu-deg">B.Tech — Computer Science &amp; Engineering (AI &amp; ML)</div>
       <div class="edu-sch">Brainware University, Kolkata</div>
-      <div class="edu-meta"><span class="etag">2023 — 2027</span><span class="etag hl">CSE (AI &amp; ML)</span></div>
-      <div class="edu-desc">Focused on Data Structures & Algorithms, OS, DBMS, AI/ML and Web Technologies. Built live production projects and solved 150+ DSA problems on LeetCode.</div>
+      <div class="edu-meta"><span class="etag">Aug 2023 — Jul 2027</span><span class="etag hl">CGPA: 8.32 / 10.0</span></div>
+      <div class="edu-desc">Specializing in AI & Machine Learning. Coursework: Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks, Object-Oriented Programming, System Design, Generative AI.</div>
     </div>
     <div class="edu-card fi">
       <div class="edu-icon">📚</div>
-      <div class="edu-deg">Higher Secondary — Class XII</div>
-      <div class="edu-sch">Bagati Ramgopal Ghosh High School, Mogra</div>
-      <div class="edu-meta"><span class="etag">2021 — 2023</span><span class="etag hl">Score: 71%</span><span class="etag">Science PCMB</span></div>
-      <div class="edu-desc">Studied Physics, Chemistry, and Mathematics with Biology.</div>
+      <div class="edu-deg">Higher Secondary &amp; Secondary Education</div>
+      <div class="edu-sch">Bagati Ramgopal Ghosh High School, West Bengal</div>
+      <div class="edu-meta"><span class="etag">2021 — 2023 (HS)</span><span class="etag hl">WBCHSE: 71%</span><span class="etag">WBBSE Class X: 84%</span></div>
+      <div class="edu-desc">Completed Higher Secondary in Science (PCMB) and Secondary Education with strong foundation in mathematics and logical reasoning.</div>
     </div>
     <div class="edu-card fi">
-      <div class="edu-icon">🏫</div>
-      <div class="edu-deg">Secondary School — Class X</div>
-      <div class="edu-sch">Bagati Ramgopal Ghosh High School, Mogra</div>
-      <div class="edu-meta"><span class="etag">2020 — 2021</span><span class="etag hl">Score: 89%</span><span class="etag">WBBSE</span></div>
-      <div class="edu-desc">Ranked in the top 5 of class consistently. Developed early passion for mathematics and logical reasoning that sparked a love for programming.</div>
+      <div class="edu-icon">⚡</div>
+      <div class="edu-deg">AI &amp; Generative AI Bootcamps</div>
+      <div class="edu-sch">AlgoUniversity &amp; Brainware University</div>
+      <div class="edu-meta"><span class="etag">2025 — 2026</span><span class="etag hl">Gen-AI &amp; Multimodal</span></div>
+      <div class="edu-desc">
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="margin-bottom:6px;"><strong>GEN-AI Camp (AlgoUniversity)</strong>: Intensive training in Generative AI, Multimodal AI, Prompt Engineering, and NLP.</li>
+          <li><strong>Fly Smart AI Drone Innovation Camp</strong>: Brainware University (Feb 3–6, 2026).</li>
+        </ul>
+      </div>
     </div>
     <div class="edu-card fi">
       <div class="edu-icon">🏅</div>
-      <div class="edu-deg">Certifications & Achievements</div>
-      <div class="edu-sch">Platforms & Competitions</div>
-      <div class="edu-meta"><span class="etag">2022 — Present</span><span class="etag hl">Competitive & Self-paced</span></div>
+      <div class="edu-deg">Achievements &amp; Certifications</div>
+      <div class="edu-sch">Hackathons &amp; Industry Platforms</div>
+      <div class="edu-meta"><span class="etag">2023 — Present</span><span class="etag hl">Competitive &amp; Certified</span></div>
       <div class="edu-desc">
-        <ul class="cert-list" style="list-style:none;padding:0;margin-top:10px;">
-          <li style="margin-bottom:8px;"><a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" style="text-decoration:none;color:inherit;"><strong>Top 10 Finalist</strong> — Nexathon 1.0 Hackathon</a></li>
-          <li style="margin-bottom:8px;"><a href="https://leetcode.com/u/ayanpaul14/" target="_blank" style="text-decoration:none;color:inherit;"><strong>LeetCode Profile</strong> — 150+ Problems Solved</a></li>
-          <li style="margin-bottom:8px;"><a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" style="text-decoration:none;color:inherit;">Introduction to Artificial Intelligence - LinkedIn Learning</a></li>
-          <li style="margin-bottom:8px;"><a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" style="text-decoration:none;color:inherit;">Deloitte Data Analytics Simulation - Deloitte Australia</a></li>
+        <ul class="cert-list" style="list-style:none;padding:0;margin-top:5px;">
+          <li style="margin-bottom:6px;"><a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" style="text-decoration:none;color:inherit;"><strong>Top 10 Rank</strong> — NEXATHON 1.0 (2025) &amp; Adobe India Hackathon</a></li>
+          <li style="margin-bottom:6px;"><a href="https://leetcode.com/u/ayanpaul14/" target="_blank" style="text-decoration:none;color:inherit;"><strong>LeetCode Profile</strong> — 150+ DSA Problems Solved</a></li>
+          <li style="margin-bottom:6px;"><a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" style="text-decoration:none;color:inherit;">Deloitte Data Analytics Simulation — Deloitte Australia</a></li>
+          <li style="margin-bottom:6px;"><a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" style="text-decoration:none;color:inherit;">Introduction to Artificial Intelligence — LinkedIn Learning</a></li>
           <li><a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" style="text-decoration:none;color:inherit;">TCS iON Career Edge — Young Professional</a></li>
         </ul>
       </div>
@@ -483,21 +518,34 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
     <div class="exp-item fi">
       <div class="exp-dot">💼</div>
       <div>
-        <div class="exp-top"><div class="exp-role">Full Stack Web Development</div><span class="exp-badge">Internship</span></div>
+        <div class="exp-top"><div class="exp-role">Web Development Intern</div><span class="exp-badge">Internship</span></div>
         <div class="exp-company">Future Interns · Remote</div>
-        <div class="exp-period">June 2025 — July 2025 · Completed</div>
-        <div class="exp-desc">Working as a full stack web developer contributing to real-world projects and gaining hands-on experience with full-stack web development. Applying MERN stack skills in a professional environment.</div>
-        <div class="exp-tags"><span class="exp-tag">React</span><span class="exp-tag">Node.js</span><span class="exp-tag">MongoDB</span><span class="exp-tag">JavaScript</span><span class="exp-tag">REST APIs</span><span class="exp-tag">Git</span></div>
+        <div class="exp-period">Jun 2025 — Jul 2025 · Completed</div>
+        <div class="exp-desc">Engineered responsive front-end components and integrated RESTful APIs using Node.js to improve page performance and reliability. Recognized for outstanding performance with a Certificate of Completion and a Letter of Recommendation for consistent collaboration, initiative, and technical execution throughout the program.</div>
+        <div class="exp-tags">
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React.js</span>
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/express/ffffff" class="tech-icon" alt="Express">Express.js</span>
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB</span>
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/postman/ff6c37" class="tech-icon" alt="REST APIs">REST APIs</span>
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/git/f05032" class="tech-icon" alt="Git">Git</span>
+        </div>
       </div>
     </div>
     <div class="exp-item fi">
       <div class="exp-dot">🎓</div>
       <div>
-        <div class="exp-top"><div class="exp-role">Internship on Blockchain, Big Data & Data Science</div><span class="exp-badge">Internship</span></div>
-        <div class="exp-company">NIELIT Kolkata · Remote</div>
-        <div class="exp-period">June 2025 — June 2025 · Completed</div>
-        <div class="exp-desc">Successfully completed an intensive internship program focusing on Blockchain fundamentals, Big Data architectures, and Data Science. Gained hands-on experience with data preprocessing and visualization techniques.</div>
-        <div class="exp-tags"><span class="exp-tag">Blockchain</span><span class="exp-tag">Big Data</span><span class="exp-tag">Data Science</span><span class="exp-tag">Data Visualization</span></div>
+        <div class="exp-top"><div class="exp-role">Intern – Blockchain, Big Data &amp; Data Science Bootcamp</div><span class="exp-badge">FutureSkills PRIME</span></div>
+        <div class="exp-company">NIELIT Kolkata · Kolkata, WB (Remote)</div>
+        <div class="exp-period">Jun 20 — Jun 28, 2025 · Completed</div>
+        <div class="exp-desc">Completed dual bootcamps on Blockchain and Big Data &amp; Data Science under NIELIT Kolkata's FutureSkills PRIME initiative. Explored real-world applications of blockchain workflows and data science techniques on large-scale datasets using Python tooling.</div>
+        <div class="exp-tags">
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/python/3776ab" class="tech-icon" alt="Python">Python</span>
+          <span class="exp-tag">Blockchain</span>
+          <span class="exp-tag">Big Data</span>
+          <span class="exp-tag">Data Science</span>
+          <span class="exp-tag">FutureSkills PRIME</span>
+        </div>
       </div>
     </div>
   </div>
@@ -506,19 +554,213 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
 <section class="skills" id="skills">
   <div class="sh fi"><span class="sn">04 —</span><h2 class="st">Skills</h2><span class="sl"></span></div>
   <div class="sk-grid fi">
-    <div class="sk-card"><span class="sk-ico">⚛️</span><div class="sk-name">Frontend</div><div class="sk-tags"><span class="sk-tag">React.js</span><span class="sk-tag">Vite</span><span class="sk-tag">Tailwind CSS</span><span class="sk-tag">Framer Motion</span><span class="sk-tag">HTML5</span><span class="sk-tag">CSS3</span></div></div>
-    <div class="sk-card"><span class="sk-ico">🛠️</span><div class="sk-name">Backend</div><div class="sk-tags"><span class="sk-tag">Node.js</span><span class="sk-tag">Express.js</span><span class="sk-tag">MongoDB Atlas</span><span class="sk-tag">Firebase</span><span class="sk-tag">REST APIs</span><span class="sk-tag">JWT Auth</span></div></div>
-    <div class="sk-card"><span class="sk-ico">🎨</span><div class="sk-name">Design</div><div class="sk-tags"><span class="sk-tag">Figma</span><span class="sk-tag">UI Design</span><span class="sk-tag">Wireframing</span><span class="sk-tag">Design Systems</span><span class="sk-tag">Prototyping</span></div></div>
-    <div class="sk-card"><span class="sk-ico">💻</span><div class="sk-name">Languages</div><div class="sk-tags"><span class="sk-tag">JavaScript</span><span class="sk-tag">Python</span><span class="sk-tag">C</span><span class="sk-tag">C++</span><span class="sk-tag">HTML5</span><span class="sk-tag">CSS3</span></div></div>
-    <div class="sk-card"><span class="sk-ico">☁️</span><div class="sk-name">DevOps &amp; Tools</div><div class="sk-tags"><span class="sk-tag">Git/GitHub</span><span class="sk-tag">Vercel</span><span class="sk-tag">Railway</span><span class="sk-tag">Render</span><span class="sk-tag">Postman</span><span class="sk-tag">Google OAuth</span><span class="sk-tag">Vs Code</span></div></div>
-    <div class="sk-card"><span class="sk-ico">🧠</span><div class="sk-name">Concepts</div><div class="sk-tags"><span class="sk-tag">DSA</span><span class="sk-tag">OOP</span><span class="sk-tag">OS</span><span class="sk-tag">Machine Learning</span><span class="sk-tag">AI Fundamentals</span><span class="sk-tag">150+ LeetCode</span></div></div>
+    <div class="sk-card">
+      <span class="sk-ico">💻</span>
+      <div class="sk-name">Languages</div>
+      <div class="sk-tags">
+        <span class="sk-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" class="tech-icon" alt="Java">Java</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/python/3776ab" class="tech-icon" alt="Python">Python</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/c/a8b9cc" class="tech-icon" alt="C">C</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/cplusplus/00599c" class="tech-icon" alt="C++">C++</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/mysql/4479a1" class="tech-icon" alt="SQL">SQL</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/javascript/f7df1e" class="tech-icon" alt="JS">JavaScript</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/html5/e34f26" class="tech-icon" alt="HTML5">HTML5</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/css/1572b6" class="tech-icon" alt="CSS3">CSS3</span>
+      </div>
+    </div>
+
+    <div class="sk-card">
+      <span class="sk-ico">⚛️</span>
+      <div class="sk-name">Frontend &amp; UI</div>
+      <div class="sk-tags">
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React.js</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/vite/646cff" class="tech-icon" alt="Vite">Vite</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" class="tech-icon" alt="Tailwind">Tailwind CSS</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/framer/00d4ff" class="tech-icon" alt="Framer">Framer Motion</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/figma/f24e1e" class="tech-icon" alt="Figma">Figma</span>
+      </div>
+    </div>
+
+    <div class="sk-card">
+      <span class="sk-ico">🛠️</span>
+      <div class="sk-name">Backend &amp; Auth</div>
+      <div class="sk-tags">
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/express/ffffff" class="tech-icon" alt="Express">Express.js</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/postman/ff6c37" class="tech-icon" alt="REST">REST APIs</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/jsonwebtokens/00d4ff" class="tech-icon" alt="JWT">JWT Auth</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/google/ffffff" class="tech-icon" alt="OAuth">Google OAuth</span>
+        <span class="sk-tag">System Architecture</span>
+      </div>
+    </div>
+
+    <div class="sk-card">
+      <span class="sk-ico">🧠</span>
+      <div class="sk-name">AI / ML &amp; LLMs</div>
+      <div class="sk-tags">
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/meta/00d4ff" class="tech-icon" alt="LLaMA">LLaMA 3.3-70B</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/openai/00ff88" class="tech-icon" alt="Groq">Groq SDK</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" class="tech-icon" alt="PyTorch">PyTorch</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/flask/ffffff" class="tech-icon" alt="Flask">Flask</span>
+        <span class="sk-tag">Generative AI</span>
+        <span class="sk-tag">Prompt Engineering</span>
+        <span class="sk-tag">Machine Learning</span>
+        <span class="sk-tag">NLP Fundamentals</span>
+      </div>
+    </div>
+
+    <div class="sk-card">
+      <span class="sk-ico">☁️</span>
+      <div class="sk-name">Databases &amp; DevOps</div>
+      <div class="sk-tags">
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB Atlas</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/firebase/ffca28" class="tech-icon" alt="Firebase">Firebase</span>
+        <span class="sk-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" class="tech-icon" alt="AWS">AWS (EC2/S3)</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/git/f05032" class="tech-icon" alt="Git">Git/GitHub</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/vercel/ffffff" class="tech-icon" alt="Vercel">Vercel</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/render/00d4ff" class="tech-icon" alt="Render">Render</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/railway/ffffff" class="tech-icon" alt="Railway">Railway</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/postman/ff6c37" class="tech-icon" alt="Postman">Postman</span>
+      </div>
+    </div>
+
+    <div class="sk-card">
+      <span class="sk-ico">⚡</span>
+      <div class="sk-name">Core CS &amp; Problem Solving</div>
+      <div class="sk-tags">
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/leetcode/ffa116" class="tech-icon" alt="LeetCode">150+ LeetCode Solved</span>
+        <span class="sk-tag">Data Structures &amp; Algorithms</span>
+        <span class="sk-tag">System Design</span>
+        <span class="sk-tag">DBMS</span>
+        <span class="sk-tag">Operating Systems</span>
+        <span class="sk-tag">OOP</span>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="projects" id="projects">
   <div class="sh fi"><span class="sn">05 —</span><h2 class="st">Projects</h2><span class="sl"></span></div>
   <div class="pj-grid fi">
+    <!-- PROJECT 01: MockMentor AI (FLAGSHIP FEATURED) -->
     <div class="pj-card pj-featured">
+      <div class="pj-preview">
+        <div class="pj-preview-inner">
+          <div class="mock-notmon" style="padding:20px;gap:10px;background:#060a14;">
+            <div class="m-ai-hdr" style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="color:var(--accent);">MOCKMENTOR AI · AI MOCK INTERPRETER</span>
+              <span style="color:var(--green);font-size:8px;border:1px solid rgba(0,255,136,.3);padding:2px 6px;border-radius:2px;background:rgba(0,255,136,.06);">LLaMA 3.3-70B</span>
+            </div>
+            <div class="m-editor-window" style="background:rgba(13,26,42,.7);border-radius:6px;padding:12px;border:1px solid rgba(108,99,255,.25);">
+              <div style="font-size:10px;color:#fff;margin-bottom:6px;display:flex;justify-content:space-between;">
+                <span>📝 Coding_Round_Auditor.js (Monaco Editor)</span>
+                <span style="color:var(--cyan);font-size:8.5px;">[Voice Input 🎙️]</span>
+              </div>
+              <div style="font-size:9px;color:#00ff88;font-family:'JetBrains Mono',monospace;">&gt; AI Audit: Solution Optimal (O(N) Time, O(1) Space)</div>
+              <div style="font-size:8.5px;color:#7a8fa8;margin-top:4px;">Structured Feedback: Strong keyword coverage &amp; clear communication.</div>
+            </div>
+            <div class="m-insight-row">
+              <div class="m-ins" style="border-left-color:var(--accent);"><div class="m-ins-v">9.2 / 10</div><div class="m-ins-l">Answer Score</div></div>
+              <div class="m-ins" style="border-left-color:var(--cyan);"><div class="m-ins-v">Monaco</div><div class="m-ins-l">Code Auditor</div></div>
+              <div class="m-ins" style="border-left-color:var(--green);"><div class="m-ins-v">Heatmap</div><div class="m-ins-l">Progress Track</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pj-info">
+        <div class="pj-num">Project 01 · Flagship AI Platform</div>
+        <div class="pj-name">MockMentor AI</div>
+        <div class="live-badge"><span class="live-dot"></span>AI INTERVIEW PLATFORM</div>
+        <div class="pj-stack">React · Node.js · Express.js · MongoDB · Groq SDK · Monaco Editor</div>
+        <div class="pj-desc">Full-stack AI mock interview platform scoring candidate answers on clarity, depth, and keyword coverage using LLaMA 3.3-70B via Groq SDK with structured JSON schemas. Features an in-browser coding round with Monaco Editor, AI code auditing, voice-input via Web Speech API, and GitHub-style session heatmap tracking.</div>
+        <div class="pj-tags">
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/express/ffffff" class="tech-icon" alt="Express">Express.js</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/meta/00d4ff" class="tech-icon" alt="LLaMA">LLaMA 3.3-70B</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/openai/00ff88" class="tech-icon" alt="Groq">Groq SDK</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/jsonwebtokens/00d4ff" class="tech-icon" alt="JWT">JWT Auth</span>
+        </div>
+        <div class="pj-actions">
+          <a href="https://github.com/ayanpaul14" target="_blank" rel="noopener" class="pl">View Project</a>
+          <a href="https://github.com/ayanpaul14" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 02: WasteAI – Smart Waste Classifier -->
+    <div class="pj-card">
+      <div class="pj-preview">
+        <div class="pj-preview-inner">
+          <div class="mock-ml">
+            <div class="m-ml-hdr">WASTEAI · COMPUTER VISION CLASSIFIER</div>
+            <div class="m-model-row"><div class="m-mn">Best Validation</div><div class="m-bar"><div class="m-fill" style="width:90.4%;background:#00ff88;"></div></div><div class="m-av">90.45%</div></div>
+            <div class="m-model-row"><div class="m-mn">Test Accuracy</div><div class="m-bar"><div class="m-fill" style="width:87.2%;background:#6c63ff;"></div></div><div class="m-av">87.24%</div></div>
+            <div style="font-size:9px;color:#818cf8;font-family:'JetBrains Mono',monospace;margin-top:12px;">MOBILENETV3 · LIVE ON RENDER</div>
+            <div class="m-conf">
+              <div class="m-cc hl"><div class="m-cc-v">6 Classes</div><div class="m-cc-l">Real-time UI</div></div>
+              <div class="m-cc"><div class="m-cc-v">PyTorch</div><div class="m-cc-l">Transfer Learn</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pj-info">
+        <div class="pj-num">Project 02</div>
+        <div class="pj-name">WasteAI – Smart Classifier</div>
+        <div class="pj-stack">Python · PyTorch · MobileNetV3 · Flask · Render</div>
+        <div class="pj-desc">Trained and deployed a MobileNetV3-based image classifier sorting waste into 6 categories in real time, reaching 87.24% test accuracy (90.45% best validation) via two-phase transfer learning. Diagnosed cross-class contamination and built a Flask inference pipeline with drag-and-drop UI and confidence scoring.</div>
+        <div class="pj-tags">
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/python/3776ab" class="tech-icon" alt="Python">Python</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" class="tech-icon" alt="PyTorch">PyTorch</span>
+          <span class="pj-tag">MobileNetV3</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/flask/ffffff" class="tech-icon" alt="Flask">Flask</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/render/00d4ff" class="tech-icon" alt="Render">Render</span>
+        </div>
+        <div class="pj-actions">
+          <a href="https://github.com/ayanpaul14" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 03: SecureVote – Online Voting System -->
+    <div class="pj-card">
+      <div class="pj-preview">
+        <div class="pj-preview-inner">
+          <div class="mock-ml">
+            <div class="m-ml-hdr">SECUREVOTE · ONLINE VOTING SYSTEM</div>
+            <div class="m-model-row"><div class="m-mn">Candidate A</div><div class="m-bar"><div class="m-fill" style="width:65%;background:#00ff88;"></div></div><div class="m-av">428 Votes</div></div>
+            <div class="m-model-row"><div class="m-mn">Candidate B</div><div class="m-bar"><div class="m-fill" style="width:35%;background:#6c63ff;"></div></div><div class="m-av">214 Votes</div></div>
+            <div style="font-size:9px;color:#2d3a4a;font-family:'JetBrains Mono',monospace;margin-top:12px;">SYSTEM STATUS — AADHAAR AUTHENTICATED</div>
+            <div class="m-conf">
+              <div class="m-cc hl"><div class="m-cc-v">Aadhaar ID</div><div class="m-cc-l">Verified</div></div>
+              <div class="m-cc"><div class="m-cc-v">Chart.js</div><div class="m-cc-l">Live Stats</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pj-info">
+        <div class="pj-num">Project 03</div>
+        <div class="pj-name">SecureVote</div>
+        <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
+        <div class="pj-stack">React · Node.js · Express.js · MongoDB · JWT · Bcrypt</div>
+        <div class="pj-desc">Engineered a secure full-stack voting system with Aadhaar-based voter identity, JWT role-based access control (voter/admin), and bcrypt password hashing. Built a live results dashboard with Chart.js rendering real-time vote counts, optimizing voting flow with parallel DB calls (Promise.all).</div>
+        <div class="pj-tags">
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/express/ffffff" class="tech-icon" alt="Express">Express.js</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/jsonwebtokens/00d4ff" class="tech-icon" alt="JWT">JWT Auth</span>
+        </div>
+        <div class="pj-actions">
+          <a href="https://voting-app-azure-gamma.vercel.app/" target="_blank" rel="noopener" class="pl">View Live</a>
+          <a href="https://github.com/ayanpaul14" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 04: SubTrack -->
+    <div class="pj-card">
       <div class="pj-preview">
         <div class="pj-preview-inner">
           <div class="mock-subtrack">
@@ -534,116 +776,27 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
             <div class="m-list">
               <div class="m-row"><div class="m-dot" style="background:#6c63ff"></div><div class="m-rn">Netflix Premium</div><div class="m-rp">₹649/mo</div><span class="m-chip chip-soon">1 day</span></div>
               <div class="m-row"><div class="m-dot" style="background:#00d4ff"></div><div class="m-rn">Spotify Family</div><div class="m-rp">₹179/mo</div><span class="m-chip chip-ok">Active</span></div>
-              <div class="m-row"><div class="m-dot" style="background:#fbbf24"></div><div class="m-rn">Adobe Creative Cloud</div><div class="m-rp">₹1,675/mo</div><span class="m-chip chip-warn">7 days</span></div>
-              <div class="m-row"><div class="m-dot" style="background:#f87171"></div><div class="m-rn">GitHub Pro</div><div class="m-rp">₹749/mo</div><span class="m-chip chip-soon">3 days</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="pj-info">
-        <div class="pj-num">Project 01</div>
-        <div class="pj-name">SubTrack</div>
-        <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
-        <div class="pj-stack">React · Express · Node.js · MongoDB · Firebase · Vercel · Railway</div>
-        <div class="pj-desc">Full-stack subscription manager — tracks renewals, sends smart email alerts 7/3/1 days before charge. Features Gmail auto-detection, spending analytics, Google OAuth &amp; a rewards system.</div>
-        <div class="pj-tags">
-          <span class="pj-tag">React</span><span class="pj-tag">Vite</span><span class="pj-tag">Node.js</span><span class="pj-tag">MongoDB</span><span class="pj-tag">Firebase</span><span class="pj-tag">Nodemailer</span><span class="pj-tag">JWT</span><span class="pj-tag">Tailwind</span><span class="pj-tag">Vercel</span><span class="pj-tag">Railway</span>
-        </div>
-        <div class="pj-actions">
-          <a href="https://subtrack-sooty.vercel.app" target="_blank" rel="noopener" class="pl">View Live</a>
-          <a href="https://github.com/ayanpaul14/subscription-manager" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pj-card">
-      <div class="pj-preview">
-        <div class="pj-preview-inner">
-          <div class="mock-notmon">
-            <div class="m-ai-hdr">NOTMON AI · SMART NOTE GENERATOR</div>
-            <div class="m-editor-window" style="background:rgba(13,26,42,.5);border-radius:8px;padding:12px;border:1px solid rgba(0,212,255,.1);">
-              <div style="font-size:11px;color:#fff;margin-bottom:8px;border-bottom:1px solid #1e293b;padding-bottom:4px;">📝 Project_Architecture.md</div>
-              <div style="font-size:9px;color:#7a8fa8;line-height:1.5;">The MERN stack provides a robust foundation for... <span style="background:rgba(108,99,255,.2);color:var(--accent);padding:0 2px;">[AI Generating Summary]</span></div>
-            </div>
-            <div class="m-insight-row">
-              <div class="m-ins" style="border-left-color:var(--cyan);"><div class="m-ins-v">Summary</div><div class="m-ins-l">AI generated</div></div>
-              <div class="m-ins" style="border-left-color:var(--green);"><div class="m-ins-v">Tags</div><div class="m-ins-l">Auto-categorized</div></div>
-            </div>
-            <div style="display:flex;gap:8px;margin-top:5px;">
-              <div style="height:4px;flex:1;background:var(--accent);border-radius:2px;opacity:.6;"></div>
-              <div style="height:4px;flex:1;background:var(--cyan);border-radius:2px;opacity:.4;"></div>
-              <div style="height:4px;width:30%;background:#1e293b;border-radius:2px;"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="pj-info">
-        <div class="pj-num">Project 02</div>
-        <div class="pj-name">NotMon AI</div>
-        <div class="pj-stack">React · Node.js · Google Gemini API · Tailwind</div>
-        <div class="pj-desc">An AI-powered note generation and productivity tool. Automatically generates structured notes, summaries, and action items from raw text using Large Language Models.</div>
-        <div class="pj-tags"><span class="pj-tag">MERN</span><span class="pj-tag">NLP</span><span class="pj-tag">AI Generation</span><span class="pj-tag">Firebase</span></div>
-        <div class="pj-actions"><a href="https://github.com/ayanpaul14" target="_blank" rel="noopener" class="pl ghost">GitHub</a></div>
-      </div>
-    </div>
-
-    <div class="pj-card">
-      <div class="pj-preview">
-        <div class="pj-preview-inner">
-          <div class="mock-ml">
-            <div class="m-ml-hdr">VOTING SYSTEM · CLOUD NATIVE</div>
-            <div class="m-model-row"><div class="m-mn">Candidate A</div><div class="m-bar"><div class="m-fill" style="width:65%;background:#00ff88;"></div></div><div class="m-av">428 Votes</div></div>
-            <div class="m-model-row"><div class="m-mn">Candidate B</div><div class="m-bar"><div class="m-fill" style="width:35%;background:#6c63ff;"></div></div><div class="m-av">214 Votes</div></div>
-            <div style="font-size:9px;color:#2d3a4a;font-family:'JetBrains Mono',monospace;margin-top:15px;">SYSTEM STATUS — SECURE</div>
-            <div class="m-conf">
-              <div class="m-cc hl"><div class="m-cc-v">Auth</div><div class="m-cc-l">Verified</div></div>
-              <div class="m-cc"><div class="m-cc-v">DB</div><div class="m-cc-l">Encrypted</div></div>
-              <div class="m-cc"><div class="m-cc-v">API</div><div class="m-cc-l">RESTful</div></div>
-              <div class="m-cc hl"><div class="m-cc-v">Docker</div><div class="m-cc-l">Active</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="pj-info">
-        <div class="pj-num">Project 03</div>
-        <div class="pj-name">Online Voting Application</div>
-        <div class="pj-stack">MongoDB · Express.js · React · Node.js</div>
-        <div class="pj-desc">A secure, cloud-native MERN stack application featuring real-time results and robust authentication for digital elections. Built with a focus on scalability and security.</div>
-        <div class="pj-tags"><span class="pj-tag">MERN Stack</span><span class="pj-tag">Cloud Native</span><span class="pj-tag">Bcrypt</span><span class="pj-tag">JWT</span></div>
-        <div class="pj-actions">
-          <a href="https://voting-app-azure-gamma.vercel.app/" target="_blank" rel="noopener" class="pl">View Live</a>
-          <a href="https://github.com/ayanpaul14" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="pj-card">
-      <div class="pj-preview">
-        <div class="pj-preview-inner">
-          <div class="mock-ai">
-            <div class="m-ai-hdr">AI RESUME ANALYZER · GOOGLE GEMINI</div>
-            <div class="m-scan-container"><div class="m-doc-icon">📄</div><div class="m-scan-line"></div></div>
-            <div class="m-analysis-results">
-              <div class="m-score-circle"><span class="m-score-v">85%</span><span class="m-score-l">ATS Match</span></div>
-              <div class="m-feedback-lines">
-                <div class="m-f-line" style="width:100%;"></div>
-                <div class="m-f-line" style="width:85%;"></div>
-                <div class="m-f-line" style="width:60%;"></div>
-              </div>
-            </div>
-            <div class="m-skills-grid">
-              <div class="m-skill-pill">React.js</div><div class="m-skill-pill">Python</div><div class="m-skill-pill">NLP</div><div class="m-skill-pill">Streamlit</div><div class="m-skill-pill">Google Gemini AI</div>
             </div>
           </div>
         </div>
       </div>
       <div class="pj-info">
         <div class="pj-num">Project 04</div>
-        <div class="pj-name">AI Resume Analyzer</div>
-        <div class="pj-stack">Python · Google Gemini API · Streamlit</div>
-        <div class="pj-desc">An intelligent career tool that parses resumes to provide real-time ATS compatibility scores, automated skill gap analysis, and professional optimization feedback based on industry standards.</div>
-        <div class="pj-tags"><span class="pj-tag">Python</span><span class="pj-tag">Google Gemini</span><span class="pj-tag">NLP</span><span class="pj-tag">AI/ML</span></div>
-        <div class="pj-actions"><a href="https://github.com/ayanpaul14" target="_blank" rel="noopener" class="pl ghost">GitHub</a></div>
+        <div class="pj-name">SubTrack</div>
+        <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
+        <div class="pj-stack">React · Express · Node.js · MongoDB · Firebase · Vercel</div>
+        <div class="pj-desc">Full-stack subscription manager — tracks renewals, sends smart email alerts 7/3/1 days before charge. Features Gmail auto-detection, spending analytics, Google OAuth &amp; a rewards system.</div>
+        <div class="pj-tags">
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/firebase/ffca28" class="tech-icon" alt="Firebase">Firebase</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/vercel/ffffff" class="tech-icon" alt="Vercel">Vercel</span>
+        </div>
+        <div class="pj-actions">
+          <a href="https://subtrack-sooty.vercel.app" target="_blank" rel="noopener" class="pl">View Live</a>
+          <a href="https://github.com/ayanpaul14/subscription-manager" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
+        </div>
       </div>
     </div>
   </div>
@@ -654,13 +807,15 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
   <div class="contact-inner">
     <div class="fi">
       <div class="contact-big">LET'S<br>BUILD<br><span>TOGETHER</span></div>
-      <div class="contact-sub">Open to internships, full-time roles, and exciting freelance projects. Let's make something great.</div>
+      <div class="contact-sub">Open to internships, full-time engineering roles, and exciting AI/Full-Stack projects. Let's create something extraordinary.</div>
     </div>
     <div class="c-links fi">
       <a href="mailto:ayanpaul626@gmail.com" class="c-link"><div><div class="c-plat">Email</div><div class="c-val">ayanpaul626@gmail.com</div></div><span class="c-arr">↗</span></a>
-      <a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" class="c-link"><div><div class="c-plat">LinkedIn</div><div class="c-val">linkedin.com/in/ayan-paul-0b63a2336</div></div><span class="c-arr">↗</span></a>
-      <a href="https://github.com/ayanpaul14" class="c-link"><div><div class="c-plat">GitHub</div><div class="c-val">github.com/ayanpaul14</div></div><span class="c-arr">↗</span></a>
-      <a href="#" class="c-link"><div><div class="c-plat">Resume</div><div class="c-val">Download PDF</div></div><span class="c-arr">↗</span></a>
+      <a href="tel:+918017926684" class="c-link"><div><div class="c-plat">Phone</div><div class="c-val">+91 8017926684</div></div><span class="c-arr">↗</span></a>
+      <a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" rel="noopener" class="c-link"><div><div class="c-plat">LinkedIn</div><div class="c-val">linkedin.com/in/ayan-paul-0b63a2336</div></div><span class="c-arr">↗</span></a>
+      <a href="https://github.com/ayanpaul14" target="_blank" rel="noopener" class="c-link"><div><div class="c-plat">GitHub</div><div class="c-val">github.com/ayanpaul14</div></div><span class="c-arr">↗</span></a>
+      <a href="https://leetcode.com/u/ayanpaul14/" target="_blank" rel="noopener" class="c-link"><div><div class="c-plat">LeetCode</div><div class="c-val">leetcode.com/u/ayanpaul14 (150+ Solved)</div></div><span class="c-arr">↗</span></a>
+      <a href="Ayan_Paul_Resume.pdf" target="_blank" download="Ayan_Paul_Resume.pdf" class="c-link" style="background:rgba(108,99,255,.05);padding-left:12px;padding-right:12px;border-radius:4px;margin-top:4px;"><div><div class="c-plat" style="color:var(--accent);">Resume PDF</div><div class="c-val">View &amp; Download Resume</div></div><span class="c-arr" style="color:var(--green);font-size:18px;">⤓</span></a>
     </div>
   </div>
 </section>
@@ -762,7 +917,7 @@ animLine('nl1',.4);
 animLine('nl2',.4+6*.075+.2);
 
 /* ── Typewriter roles ── */
-var ROLES=['Full Stack MERN Developer','AI & ML Enthusiast','Aspiring Software Engineer','Open Source Builder','Open to Internships'];
+var ROLES=['Full-Stack MERN Developer','AI & ML Engineer','CSE (AI & ML) Student','150+ DSA Solved on LeetCode','Open Source Builder'];
 var roleEl=document.getElementById('role-text');
 var ri=0,ci=0,del=false;
 function type(){
