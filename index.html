@@ -336,6 +336,14 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
   .pj-card.pj-featured .pj-preview{height:240px;min-height:unset;}
   .pj-card.pj-featured .pj-preview::after{width:100%;height:50px;top:unset;bottom:0;right:0;background:linear-gradient(transparent,rgba(8,10,22,.95));}
   .mobile-photo-wrap{display:flex!important;}
+  .hero-cta{flex-wrap:wrap;gap:.75rem;}
+}
+@media(max-width:600px){
+  .hero-cta{flex-direction:column;align-items:stretch;}
+  .hero-cta .btn{justify-content:center;text-align:center;width:100%;}
+  .hero-name{font-size:clamp(3.5rem,14vw,6rem);}
+  .stat-num{font-size:1.6rem;}
+  .stats-grid{grid-template-columns:1fr 1fr 1fr;}
 }
 </style>
 </head>
@@ -384,7 +392,7 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
     <p class="hero-desc">Final-year <strong>CSE (AI &amp; ML)</strong> student specializing in <strong>Full-Stack MERN Development</strong>, <strong>LLM-Integrated Web Applications</strong>, and <strong>Applied Machine Learning</strong>. Building production-grade web applications, REST/JWT-secured backends, and deploying AI models end-to-end.</p>
     <div class="hero-cta">
       <a href="#contact" class="btn btn-fill">Let's Connect ↗</a>
-      <a href="Ayan_Paul_Resume.pdf" target="_blank" download="Ayan_Paul_Resume.pdf" class="btn btn-out" style="border-color:var(--accent);color:var(--white);background:rgba(108,99,255,.1);">Resume ⤓</a>
+      <a href="Ayan_Paul_Resume.pdf" target="_blank" download="Ayan_Paul_Resume.pdf" class="btn btn-out">Resume ⤓</a>
       <a href="#projects" class="btn btn-out">View Work</a>
     </div>
     <div class="scroll-hint"><span class="sh-line"></span>Scroll to explore</div>
@@ -399,16 +407,6 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
       <div class="stat"><span class="stat-num">150+</span><span class="stat-label">DSA Solved (LeetCode)</span></div>
       <div class="stat"><span class="stat-num">8.32</span><span class="stat-label">CGPA (Brainware Univ)</span></div>
       <div class="stat"><span class="stat-num">MERN+AI</span><span class="stat-label">TECH STACK</span></div>
-    </div>
-    <div class="tech-stack">
-      <span class="tech-pill"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
-      <span class="tech-pill"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
-      <span class="tech-pill"><img src="https://cdn.simpleicons.org/express/ffffff" class="tech-icon" alt="Express">Express.js</span>
-      <span class="tech-pill"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB</span>
-      <span class="tech-pill"><img src="https://cdn.simpleicons.org/python/3776ab" class="tech-icon" alt="Python">Python</span>
-      <span class="tech-pill"><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" class="tech-icon" alt="PyTorch">PyTorch</span>
-      <span class="tech-pill"><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" class="tech-icon" alt="Tailwind">Tailwind CSS</span>
-      <span class="tech-pill"><img src="https://cdn.simpleicons.org/github/ffffff" class="tech-icon" alt="GitHub">GitHub</span>
     </div>
   </div>
 </section>
@@ -460,7 +458,6 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
       <div class="info-row"><span class="info-k">CGPA</span><span class="info-v">8.32 / 10.0</span></div>
       <div class="info-row"><span class="info-k">Email</span><span class="info-v">ayanpaul626@gmail.com</span></div>
       <div class="info-row"><span class="info-k">Status</span><span class="info-v gr">● Open to Work / Internships</span></div>
-      <div class="info-row" style="background:rgba(108,99,255,.08);"><span class="info-k">Resume</span><span class="info-v"><a href="Ayan_Paul_Resume.pdf" target="_blank" download="Ayan_Paul_Resume.pdf" style="color:var(--accent);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:4px;">Download PDF <span style="font-size:14px;">⤓</span></a></span></div>
     </div>
   </div>
 </section>
@@ -799,6 +796,39 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
         </div>
       </div>
     </div>
+
+    <!-- PROJECT 05: NotMon AI -->
+    <div class="pj-card">
+      <div class="pj-preview">
+        <div class="pj-preview-inner">
+          <div class="mock-notmon">
+            <div class="m-ai-hdr">NOTMON AI · SMART NOTE GENERATOR</div>
+            <div class="m-editor-window" style="background:rgba(13,26,42,.5);border-radius:8px;padding:12px;border:1px solid rgba(0,212,255,.1);">
+              <div style="font-size:11px;color:#fff;margin-bottom:8px;border-bottom:1px solid #1e293b;padding-bottom:4px;">📝 Project_Architecture.md</div>
+              <div style="font-size:9px;color:#7a8fa8;line-height:1.5;">The MERN stack provides a robust foundation for... <span style="background:rgba(108,99,255,.2);color:var(--accent);padding:0 2px;">[AI Generating Summary]</span></div>
+            </div>
+            <div class="m-insight-row">
+              <div class="m-ins" style="border-left-color:var(--cyan);"><div class="m-ins-v">Summary</div><div class="m-ins-l">AI generated</div></div>
+              <div class="m-ins" style="border-left-color:var(--green);"><div class="m-ins-v">Tags</div><div class="m-ins-l">Auto-categorized</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pj-info">
+        <div class="pj-num">Project 05</div>
+        <div class="pj-name">NotMon AI</div>
+        <div class="pj-stack">React · Node.js · Google Gemini API · Tailwind</div>
+        <div class="pj-desc">An AI-powered note generation and productivity tool. Automatically generates structured notes, summaries, and action items from raw text using Large Language Models.</div>
+        <div class="pj-tags">
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/google/ffffff" class="tech-icon" alt="Gemini">Gemini API</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" class="tech-icon" alt="Tailwind">Tailwind</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/firebase/ffca28" class="tech-icon" alt="Firebase">Firebase</span>
+        </div>
+        <div class="pj-actions"><a href="https://github.com/ayanpaul14" target="_blank" rel="noopener" class="pl ghost">GitHub</a></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -815,7 +845,6 @@ footer p{font-size:.59rem;color:#1e2540;font-family:'JetBrains Mono',monospace;l
       <a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" rel="noopener" class="c-link"><div><div class="c-plat">LinkedIn</div><div class="c-val">linkedin.com/in/ayan-paul-0b63a2336</div></div><span class="c-arr">↗</span></a>
       <a href="https://github.com/ayanpaul14" target="_blank" rel="noopener" class="c-link"><div><div class="c-plat">GitHub</div><div class="c-val">github.com/ayanpaul14</div></div><span class="c-arr">↗</span></a>
       <a href="https://leetcode.com/u/ayanpaul14/" target="_blank" rel="noopener" class="c-link"><div><div class="c-plat">LeetCode</div><div class="c-val">leetcode.com/u/ayanpaul14 (150+ Solved)</div></div><span class="c-arr">↗</span></a>
-      <a href="Ayan_Paul_Resume.pdf" target="_blank" download="Ayan_Paul_Resume.pdf" class="c-link" style="background:rgba(108,99,255,.05);padding-left:12px;padding-right:12px;border-radius:4px;margin-top:4px;"><div><div class="c-plat" style="color:var(--accent);">Resume PDF</div><div class="c-val">View &amp; Download Resume</div></div><span class="c-arr" style="color:var(--green);font-size:18px;">⤓</span></a>
     </div>
   </div>
 </section>
