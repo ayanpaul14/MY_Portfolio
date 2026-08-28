@@ -2,1521 +2,1136 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Ayan Paul — Full-Stack Developer & AI/ML Engineer</title>
 <meta name="description" content="Portfolio of Ayan Paul - Full-Stack MERN Developer & AI/ML Engineer. B.Tech CSE (AI & ML) at Brainware University.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  -webkit-tap-highlight-color:transparent;
-}
-
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 :root{
-  --bg:#060813;
-  --card-bg:rgba(13,19,38,0.85);
-  --card-border:rgba(255,255,255,0.08);
-  --white:#f8fafc;
-  --dim:#94a3b8;
-  --muted:#64748b;
-  --accent:#6366f1;
-  --accent-light:#818cf8;
-  --cyan:#06b6d4;
-  --green:#10b981;
-  --orange:#f97316;
-  --radius-lg:20px;
-  --radius-md:14px;
-  --radius-sm:10px;
-  --font-main:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
-  --font-mono:'JetBrains Mono',monospace;
-  --font-display:'Bebas Neue',sans-serif;
+  --bg:#04050a;
+  --white:#eef0f7;
+  --dim:#8892aa;
+  --border:#0f1428;
+  --accent:#6c63ff;
+  --orange:#ff6b35;
+  --cyan:#00d4ff;
+  --green:#00ff88;
 }
 
-html{
-  scroll-behavior:smooth;
-  background-color:var(--bg);
-}
-
+html{scroll-behavior:smooth;}
 body{
   background:var(--bg);
   color:var(--white);
-  font-family:var(--font-main);
-  min-height:100vh;
+  font-family:'Space Grotesk',sans-serif;
   overflow-x:hidden;
-  display:flex;
-  justify-content:center;
-}
-
-/* ── Interactive Canvas Backdrop ── */
-#bg-canvas{
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-}
-
-/* ── Mobile App Shell Container ── */
-.app-container{
-  position:relative;
-  z-index:2;
   width:100%;
-  max-width:580px;
-  min-height:100vh;
-  padding:0 16px 100px;
-  display:flex;
+}
+
+@media(hover:hover) and (pointer:fine){
+  body{cursor:none;}
+  #cur{position:fixed;width:12px;height:12px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .18s,height .18s;mix-blend-mode:screen;}
+  #cur-ring{position:fixed;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(108,99,255,.5);pointer-events:none;z-index:99998;transform:translate(-50%,-50%);}
+}
+@media(hover:none),(pointer:coarse){
+  #cur,#cur-ring{display:none!important;}
+}
+
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+nav,section,.mq,footer{position:relative;z-index:2;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.2rem 3.5rem;
+  background:rgba(4,5,10,.95);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(15,20,40,.8);
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.12em;color:var(--white);text-decoration:none;}
+.logo em{color:var(--accent);font-style:normal;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--dim);text-decoration:none;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--accent);}
+
+/* ── HAMBURGER ── */
+.hamburger{
+  display:none;
   flex-direction:column;
-}
-
-/* ── Top App Bar (Sticky Header) ── */
-.app-topbar{
-  position:sticky;
-  top:0;
-  z-index:100;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:14px 4px;
-  background:rgba(6,8,19,0.88);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(255,255,255,0.06);
-  margin-bottom:18px;
-}
-
-.topbar-brand{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  text-decoration:none;
-}
-.brand-avatar{
-  width:32px;
-  height:32px;
-  border-radius:10px;
-  background:linear-gradient(135deg, var(--accent), var(--cyan));
-  display:flex;
-  align-items:center;
   justify-content:center;
-  font-weight:800;
-  font-size:0.95rem;
-  color:#fff;
-  box-shadow:0 4px 12px rgba(99,102,241,0.4);
-}
-.brand-name{
-  font-family:var(--font-mono);
-  font-size:0.95rem;
-  font-weight:700;
-  color:var(--white);
-}
-.brand-name span{
-  color:var(--accent-light);
-}
-
-.topbar-right{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-.status-pill{
-  display:inline-flex;
-  align-items:center;
   gap:5px;
-  font-family:var(--font-mono);
-  font-size:0.65rem;
-  padding:4px 9px;
-  border-radius:20px;
-  background:rgba(16,185,129,0.1);
-  border:1px solid rgba(16,185,129,0.25);
-  color:var(--green);
-  font-weight:600;
-}
-.status-dot{
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 8px var(--green);
-  animation:pulseDot 2s infinite;
-}
-@keyframes pulseDot{
-  0%,100%{opacity:1;transform:scale(1);}
-  50%{opacity:0.4;transform:scale(0.8);}
-}
-.resume-btn-top{
-  background:linear-gradient(135deg, var(--accent), #4f46e5);
-  color:#fff;
-  border:none;
-  padding:6px 12px;
-  border-radius:12px;
-  font-size:0.72rem;
-  font-weight:700;
-  text-decoration:none;
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  box-shadow:0 4px 12px rgba(99,102,241,0.3);
-  transition:all 0.2s;
-}
-.resume-btn-top:hover{
-  filter:brightness(1.15);
-  transform:translateY(-1px);
-}
-
-/* ── Section Title & Badges ── */
-.app-section{
-  margin-bottom:28px;
-  scroll-margin-top:70px;
-}
-.section-hdr{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  margin-bottom:14px;
-  padding:0 2px;
-}
-.section-badge{
-  font-family:var(--font-mono);
-  font-size:0.6rem;
-  color:var(--accent-light);
-  background:rgba(99,102,241,0.12);
-  border:1px solid rgba(99,102,241,0.25);
-  padding:2px 7px;
-  border-radius:6px;
-  font-weight:600;
-}
-.section-title{
-  font-family:var(--font-display);
-  font-size:1.6rem;
-  letter-spacing:1px;
-  color:var(--white);
-  line-height:1;
-}
-
-/* ── HERO PROFILE CARD ── */
-.hero-card{
-  background:linear-gradient(145deg, rgba(16,23,46,0.95), rgba(11,16,32,0.98));
-  border:1px solid var(--card-border);
-  border-radius:var(--radius-lg);
-  padding:20px 18px;
-  position:relative;
-  overflow:hidden;
-  box-shadow:0 12px 30px rgba(0,0,0,0.4);
-}
-.hero-card::before{
-  content:'';
-  position:absolute;
-  top:-60px;
-  right:-60px;
-  width:180px;
-  height:180px;
-  background:radial-gradient(circle, rgba(99,102,241,0.25) 0%, transparent 70%);
-  pointer-events:none;
-}
-
-.hero-profile-row{
-  display:flex;
-  align-items:center;
-  gap:16px;
-  margin-bottom:16px;
-}
-.avatar-orb{
-  position:relative;
-  width:80px;
-  height:80px;
-  flex-shrink:0;
-}
-.avatar-orb::before{
-  content:'';
-  position:absolute;
-  inset:-3px;
-  border-radius:50%;
-  background:conic-gradient(var(--accent), var(--cyan), var(--green), var(--orange), var(--accent));
-  animation:spinOrb 8s linear infinite;
-}
-@keyframes spinOrb{to{transform:rotate(360deg);}}
-.avatar-inner{
-  position:absolute;
-  inset:2px;
-  border-radius:50%;
-  overflow:hidden;
-  background:#0f172a;
-}
-.avatar-inner img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.hero-info-col{
-  flex:1;
-}
-.hero-heading{
-  font-family:var(--font-display);
-  font-size:2.2rem;
-  line-height:0.95;
-  color:var(--white);
-  letter-spacing:0.5px;
-  margin-bottom:6px;
-}
-.hero-heading span{
-  background:linear-gradient(90deg, var(--accent-light), var(--cyan));
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.role-pill{
-  display:inline-flex;
-  align-items:center;
-  font-family:var(--font-mono);
-  font-size:0.68rem;
-  color:var(--accent-light);
-  background:rgba(99,102,241,0.12);
-  border:1px solid rgba(99,102,241,0.25);
-  padding:3px 9px;
-  border-radius:12px;
-}
-#role-type{display:inline;}
-#role-cur{display:inline-block;width:2px;height:0.85em;background:var(--accent-light);margin-left:2px;vertical-align:middle;animation:blinkCur 0.65s infinite;}
-@keyframes blinkCur{0%,100%{opacity:1;}50%{opacity:0;}}
-
-.hero-desc{
-  font-size:0.82rem;
-  line-height:1.65;
-  color:var(--dim);
-  margin-bottom:16px;
-}
-.hero-desc strong{
-  color:var(--white);
-}
-
-.hero-cta-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-bottom:18px;
-}
-.app-btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  padding:11px 14px;
-  border-radius:var(--radius-sm);
-  font-size:0.75rem;
-  font-weight:700;
-  text-decoration:none;
-  transition:all 0.25s ease;
   cursor:pointer;
-  border:none;
+  padding:8px;
+  z-index:1100;
+  background:none;border:none;
 }
-.app-btn-primary{
-  background:linear-gradient(135deg, var(--accent), #4f46e5);
-  color:#fff;
-  box-shadow:0 4px 14px rgba(99,102,241,0.35);
+.hamburger span{
+  display:block;width:24px;height:2px;
+  background:var(--white);border-radius:2px;
+  transition:all .3s cubic-bezier(.4,0,.2,1);
 }
-.app-btn-primary:hover{
-  filter:brightness(1.15);
-  transform:translateY(-1px);
-}
-.app-btn-secondary{
-  background:rgba(255,255,255,0.06);
-  color:var(--white);
-  border:1px solid var(--card-border);
-}
-.app-btn-secondary:hover{
-  background:rgba(255,255,255,0.12);
-  border-color:rgba(255,255,255,0.2);
-}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
 
-/* ── Stats Widget Grid ── */
-.stats-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-}
-.stat-box{
-  background:rgba(8,12,24,0.7);
-  border:1px solid rgba(255,255,255,0.06);
-  border-radius:var(--radius-sm);
-  padding:10px 6px;
-  text-align:center;
-}
-.stat-number{
-  font-family:var(--font-display);
-  font-size:1.5rem;
-  line-height:1;
-  color:var(--accent-light);
-  margin-bottom:2px;
-}
-.stat-label{
-  font-family:var(--font-mono);
-  font-size:0.56rem;
-  color:var(--dim);
-  text-transform:uppercase;
-  letter-spacing:0.4px;
-}
-
-/* ── Tech Marquee Ticker ── */
-.marquee-box{
-  background:rgba(13,19,38,0.6);
-  border-top:1px solid var(--card-border);
-  border-bottom:1px solid var(--card-border);
-  padding:9px 0;
-  margin:18px 0;
-  overflow:hidden;
-  white-space:nowrap;
-}
-.marquee-track{
-  display:inline-block;
-  animation:marqueeScroll 24s linear infinite;
-}
-.marquee-track span{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font-family:var(--font-mono);
-  font-size:0.72rem;
-  color:var(--dim);
-  padding:0 14px;
-}
-.marquee-track img{
-  width:14px;
-  height:14px;
-}
-@keyframes marqueeScroll{
-  0%{transform:translateX(0);}
-  100%{transform:translateX(-50%);}
-}
-
-/* ── ABOUT & INFO CARDS ── */
-.info-list{
-  display:flex;
-  flex-direction:column;
-  background:var(--card-bg);
-  border:1px solid var(--card-border);
-  border-radius:var(--radius-md);
-  overflow:hidden;
-  margin-bottom:14px;
-}
-.info-item{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:12px 16px;
-  border-bottom:1px solid rgba(255,255,255,0.04);
-}
-.info-item:last-child{
-  border-bottom:none;
-}
-.info-k{
-  font-family:var(--font-mono);
-  font-size:0.65rem;
-  color:var(--dim);
-  text-transform:uppercase;
-  letter-spacing:0.5px;
-}
-.info-v{
-  font-size:0.82rem;
-  font-weight:600;
-  color:var(--white);
-}
-.info-v.green{
-  color:var(--green);
-}
-
-/* ── EDUCATION TIMELINE ── */
-.edu-feed{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-.edu-card{
-  background:var(--card-bg);
-  border:1px solid var(--card-border);
-  border-radius:var(--radius-md);
-  padding:16px;
-  transition:all 0.25s ease;
-}
-.edu-card:hover{
-  border-color:rgba(99,102,241,0.4);
-  transform:translateY(-2px);
-}
-.edu-header{
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
-  margin-bottom:10px;
-}
-.edu-icon{
-  width:38px;
-  height:38px;
-  border-radius:10px;
-  background:rgba(99,102,241,0.12);
-  border:1px solid rgba(99,102,241,0.25);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:1.1rem;
-  flex-shrink:0;
-}
-.edu-degree{
-  font-weight:700;
-  font-size:0.88rem;
-  color:var(--white);
-  line-height:1.2;
-  margin-bottom:2px;
-}
-.edu-school{
-  font-size:0.75rem;
-  color:var(--accent-light);
-  font-weight:600;
-}
-.edu-tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  margin-bottom:8px;
-}
-.edu-tag{
-  font-family:var(--font-mono);
-  font-size:0.6rem;
-  padding:2px 7px;
-  border-radius:4px;
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.08);
-  color:var(--dim);
-}
-.edu-tag.hl{
-  border-color:rgba(6,182,212,0.3);
-  color:var(--cyan);
-  background:rgba(6,182,212,0.08);
-}
-.edu-desc{
-  font-size:0.78rem;
-  line-height:1.55;
-  color:var(--dim);
-}
-
-/* ── EXPERIENCE CARDS ── */
-.exp-card{
-  background:var(--card-bg);
-  border:1px solid var(--card-border);
-  border-radius:var(--radius-md);
-  padding:16px;
-  margin-bottom:12px;
-}
-.exp-role{
-  font-weight:700;
-  font-size:0.92rem;
-  color:var(--white);
-  margin-bottom:2px;
-}
-.exp-company{
-  font-size:0.78rem;
-  color:var(--cyan);
-  font-weight:600;
-  margin-bottom:4px;
-}
-.exp-date{
-  font-family:var(--font-mono);
-  font-size:0.62rem;
-  color:var(--dim);
-  margin-bottom:8px;
-}
-.exp-desc{
-  font-size:0.78rem;
-  line-height:1.6;
-  color:var(--dim);
-  margin-bottom:10px;
-}
-.exp-tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:5px;
-}
-.exp-tag{
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  font-family:var(--font-mono);
-  font-size:0.6rem;
-  padding:3px 8px;
-  border-radius:4px;
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.06);
-  color:var(--dim);
-}
-.exp-tag img{
-  width:12px;
-  height:12px;
-}
-
-/* ── SKILLS APP GRID ── */
-.skills-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-}
-.skill-card{
-  background:var(--card-bg);
-  border:1px solid var(--card-border);
-  border-radius:var(--radius-md);
-  padding:14px;
-  transition:all 0.25s ease;
-}
-.skill-card:hover{
-  border-color:rgba(99,102,241,0.35);
-  transform:translateY(-2px);
-}
-.skill-title{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  font-weight:700;
-  font-size:0.82rem;
-  color:var(--white);
-  margin-bottom:10px;
-  padding-bottom:6px;
-  border-bottom:1px solid rgba(255,255,255,0.05);
-}
-.skill-badges{
-  display:flex;
-  flex-wrap:wrap;
-  gap:5px;
-}
-.skill-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  font-family:var(--font-mono);
-  font-size:0.62rem;
-  padding:4px 8px;
-  border-radius:6px;
-  background:rgba(8,12,24,0.8);
-  border:1px solid rgba(255,255,255,0.06);
-  color:var(--dim);
-  transition:all 0.2s;
-}
-.skill-pill:hover{
-  border-color:var(--accent);
-  color:var(--white);
-  background:rgba(99,102,241,0.15);
-}
-.skill-pill img{
-  width:13px;
-  height:13px;
-}
-
-/* ── PROJECTS APP STORE CARDS ── */
-.projects-feed{
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-}
-.pj-card{
-  background:var(--card-bg);
-  border:1px solid var(--card-border);
-  border-radius:var(--radius-md);
-  overflow:hidden;
-  transition:all 0.3s ease;
-}
-.pj-card:hover{
-  border-color:rgba(99,102,241,0.45);
-  box-shadow:0 12px 30px rgba(0,0,0,0.5), 0 0 25px rgba(99,102,241,0.12);
-  transform:translateY(-3px);
-}
-.pj-banner{
-  height:130px;
-  background:#090e1c;
-  position:relative;
-  padding:14px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  overflow:hidden;
-  border-bottom:1px solid var(--card-border);
-}
-.pj-banner::before{
-  content:'';
-  position:absolute;
-  inset:0;
-  background:linear-gradient(135deg, rgba(99,102,241,0.15), rgba(6,182,212,0.08));
-}
-.pj-banner-top{
-  position:relative;
-  z-index:2;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-.pj-badge{
-  font-family:var(--font-mono);
-  font-size:0.58rem;
-  padding:3px 8px;
-  border-radius:4px;
-  background:rgba(16,185,129,0.12);
-  border:1px solid rgba(16,185,129,0.3);
-  color:var(--green);
-  font-weight:600;
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-}
-.pj-banner-body{
-  position:relative;
-  z-index:2;
-  background:rgba(8,12,24,0.85);
-  border:1px solid rgba(255,255,255,0.08);
-  border-radius:8px;
-  padding:8px 10px;
-  font-family:var(--font-mono);
-  font-size:0.68rem;
-  color:var(--dim);
-}
-
-.pj-content{
-  padding:16px;
-}
-.pj-num{
-  font-family:var(--font-mono);
-  font-size:0.6rem;
-  color:var(--accent-light);
-  text-transform:uppercase;
-  letter-spacing:1px;
-  margin-bottom:4px;
-}
-.pj-name{
-  font-family:var(--font-display);
-  font-size:1.5rem;
-  color:var(--white);
-  line-height:1;
-  letter-spacing:0.5px;
-  margin-bottom:4px;
-}
-.pj-stack{
-  font-family:var(--font-mono);
-  font-size:0.62rem;
-  color:var(--cyan);
-  margin-bottom:8px;
-}
-.pj-desc{
-  font-size:0.78rem;
-  line-height:1.55;
-  color:var(--dim);
-  margin-bottom:12px;
-}
-.pj-tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:4px;
-  margin-bottom:14px;
-}
-.pj-tag{
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  font-family:var(--font-mono);
-  font-size:0.58rem;
-  padding:3px 8px;
-  border-radius:4px;
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.06);
-  color:var(--dim);
-}
-.pj-tag img{
-  width:12px;
-  height:12px;
-}
-.pj-actions{
-  display:flex;
-  gap:10px;
-}
-.pj-btn{
-  flex:1;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  padding:9px 12px;
-  border-radius:var(--radius-sm);
-  font-size:0.74rem;
-  font-weight:700;
-  text-decoration:none;
-  transition:all 0.2s ease;
-}
-.pj-btn-main{
-  background:var(--accent);
-  color:#fff;
-}
-.pj-btn-main:hover{
-  background:var(--accent-light);
-}
-.pj-btn-ghost{
-  background:rgba(255,255,255,0.05);
-  color:var(--dim);
-  border:1px solid var(--card-border);
-}
-.pj-btn-ghost:hover{
-  background:rgba(255,255,255,0.1);
-  color:var(--white);
-}
-
-/* ── CONTACT TILES ── */
-.contact-list{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.contact-tile{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:14px 16px;
-  background:var(--card-bg);
-  border:1px solid var(--card-border);
-  border-radius:var(--radius-md);
-  text-decoration:none;
-  color:var(--white);
-  transition:all 0.25s ease;
-}
-.contact-tile:hover{
-  border-color:var(--accent);
-  background:rgba(99,102,241,0.12);
-  transform:translateX(3px);
-}
-.contact-tile-left{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.contact-icon{
-  width:36px;
-  height:36px;
-  border-radius:10px;
-  background:rgba(99,102,241,0.15);
-  border:1px solid rgba(99,102,241,0.25);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:1.1rem;
-}
-.contact-plat{
-  font-family:var(--font-mono);
-  font-size:0.6rem;
-  color:var(--dim);
-  text-transform:uppercase;
-  letter-spacing:0.5px;
-}
-.contact-val{
-  font-size:0.84rem;
-  font-weight:600;
-  color:var(--white);
-}
-.contact-arr{
-  color:var(--dim);
-  font-size:0.85rem;
-  transition:transform 0.2s;
-}
-.contact-tile:hover .contact-arr{
-  color:var(--accent-light);
-  transform:translate(2px, -2px);
-}
-
-/* ── Footer ── */
-.app-footer{
-  text-align:center;
-  padding:24px 0 12px;
-  font-family:var(--font-mono);
-  font-size:0.65rem;
-  color:var(--muted);
-}
-
-/* ── FLOATING BOTTOM GLASS DOCK (TAB BAR) ── */
-.app-bottom-dock{
+/* ── MOBILE NAV DRAWER ── */
+.mobile-nav{
+  display:none;
   position:fixed;
-  bottom:14px;
-  left:50%;
-  transform:translateX(-50%);
-  width:calc(100% - 24px);
-  max-width:520px;
-  height:58px;
-  background:rgba(10,15,30,0.92);
-  backdrop-filter:blur(24px);
-  -webkit-backdrop-filter:blur(24px);
-  border:1px solid rgba(255,255,255,0.12);
-  border-radius:30px;
-  display:flex;
-  align-items:center;
-  justify-content:space-around;
-  padding:0 6px;
-  z-index:999;
-  box-shadow:0 14px 40px rgba(0,0,0,0.7), 0 0 20px rgba(99,102,241,0.2);
-}
-.dock-item{
-  display:flex;
+  top:0;right:0;
+  width:78vw;max-width:300px;
+  height:100vh;
+  background:rgba(6,7,18,.98);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  border-left:1px solid rgba(108,99,255,.2);
+  z-index:1050;
   flex-direction:column;
-  align-items:center;
   justify-content:center;
-  gap:3px;
+  padding:2.5rem 2rem;
+  transform:translateX(100%);
+  transition:transform .32s cubic-bezier(.4,0,.2,1);
+}
+.mobile-nav.open{display:flex;transform:translateX(0);}
+.mobile-nav-overlay{
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.65);
+  z-index:1040;
+  backdrop-filter:blur(3px);
+}
+.mobile-nav-overlay.open{display:block;}
+.mobile-nav a{
   color:var(--dim);
   text-decoration:none;
-  font-family:var(--font-mono);
-  font-size:0.6rem;
-  font-weight:600;
-  padding:6px 12px;
-  border-radius:20px;
-  transition:all 0.25s ease;
-  position:relative;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.78rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-weight:500;
+  padding:1rem 0;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  transition:color .2s, padding-left .2s;
 }
-.dock-icon{
-  font-size:1.15rem;
-  line-height:1;
-  transition:transform 0.25s ease;
+.mobile-nav a:last-child{border-bottom:none;}
+.mobile-nav a:hover{color:var(--accent);padding-left:.5rem;}
+.mobile-nav-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.55rem;
+  color:rgba(108,99,255,.6);
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
 }
-.dock-item.active{
-  color:var(--white);
+.mobile-nav-footer{
+  margin-top:2.5rem;
+  padding-top:1.5rem;
+  border-top:1px solid rgba(255,255,255,.05);
+  font-family:'JetBrains Mono',monospace;
+  font-size:.55rem;
+  color:#3a4568;
 }
-.dock-item.active .dock-icon{
-  transform:translateY(-2px) scale(1.15);
-  color:var(--accent-light);
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;position:relative;}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:8.5rem 3.5rem 4rem;}
+.role-badge{display:inline-flex;align-items:center;gap:.75rem;font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--accent);letter-spacing:.25em;text-transform:uppercase;margin-bottom:1.8rem;opacity:0;animation:rise .5s .2s forwards;}
+.role-badge::before{content:'';width:24px;height:1.5px;background:var(--accent);flex-shrink:0;}
+#role-text{display:inline;}
+#role-cur{display:inline-block;width:2px;height:.85em;background:var(--accent);margin-left:2px;vertical-align:middle;animation:blink .65s step-end infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.2rem,8.5vw,9.5rem);line-height:.88;letter-spacing:.01em;margin-bottom:2.2rem;perspective:800px;}
+.nl{display:block;}
+.nl.c1{color:var(--white);}
+.nl.c2{color:var(--white);}
+.ltr{display:inline-block;opacity:0;transform:translateY(48px) rotateX(-70deg);transform-origin:50% 100%;animation:lfall .52s cubic-bezier(.34,1.56,.64,1) forwards;}
+@keyframes lfall{0%{opacity:0;transform:translateY(48px) rotateX(-70deg);}65%{opacity:1;transform:translateY(-5px) rotateX(8deg);}100%{opacity:1;transform:none;}}
+
+.hero-desc{font-size:.92rem;line-height:1.95;color:var(--dim);max-width:44ch;font-weight:300;margin-bottom:2.5rem;opacity:0;animation:rise .7s 1.8s forwards;}
+.hero-desc strong{color:var(--white);font-weight:500;}
+
+.hero-cta{display:flex;gap:1rem;opacity:0;animation:rise .6s 2s forwards;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.8rem;font-size:.72rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;font-family:'Space Grotesk',sans-serif;transition:all .25s;border-radius:4px;}
+.btn-fill{background:linear-gradient(135deg,var(--accent),#8b85ff);color:#fff;box-shadow:0 4px 15px rgba(108,99,255,.35);}
+.btn-fill:hover{filter:brightness(1.15);transform:translateY(-2px);}
+.btn-out{border:1px solid var(--border);color:var(--dim);background:rgba(8,10,22,.6);}
+.btn-out:hover{border-color:var(--accent);color:var(--white);background:rgba(108,99,255,.1);}
+
+.scroll-hint{margin-top:2.5rem;display:flex;align-items:center;gap:.8rem;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:#44516d;font-family:'JetBrains Mono',monospace;opacity:0;animation:rise .5s 2.2s forwards;}
+.sh-line{width:26px;height:1px;background:#44516d;animation:shp 2s 2.6s infinite alternate;}
+@keyframes shp{from{width:16px;}to{width:34px;}}
+
+.hero-right{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8rem 2rem 4rem;gap:2rem;}
+.photo-orb{position:relative;width:290px;height:290px;flex-shrink:0;opacity:0;animation:rise .8s .8s forwards;}
+.photo-orb::before{content:'';position:absolute;inset:-16px;border-radius:50%;background:conic-gradient(var(--accent),var(--cyan),var(--green),var(--orange),var(--accent));animation:spin 6s linear infinite;z-index:0;}
+.photo-orb::after{content:'';position:absolute;inset:-8px;border-radius:50%;background:var(--bg);z-index:1;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.photo-inner{position:absolute;inset:0;border-radius:50%;z-index:2;background:linear-gradient(135deg,#0d1024,#141830);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;width:100%;max-width:380px;background:var(--border);border:1px solid var(--border);opacity:0;animation:rise .6s 1.1s forwards;border-radius:6px;overflow:hidden;}
+.stat{background:rgba(4,5,10,.92);padding:1.2rem;text-align:center;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--accent);display:block;line-height:1;}
+.stat-label{font-size:.57rem;text-transform:uppercase;letter-spacing:.18em;color:var(--dim);font-family:'JetBrains Mono',monospace;}
+
+@keyframes rise{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
+
+/* ── MARQUEE TICKER ── */
+.mq{background:linear-gradient(90deg,var(--accent),var(--cyan),var(--green),var(--orange),var(--accent));background-size:400% 100%;animation:mqs 6s linear infinite;padding:.6rem 0;overflow:hidden;white-space:nowrap;}
+@keyframes mqs{0%{background-position:0%}100%{background-position:400%}}
+.mq-track{display:inline-block;animation:mqr 28s linear infinite;}
+.mq-track span{display:inline-flex;align-items:center;gap:.5rem;font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.18em;color:rgba(0,0,0,.88);padding:0 1.8rem;}
+.mq-icon{width:16px;height:16px;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));}
+@keyframes mqr{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── SECTIONS BASE ── */
+section{padding:6.5rem 3.5rem;max-width:1400px;margin:0 auto;}
+.sh{display:flex;align-items:center;gap:1.5rem;margin-bottom:3.5rem;}
+.sn{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--accent);letter-spacing:.2em;white-space:nowrap;}
+.st{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--white);letter-spacing:.06em;line-height:1;}
+.sl{flex:1;height:1px;background:linear-gradient(to right,var(--border),transparent);}
+
+/* ── ABOUT ── */
+.about{background:rgba(4,5,10,.75);}
+.about-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:start;}
+.about-bio p{font-size:.95rem;line-height:1.95;color:var(--dim);font-weight:300;}
+.about-bio p+p{margin-top:1.4rem;}
+.about-bio strong{color:var(--white);font-weight:500;}
+.info-table{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:rgba(8,10,22,.6);}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.3rem;border-bottom:1px solid var(--border);}
+.info-row:last-child{border-bottom:none;}
+.info-k{font-size:.62rem;text-transform:uppercase;letter-spacing:.2em;color:var(--dim);font-family:'JetBrains Mono',monospace;}
+.info-v{font-size:.88rem;color:var(--white);font-weight:500;}
+.gr{color:var(--green);}
+
+/* ── EDUCATION ── */
+.education{background:rgba(6,7,16,.8);}
+.edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+.edu-card{position:relative;padding:2rem;background:rgba(8,9,22,.9);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:border-color .3s,transform .3s;}
+.edu-card:hover{border-color:var(--accent);transform:translateY(-4px);}
+.edu-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.edu-card:hover::before{transform:scaleX(1);}
+.edu-icon{width:46px;height:46px;border-radius:10px;background:rgba(108,99,255,.1);border:1px solid rgba(108,99,255,.22);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:1.1rem;}
+.edu-deg{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;letter-spacing:.04em;color:var(--white);margin-bottom:.32rem;line-height:1.1;}
+.edu-sch{font-size:.82rem;color:var(--accent);font-weight:500;margin-bottom:.55rem;}
+.edu-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.9rem;}
+.etag{font-family:'JetBrains Mono',monospace;font-size:.57rem;letter-spacing:.1em;padding:.22rem .6rem;border:1px solid var(--border);color:var(--dim);border-radius:3px;}
+.etag.hl{border-color:rgba(0,212,255,.3);color:var(--cyan);}
+.edu-desc{font-size:.82rem;line-height:1.8;color:var(--dim);font-weight:300;}
+
+/* ── EXPERIENCE ── */
+.experience{background:rgba(4,5,10,.85);}
+.exp-list{display:flex;flex-direction:column;position:relative;}
+.exp-list::before{content:'';position:absolute;left:21px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent) 0%,transparent 100%);}
+.exp-item{display:grid;grid-template-columns:44px 1fr;gap:1.8rem;padding:2rem 0 2.5rem;border-bottom:1px solid var(--border);}
+.exp-item:last-child{border-bottom:none;}
+.exp-dot{width:44px;height:44px;border-radius:50%;background:rgba(108,99,255,.08);border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;position:relative;z-index:1;flex-shrink:0;transition:background .3s;}
+.exp-item:hover .exp-dot{background:rgba(108,99,255,.22);}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.45rem;}
+.exp-role{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.05em;color:var(--white);line-height:1;}
+.exp-badge{font-family:'JetBrains Mono',monospace;font-size:.57rem;letter-spacing:.12em;padding:.28rem .75rem;background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.28);color:var(--accent);border-radius:3px;}
+.exp-company{font-size:.88rem;color:var(--cyan);font-weight:600;margin-bottom:.25rem;}
+.exp-period{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--dim);letter-spacing:.1em;margin-bottom:.95rem;}
+.exp-desc{font-size:.85rem;line-height:1.88;color:var(--dim);font-weight:300;margin-bottom:.9rem;}
+.exp-tags{display:flex;flex-wrap:wrap;gap:.38rem;}
+.exp-tag{display:inline-flex;align-items:center;gap:.38rem;font-size:.57rem;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;padding:.24rem .6rem;border:1px solid var(--border);color:var(--dim);background:rgba(8,10,22,.5);border-radius:3px;}
+.exp-tag img{width:13px;height:13px;}
+
+/* ── SKILLS ── */
+.skills{background:rgba(6,7,16,.8);}
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+.sk-card{background:rgba(4,5,10,.95);padding:2rem 1.8rem;position:relative;overflow:hidden;transition:background .25s;}
+.sk-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.sk-card:hover::after{transform:scaleX(1);}
+.sk-card:hover{background:rgba(8,10,22,.9);}
+.sk-ico{font-size:1.55rem;margin-bottom:1rem;display:block;}
+.sk-name{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--white);margin-bottom:.8rem;letter-spacing:.06em;}
+.sk-tags{display:flex;flex-wrap:wrap;gap:.38rem;}
+.sk-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.57rem;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;padding:.28rem .6rem;border:1px solid var(--border);color:var(--dim);background:rgba(6,8,18,.8);border-radius:4px;transition:all .2s;}
+.sk-tag:hover{border-color:var(--accent);color:var(--white);background:rgba(108,99,255,.14);transform:translateY(-1px);}
+.sk-tag img{width:13px;height:13px;}
+
+/* ── PROJECTS ── */
+.projects{background:rgba(4,5,10,.88);}
+.pj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.pj-card{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:6px;background:rgba(8,10,22,.95);transition:border-color .35s ease,transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;}
+.pj-card:hover{border-color:rgba(108,99,255,.45);transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(108,99,255,.06);}
+.pj-card.pj-featured{grid-column:1 / -1;display:grid;grid-template-columns:1.15fr 1fr;min-height:340px;}
+.pj-preview{position:relative;height:240px;overflow:hidden;background:#060810;flex-shrink:0;}
+.pj-card.pj-featured .pj-preview{height:auto;min-height:340px;}
+.pj-preview-inner{width:100%;height:100%;transition:transform .6s cubic-bezier(.22,1,.36,1);}
+.pj-card:hover .pj-preview-inner{transform:scale(1.03);}
+.pj-info{padding:26px 30px;display:flex;flex-direction:column;justify-content:center;gap:12px;}
+.pj-card.pj-featured .pj-info{padding:36px 42px;}
+.pj-num{font-family:'JetBrains Mono',monospace;font-size:.57rem;color:var(--accent);letter-spacing:.22em;text-transform:uppercase;}
+.pj-name{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--white);letter-spacing:.04em;line-height:1;}
+.pj-card.pj-featured .pj-name{font-size:2.6rem;}
+.pj-stack{font-family:'JetBrains Mono',monospace;font-size:.57rem;color:var(--cyan);letter-spacing:.1em;}
+.pj-desc{font-size:.82rem;line-height:1.8;color:var(--dim);font-weight:300;}
+.pj-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.pj-tag{display:inline-flex;align-items:center;gap:.38rem;font-size:.55rem;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;padding:.24rem .58rem;border:1px solid var(--border);color:var(--dim);background:rgba(8,10,22,.6);border-radius:3px;}
+.pj-tag img{width:12px;height:12px;}
+.pj-actions{display:flex;gap:14px;align-items:center;margin-top:4px;}
+.pl{display:inline-flex;align-items:center;gap:.4rem;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--white);text-decoration:none;font-weight:600;font-family:'Space Grotesk',sans-serif;transition:color .2s;}
+.pl::after{content:'↗';transition:transform .2s;}
+.pl:hover{color:var(--accent);}
+.pl:hover::after{transform:translate(2px,-2px);}
+.pl.ghost{color:var(--dim);}
+.pl.ghost:hover{color:var(--accent);}
+.live-badge{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.18em;padding:3px 10px;border:1px solid rgba(0,255,136,.25);color:var(--green);background:rgba(0,255,136,.05);border-radius:2px;width:fit-content;}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:ldot 1.8s ease-in-out infinite;}
+@keyframes ldot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.6);}}
+
+/* Mock Previews */
+.mock-subtrack{width:100%;height:100%;background:#060c16;padding:18px;display:flex;flex-direction:column;gap:11px;font-family:'JetBrains Mono',monospace;}
+.m-topbar{display:flex;align-items:center;justify-content:space-between;}
+.m-logo-txt{font-size:11px;color:#6c63ff;}
+.m-live-pill{display:flex;align-items:center;gap:4px;font-size:9px;color:var(--green);border:1px solid rgba(0,255,136,.2);padding:2px 8px;border-radius:2px;background:rgba(0,255,136,.04);}
+.m-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.m-stat-box{background:#0c1828;border:1px solid rgba(255,255,255,.04);border-radius:6px;padding:10px;}
+.m-sv{font-size:17px;font-weight:700;color:#fff;}
+.m-sv.c-acc{color:#6c63ff;}
+.m-sl{font-size:8px;color:#4a5568;margin-top:2px;}
+.m-list{display:flex;flex-direction:column;gap:6px;}
+.m-row{display:flex;align-items:center;gap:9px;background:#0c1828;border-radius:6px;padding:8px 10px;border:1px solid rgba(255,255,255,.03);}
+.m-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.m-rn{font-size:10px;color:#c8d3e0;flex:1;}
+.m-rp{font-size:10px;color:#4a5568;}
+.m-chip{font-size:9px;padding:2px 6px;border-radius:3px;}
+.chip-soon{background:rgba(248,113,113,.12);color:#f87171;}
+.chip-ok{background:rgba(0,255,136,.1);color:var(--green);}
+
+.mock-notmon{width:100%;height:100%;background:#060810;padding:16px;display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;}
+.m-ai-hdr{font-size:9px;color:var(--cyan);letter-spacing:2px;margin-bottom:2px;}
+.m-insight-row{display:flex;gap:6px;margin-top:4px;}
+.m-ins{flex:1;background:#0d1a2a;border-radius:6px;padding:9px;border-left:2px solid var(--accent);}
+.m-ins-v{font-size:15px;font-weight:700;color:#fff;}
+.m-ins-l{font-size:8px;color:#4a5568;margin-top:2px;}
+
+.mock-ml{width:100%;height:100%;background:#060810;padding:16px;display:flex;flex-direction:column;gap:9px;font-family:'JetBrains Mono',monospace;}
+.m-ml-hdr{font-size:9px;color:#818cf8;letter-spacing:2px;}
+.m-model-row{display:flex;align-items:center;gap:9px;background:#0d1a2a;border-radius:6px;padding:8px 10px;}
+.m-mn{font-size:10px;color:#c8d3e0;flex:1;}
+.m-bar{width:75px;height:3px;background:#1e293b;border-radius:2px;overflow:hidden;}
+.m-fill{height:100%;background:#818cf8;border-radius:2px;}
+.m-av{font-size:10px;color:#818cf8;min-width:34px;text-align:right;}
+.m-conf{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:2px;}
+.m-cc{background:#0d1a2a;border-radius:5px;padding:8px;text-align:center;}
+.m-cc-v{font-size:13px;font-weight:700;color:#fff;}
+.m-cc-l{font-size:8px;color:#4a5568;margin-top:2px;}
+.m-cc.hl .m-cc-v{color:#818cf8;}
+
+/* ── CONTACT ── */
+.contact{background:linear-gradient(135deg,rgba(108,99,255,.06),rgba(0,212,255,.03));border-top:1px solid var(--border);}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.contact-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,6vw,6rem);line-height:.88;letter-spacing:.02em;color:var(--white);margin-bottom:1.5rem;}
+.contact-big span{background:linear-gradient(90deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.contact-sub{font-size:.9rem;color:var(--dim);line-height:1.85;max-width:38ch;}
+.c-links{display:flex;flex-direction:column;}
+.c-link{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--white);transition:padding-left .2s;}
+.c-link:hover{padding-left:.8rem;}
+.c-plat{font-size:.57rem;text-transform:uppercase;letter-spacing:.2em;color:var(--dim);font-family:'JetBrains Mono',monospace;}
+.c-val{font-size:.9rem;font-weight:600;}
+.c-arr{color:var(--dim);transition:color .2s,transform .2s;}
+.c-link:hover .c-arr{color:var(--accent);transform:rotate(-45deg);}
+
+footer{background:rgba(4,5,10,.99);padding:1.6rem 3.5rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);position:relative;z-index:2;}
+footer p{font-size:.62rem;color:#475569;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;}
+
+.fi{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s;}
+.fi.on{opacity:1;transform:none;}
+
+/* ── MOBILE / PHONE RESPONSIVE PERFECTION ── */
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  
+  .hero{
+    grid-template-columns:1fr;
+    display:flex;
+    flex-direction:column;
+    min-height:auto;
+  }
+  .hero-left{
+    padding:6.5rem 1.5rem 2rem;
+    order:1;
+  }
+  .hero-right{
+    padding:1rem 1.5rem 4rem;
+    order:2;
+    gap:1.8rem;
+  }
+  .photo-orb{
+    width:200px;
+    height:200px;
+  }
+  .hero-name{
+    font-size:clamp(3.2rem,14vw,5.5rem);
+    margin-bottom:1.5rem;
+  }
+  .hero-desc{
+    font-size:.88rem;
+    max-width:100%;
+    margin-bottom:2rem;
+  }
+  .hero-cta{
+    gap:.8rem;
+  }
+  .hero-cta .btn{
+    padding:.8rem 1.4rem;
+  }
+  .stats-grid{
+    max-width:100%;
+  }
+
+  section{
+    padding:4.5rem 1.5rem;
+  }
+  .st{
+    font-size:2.4rem;
+  }
+  .sh{
+    margin-bottom:2.5rem;
+  }
+
+  .about-wrap,
+  .edu-grid,
+  .contact-inner{
+    grid-template-columns:1fr;
+    gap:2.5rem;
+  }
+  .sk-grid{
+    grid-template-columns:1fr;
+  }
+  .pj-grid{
+    grid-template-columns:1fr;
+  }
+  .pj-card.pj-featured{
+    grid-template-columns:1fr;
+  }
+  .pj-card.pj-featured .pj-preview{
+    min-height:220px;
+    height:220px;
+  }
+  .pj-card.pj-featured .pj-info{
+    padding:24px 20px;
+  }
+  .pj-info{
+    padding:20px;
+  }
+  .pj-card.pj-featured .pj-name{
+    font-size:2rem;
+  }
+
+  footer{
+    padding:1.4rem 1.5rem;
+    flex-direction:column;
+    gap:8px;
+    text-align:center;
+  }
 }
-.dock-item.active::after{
-  content:'';
-  position:absolute;
-  bottom:4px;
-  width:14px;
-  height:3px;
-  background:var(--accent);
-  border-radius:3px;
-  box-shadow:0 0 8px var(--accent);
+
+@media(max-width:480px){
+  .hero-left{
+    padding:5.5rem 1.2rem 1.5rem;
+  }
+  .hero-right{
+    padding:0.5rem 1.2rem 3rem;
+  }
+  .photo-orb{
+    width:160px;
+    height:160px;
+  }
+  .hero-cta{
+    flex-direction:column;
+    width:100%;
+  }
+  .hero-cta .btn{
+    justify-content:center;
+    width:100%;
+  }
+  section{
+    padding:3.5rem 1.2rem;
+  }
+  .stat-num{
+    font-size:1.6rem;
+  }
 }
 </style>
 </head>
 <body>
 
-<!-- Particle Canvas Background -->
-<canvas id="bg-canvas"></canvas>
+<canvas id="particles"></canvas>
+<div id="cur"></div><div id="cur-ring"></div>
 
-<!-- Mobile App Container -->
-<div class="app-container">
+<!-- Mobile Nav Overlay -->
+<div class="mobile-nav-overlay" id="navOverlay" onclick="closeNav()"></div>
 
-  <!-- Sticky Top App Bar -->
-  <header class="app-topbar">
-    <a href="#hero" class="topbar-brand">
-      <div class="brand-avatar">A</div>
-      <div class="brand-name">~/Ayan<span>.app</span></div>
-    </a>
-    <div class="topbar-right">
-      <div class="status-pill">
-        <span class="status-dot"></span> Open to Work
-      </div>
-      <a href="Ayan_Paul_Resume.pdf" target="_blank" download="Ayan_Paul_Resume.pdf" class="resume-btn-top">
-        Resume ⤓
-      </a>
-    </div>
-  </header>
-
-  <!-- SECTION 1: HERO HOME -->
-  <section class="app-section" id="hero">
-    <div class="hero-card">
-      <div class="hero-profile-row">
-        <div class="avatar-orb">
-          <div class="avatar-inner">
-            <img src="Ayan_pic.png" alt="Ayan Paul Profile">
-          </div>
-        </div>
-        <div class="hero-info-col">
-          <h1 class="hero-heading">AYAN <span>PAUL</span></h1>
-          <div class="role-pill">
-            <span id="role-type"></span><span id="role-cur"></span>
-          </div>
-        </div>
-      </div>
-      
-      <p class="hero-desc">
-        Final-year <strong>CSE (AI &amp; ML)</strong> student at Brainware University. Specializing in <strong>Full-Stack MERN</strong> development, <strong>LLM-Integrated Web Apps</strong>, and <strong>Applied ML</strong> pipelines.
-      </p>
-
-      <div class="hero-cta-grid">
-        <a href="#contact" class="app-btn app-btn-primary" onclick="setTab('contact')">Let's Connect ↗</a>
-        <a href="#projects" class="app-btn app-btn-secondary" onclick="setTab('projects')">View Projects</a>
-      </div>
-
-      <!-- Quick Stats Widget Grid -->
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-number">150+</div>
-          <div class="stat-label">DSA Solved</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-number">8.32</div>
-          <div class="stat-label">CGPA Score</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-number">MERN+AI</div>
-          <div class="stat-label">Tech Stack</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tech Marquee Ticker -->
-    <div class="marquee-box">
-      <div class="marquee-track">
-        <span><img src="https://cdn.simpleicons.org/react/61dafb" alt="React">React.js</span>
-        <span><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" alt="Node.js">Node.js</span>
-        <span><img src="https://cdn.simpleicons.org/express/ffffff" alt="Express">Express.js</span>
-        <span><img src="https://cdn.simpleicons.org/mongodb/47a248" alt="MongoDB">MongoDB</span>
-        <span><img src="https://cdn.simpleicons.org/python/3776ab" alt="Python">Python</span>
-        <span><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" alt="PyTorch">PyTorch</span>
-        <span><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" alt="Tailwind">Tailwind</span>
-        <span><img src="https://cdn.simpleicons.org/vite/646cff" alt="Vite">Vite</span>
-        <span><img src="https://cdn.simpleicons.org/github/ffffff" alt="GitHub">Git/GitHub</span>
-        <!-- Repeat for seamless scrolling -->
-        <span><img src="https://cdn.simpleicons.org/react/61dafb" alt="React">React.js</span>
-        <span><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" alt="Node.js">Node.js</span>
-        <span><img src="https://cdn.simpleicons.org/express/ffffff" alt="Express">Express.js</span>
-        <span><img src="https://cdn.simpleicons.org/mongodb/47a248" alt="MongoDB">MongoDB</span>
-        <span><img src="https://cdn.simpleicons.org/python/3776ab" alt="Python">Python</span>
-        <span><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" alt="PyTorch">PyTorch</span>
-        <span><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" alt="Tailwind">Tailwind</span>
-        <span><img src="https://cdn.simpleicons.org/vite/646cff" alt="Vite">Vite</span>
-        <span><img src="https://cdn.simpleicons.org/github/ffffff" alt="GitHub">Git/GitHub</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 2: ABOUT & EDUCATION -->
-  <section class="app-section" id="about">
-    <div class="section-hdr">
-      <span class="section-badge">01</span>
-      <h2 class="section-title">ABOUT &amp; EDUCATION</h2>
-    </div>
-
-    <!-- Info Table Card -->
-    <div class="info-list">
-      <div class="info-item">
-        <span class="info-k">Name</span>
-        <span class="info-v">Ayan Paul</span>
-      </div>
-      <div class="info-item">
-        <span class="info-k">Degree</span>
-        <span class="info-v">B.Tech CSE (AI &amp; ML)</span>
-      </div>
-      <div class="info-item">
-        <span class="info-k">University</span>
-        <span class="info-v">Brainware University, Kolkata</span>
-      </div>
-      <div class="info-item">
-        <span class="info-k">CGPA</span>
-        <span class="info-v">8.32 / 10.0</span>
-      </div>
-      <div class="info-item">
-        <span class="info-k">Status</span>
-        <span class="info-v green">● Open to Work / Internships</span>
-      </div>
-    </div>
-
-    <!-- Education Timeline -->
-    <div class="edu-feed">
-      <div class="edu-card">
-        <div class="edu-header">
-          <div class="edu-icon">🎓</div>
-          <div>
-            <div class="edu-degree">B.Tech CSE (AI &amp; ML)</div>
-            <div class="edu-school">Brainware University, Kolkata</div>
-          </div>
-        </div>
-        <div class="edu-tags">
-          <span class="edu-tag">Aug 2023 — Jul 2027</span>
-          <span class="edu-tag hl">CGPA: 8.32 / 10.0</span>
-        </div>
-        <p class="edu-desc">Specializing in AI &amp; Machine Learning. Coursework: Data Structures, Algorithms, DBMS, OS, Networks, System Design, Generative AI.</p>
-      </div>
-
-      <div class="edu-card">
-        <div class="edu-header">
-          <div class="edu-icon">📚</div>
-          <div>
-            <div class="edu-degree">Higher Secondary &amp; Secondary</div>
-            <div class="edu-school">Bagati Ramgopal Ghosh High School</div>
-          </div>
-        </div>
-        <div class="edu-tags">
-          <span class="edu-tag">2021 — 2023 (HS)</span>
-          <span class="edu-tag hl">WBCHSE: 71%</span>
-          <span class="edu-tag">WBBSE X: 84%</span>
-        </div>
-        <p class="edu-desc">Science (PCMB) stream with solid fundamentals in mathematics and algorithmic logic.</p>
-      </div>
-
-      <div class="edu-card">
-        <div class="edu-header">
-          <div class="edu-icon">🏅</div>
-          <div>
-            <div class="edu-degree">Achievements &amp; Bootcamps</div>
-            <div class="edu-school">Hackathons &amp; Industry Platforms</div>
-          </div>
-        </div>
-        <p class="edu-desc">
-          • <strong>Top 10 Rank</strong> — NEXATHON 1.0 (2025) &amp; Adobe India Hackathon<br>
-          • <strong>GEN-AI Camp</strong> — AlgoUniversity Multimodal AI Bootcamp<br>
-          • <strong>Deloitte Data Analytics</strong> — Virtual Experience Simulation
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 3: EXPERIENCE -->
-  <section class="app-section" id="experience">
-    <div class="section-hdr">
-      <span class="section-badge">02</span>
-      <h2 class="section-title">WORK EXPERIENCE</h2>
-    </div>
-
-    <div class="exp-card">
-      <div class="exp-role">Web Development Intern</div>
-      <div class="exp-company">Future Interns · Remote</div>
-      <div class="exp-date">Jun 2025 — Jul 2025 · Completed</div>
-      <p class="exp-desc">
-        Engineered responsive front-end components and integrated RESTful APIs using Node.js to improve page performance. Awarded Certificate of Completion &amp; Letter of Recommendation.
-      </p>
-      <div class="exp-tags">
-        <span class="exp-tag"><img src="https://cdn.simpleicons.org/react/61dafb" alt="React">React</span>
-        <span class="exp-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" alt="Node">Node.js</span>
-        <span class="exp-tag"><img src="https://cdn.simpleicons.org/express/ffffff" alt="Express">Express</span>
-        <span class="exp-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" alt="MongoDB">MongoDB</span>
-      </div>
-    </div>
-
-    <div class="exp-card">
-      <div class="exp-role">Intern – Blockchain &amp; Big Data</div>
-      <div class="exp-company">NIELIT Kolkata (FutureSkills PRIME)</div>
-      <div class="exp-date">Jun 20 — Jun 28, 2025 · Completed</div>
-      <p class="exp-desc">
-        Participated in dual bootcamps covering Blockchain workflows, Big Data analytics, and Python Data Science toolkits on large-scale datasets.
-      </p>
-      <div class="exp-tags">
-        <span class="exp-tag"><img src="https://cdn.simpleicons.org/python/3776ab" alt="Python">Python</span>
-        <span class="exp-tag">Blockchain</span>
-        <span class="exp-tag">Big Data</span>
-        <span class="exp-tag">Data Science</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 4: SKILLS -->
-  <section class="app-section" id="skills">
-    <div class="section-hdr">
-      <span class="section-badge">03</span>
-      <h2 class="section-title">SKILLS &amp; TECH STACK</h2>
-    </div>
-
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="skill-title">💻 Languages</div>
-        <div class="skill-badges">
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/python/3776ab" alt="Python">Python</span>
-          <span class="skill-pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java">Java</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/javascript/f7df1e" alt="JS">JavaScript</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/cplusplus/00599c" alt="C++">C++</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/mysql/4479a1" alt="SQL">SQL</span>
-        </div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-title">⚛️ Frontend</div>
-        <div class="skill-badges">
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/react/61dafb" alt="React">React.js</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/vite/646cff" alt="Vite">Vite</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" alt="Tailwind">Tailwind</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/figma/f24e1e" alt="Figma">Figma</span>
-        </div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-title">🛠️ Backend &amp; Auth</div>
-        <div class="skill-badges">
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" alt="Node">Node.js</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/express/ffffff" alt="Express">Express</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/jsonwebtokens/00d4ff" alt="JWT">JWT Auth</span>
-          <span class="skill-pill">REST APIs</span>
-        </div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-title">🧠 AI / ML &amp; LLMs</div>
-        <div class="skill-badges">
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/meta/00d4ff" alt="LLaMA">LLaMA 3.3</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" alt="PyTorch">PyTorch</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/openai/00ff88" alt="Groq">Groq SDK</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/flask/ffffff" alt="Flask">Flask</span>
-        </div>
-      </div>
-
-      <div class="skill-card" style="grid-column:1 / -1;">
-        <div class="skill-title">☁️ Databases, Cloud &amp; CS Core</div>
-        <div class="skill-badges">
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/mongodb/47a248" alt="Mongo">MongoDB</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/firebase/ffca28" alt="Firebase">Firebase</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/github/ffffff" alt="Git">Git/GitHub</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/vercel/ffffff" alt="Vercel">Vercel</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/render/00d4ff" alt="Render">Render</span>
-          <span class="skill-pill"><img src="https://cdn.simpleicons.org/leetcode/ffa116" alt="LeetCode">150+ LeetCode</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5: PROJECTS -->
-  <section class="app-section" id="projects">
-    <div class="section-hdr">
-      <span class="section-badge">04</span>
-      <h2 class="section-title">FEATURED PROJECTS</h2>
-    </div>
-
-    <div class="projects-feed">
-      
-      <!-- PROJECT 01: MockMentor AI -->
-      <div class="pj-card">
-        <div class="pj-banner">
-          <div class="pj-banner-top">
-            <span class="pj-badge"><span class="status-dot"></span>FLAGSHIP AI</span>
-            <span style="font-size:0.62rem;color:var(--cyan);font-family:var(--font-mono);">LLaMA 3.3-70B</span>
-          </div>
-          <div class="pj-banner-body">
-            <div style="color:var(--accent-light);margin-bottom:2px;">🎙️ AI Audio &amp; Code Auditor</div>
-            <div>Score: 9.2/10 · Keyword Match: 95%</div>
-          </div>
-        </div>
-        <div class="pj-content">
-          <div class="pj-num">Project 01</div>
-          <div class="pj-name">MockMentor AI</div>
-          <div class="pj-stack">React · Node.js · Express · MongoDB · Groq SDK · Monaco</div>
-          <p class="pj-desc">
-            Full-stack AI mock interview platform scoring candidate answers on clarity, depth, and keyword coverage using LLaMA 3.3-70B via Groq SDK. Features Monaco Editor code auditor, voice input, and heatmaps.
-          </p>
-          <div class="pj-tags">
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" alt="React">React</span>
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" alt="Node">Node.js</span>
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" alt="Mongo">MongoDB</span>
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/meta/00d4ff" alt="LLaMA">LLaMA 3.3</span>
-          </div>
-          <div class="pj-actions">
-            <a href="https://mockmentor-ai.vercel.app/" target="_blank" rel="noopener" class="pj-btn pj-btn-main">Live Demo ↗</a>
-            <a href="https://github.com/ayanpaul14/Mockmentor_AI" target="_blank" rel="noopener" class="pj-btn pj-btn-ghost">GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 02: WasteAI -->
-      <div class="pj-card">
-        <div class="pj-banner">
-          <div class="pj-banner-top">
-            <span class="pj-badge"><span class="status-dot"></span>COMPUTER VISION</span>
-            <span style="font-size:0.62rem;color:var(--green);font-family:var(--font-mono);">87.24% Test Acc</span>
-          </div>
-          <div class="pj-banner-body">
-            <div style="color:var(--green);margin-bottom:2px;">📷 Real-time 6-Class Inference</div>
-            <div>MobileNetV3 PyTorch Model</div>
-          </div>
-        </div>
-        <div class="pj-content">
-          <div class="pj-num">Project 02</div>
-          <div class="pj-name">WasteAI Classifier</div>
-          <div class="pj-stack">Python · PyTorch · MobileNetV3 · Flask · Render</div>
-          <p class="pj-desc">
-            MobileNetV3 image classifier sorting waste into 6 categories with 87.24% test accuracy (90.45% best validation). Flask inference API deployed on Render with drag-and-drop UI.
-          </p>
-          <div class="pj-tags">
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/python/3776ab" alt="Python">Python</span>
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" alt="PyTorch">PyTorch</span>
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/flask/ffffff" alt="Flask">Flask</span>
-          </div>
-          <div class="pj-actions">
-            <a href="https://waste-classifier-abgj.onrender.com/" target="_blank" rel="noopener" class="pj-btn pj-btn-main">Live Demo ↗</a>
-            <a href="https://github.com/ayanpaul14/waste-classifier" target="_blank" rel="noopener" class="pj-btn pj-btn-ghost">GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 03: SecureVote -->
-      <div class="pj-card">
-        <div class="pj-banner">
-          <div class="pj-banner-top">
-            <span class="pj-badge"><span class="status-dot"></span>SECURITY &amp; AUTH</span>
-            <span style="font-size:0.62rem;color:var(--cyan);font-family:var(--font-mono);">Aadhaar Verified</span>
-          </div>
-          <div class="pj-banner-body">
-            <div style="color:var(--cyan);margin-bottom:2px;">🔐 JWT + Bcrypt Hashing</div>
-            <div>Chart.js Real-time Dashboard</div>
-          </div>
-        </div>
-        <div class="pj-content">
-          <div class="pj-num">Project 03</div>
-          <div class="pj-name">SecureVote System</div>
-          <div class="pj-stack">React · Node.js · Express · MongoDB · JWT · Bcrypt</div>
-          <p class="pj-desc">
-            Secure voting platform with Aadhaar identity verification, JWT RBAC control, and bcrypt password encryption. Live Chart.js results dashboard optimized with parallel DB calls.
-          </p>
-          <div class="pj-tags">
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" alt="React">React</span>
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" alt="Mongo">MongoDB</span>
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/jsonwebtokens/00d4ff" alt="JWT">JWT</span>
-          </div>
-          <div class="pj-actions">
-            <a href="https://voting-app-azure-gamma.vercel.app/" target="_blank" rel="noopener" class="pj-btn pj-btn-main">Live Demo ↗</a>
-            <a href="https://github.com/ayanpaul14/voting-app" target="_blank" rel="noopener" class="pj-btn pj-btn-ghost">GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 04: SubTrack -->
-      <div class="pj-card">
-        <div class="pj-banner">
-          <div class="pj-banner-top">
-            <span class="pj-badge"><span class="status-dot"></span>UTILITY APP</span>
-            <span style="font-size:0.62rem;color:var(--orange);font-family:var(--font-mono);">Smart Alerts</span>
-          </div>
-          <div class="pj-banner-body">
-            <div style="color:var(--orange);margin-bottom:2px;">💳 Email Charge Reminder</div>
-            <div>Spending Analytics &amp; OAuth</div>
-          </div>
-        </div>
-        <div class="pj-content">
-          <div class="pj-num">Project 04</div>
-          <div class="pj-name">SubTrack Manager</div>
-          <div class="pj-stack">React · Node.js · Express · MongoDB · Firebase</div>
-          <p class="pj-desc">
-            Subscription tracker sending automated email alerts 7/3/1 days prior to renewal. Gmail auto-detection, spending analytics, and Google OAuth integration.
-          </p>
-          <div class="pj-tags">
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" alt="React">React</span>
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/firebase/ffca28" alt="Firebase">Firebase</span>
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/vercel/ffffff" alt="Vercel">Vercel</span>
-          </div>
-          <div class="pj-actions">
-            <a href="https://subtrack-sooty.vercel.app/" target="_blank" rel="noopener" class="pj-btn pj-btn-main">Live Demo ↗</a>
-            <a href="https://github.com/ayanpaul14/subscription-manager" target="_blank" rel="noopener" class="pj-btn pj-btn-ghost">GitHub</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 05: NotMon AI -->
-      <div class="pj-card">
-        <div class="pj-banner">
-          <div class="pj-banner-top">
-            <span class="pj-badge"><span class="status-dot"></span>PRODUCTIVITY</span>
-            <span style="font-size:0.62rem;color:var(--accent-light);font-family:var(--font-mono);">Gemini API</span>
-          </div>
-          <div class="pj-banner-body">
-            <div style="color:var(--accent-light);margin-bottom:2px;">📝 Smart Note Generator</div>
-            <div>LLM Summaries &amp; Action Items</div>
-          </div>
-        </div>
-        <div class="pj-content">
-          <div class="pj-num">Project 05</div>
-          <div class="pj-name">NotMon AI</div>
-          <div class="pj-stack">React · Node.js · Gemini API · Tailwind</div>
-          <p class="pj-desc">
-            AI note-taking productivity app generating structured notes, action items, and summaries from raw text using Large Language Models.
-          </p>
-          <div class="pj-tags">
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" alt="React">React</span>
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/google/ffffff" alt="Gemini">Gemini API</span>
-            <span class="pj-tag"><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" alt="Tailwind">Tailwind</span>
-          </div>
-          <div class="pj-actions">
-            <a href="https://notmon-ai.vercel.app/" target="_blank" rel="noopener" class="pj-btn pj-btn-main">Live Demo ↗</a>
-            <a href="https://github.com/ayanpaul14/notmon-ai" target="_blank" rel="noopener" class="pj-btn pj-btn-ghost">GitHub</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- SECTION 6: CONTACT -->
-  <section class="app-section" id="contact">
-    <div class="section-hdr">
-      <span class="section-badge">05</span>
-      <h2 class="section-title">GET IN TOUCH</h2>
-    </div>
-
-    <div class="contact-list">
-      <a href="mailto:ayanpaul626@gmail.com" class="contact-tile">
-        <div class="contact-tile-left">
-          <div class="contact-icon">✉️</div>
-          <div>
-            <div class="contact-plat">Email</div>
-            <div class="contact-val">ayanpaul626@gmail.com</div>
-          </div>
-        </div>
-        <span class="contact-arr">↗</span>
-      </a>
-
-      <a href="tel:+918017926684" class="contact-tile">
-        <div class="contact-tile-left">
-          <div class="contact-icon">📞</div>
-          <div>
-            <div class="contact-plat">Phone</div>
-            <div class="contact-val">+91 8017926684</div>
-          </div>
-        </div>
-        <span class="contact-arr">↗</span>
-      </a>
-
-      <a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" rel="noopener" class="contact-tile">
-        <div class="contact-tile-left">
-          <div class="contact-icon">💼</div>
-          <div>
-            <div class="contact-plat">LinkedIn</div>
-            <div class="contact-val">ayan-paul-0b63a2336</div>
-          </div>
-        </div>
-        <span class="contact-arr">↗</span>
-      </a>
-
-      <a href="https://github.com/ayanpaul14" target="_blank" rel="noopener" class="contact-tile">
-        <div class="contact-tile-left">
-          <div class="contact-icon">🐙</div>
-          <div>
-            <div class="contact-plat">GitHub</div>
-            <div class="contact-val">github.com/ayanpaul14</div>
-          </div>
-        </div>
-        <span class="contact-arr">↗</span>
-      </a>
-
-      <a href="https://leetcode.com/u/ayanpaul14/" target="_blank" rel="noopener" class="contact-tile">
-        <div class="contact-tile-left">
-          <div class="contact-icon">🧩</div>
-          <div>
-            <div class="contact-plat">LeetCode</div>
-            <div class="contact-val">150+ Solved</div>
-          </div>
-        </div>
-        <span class="contact-arr">↗</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="app-footer">
-    © 2026 Ayan Paul. All rights reserved.
-  </footer>
-
+<!-- Mobile Nav Drawer -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-label">Navigation</div>
+  <a href="#about" onclick="closeNav()">About</a>
+  <a href="#education" onclick="closeNav()">Education</a>
+  <a href="#experience" onclick="closeNav()">Experience</a>
+  <a href="#skills" onclick="closeNav()">Skills</a>
+  <a href="#projects" onclick="closeNav()">Projects</a>
+  <a href="#contact" onclick="closeNav()">Contact</a>
+  <div class="mobile-nav-footer">© 2026 Ayan Paul</div>
 </div>
 
-<!-- Floating Glass Bottom Dock (Tab Bar) -->
-<nav class="app-bottom-dock">
-  <a href="#hero" class="dock-item active" id="tab-hero" onclick="setTab('hero')">
-    <span class="dock-icon">🏠</span>
-    <span>Home</span>
-  </a>
-  <a href="#about" class="dock-item" id="tab-about" onclick="setTab('about')">
-    <span class="dock-icon">👤</span>
-    <span>About</span>
-  </a>
-  <a href="#skills" class="dock-item" id="tab-skills" onclick="setTab('skills')">
-    <span class="dock-icon">⚡</span>
-    <span>Skills</span>
-  </a>
-  <a href="#projects" class="dock-item" id="tab-projects" onclick="setTab('projects')">
-    <span class="dock-icon">🚀</span>
-    <span>Work</span>
-  </a>
-  <a href="#contact" class="dock-item" id="tab-contact" onclick="setTab('contact')">
-    <span class="dock-icon">📬</span>
-    <span>Contact</span>
-  </a>
+<!-- Desktop/Mobile Navigation Bar -->
+<nav>
+  <a href="#" class="logo"><em>~/</em>Ayan</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
+<!-- HERO -->
+<section class="hero" id="hero" style="padding:0;max-width:100%;">
+  <div class="hero-left">
+    <div class="role-badge"><span id="role-text"></span><span id="role-cur"></span></div>
+    <h1 class="hero-name">
+      <span class="nl c1" id="nl1">HI I'M</span>
+      <span class="nl c2" id="nl2">AYAN PAUL</span>
+    </h1>
+    <p class="hero-desc">
+      Final-year <strong>CSE (AI &amp; ML)</strong> student specializing in <strong>Full-Stack MERN Development</strong>, <strong>LLM-Integrated Web Applications</strong>, and <strong>Applied Machine Learning</strong>. Building production-grade web applications, REST/JWT-secured backends, and deploying AI models end-to-end.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-fill">Let's Connect ↗</a>
+      <a href="Ayan_Paul_Resume.pdf" target="_blank" download="Ayan_Paul_Resume.pdf" class="btn btn-out">Resume ⤓</a>
+      <a href="#projects" class="btn btn-out">View Work</a>
+    </div>
+    <div class="scroll-hint"><span class="sh-line"></span>Scroll to explore</div>
+  </div>
+  <div class="hero-right">
+    <div class="photo-orb">
+      <div class="photo-inner">
+        <img src="Ayan_pic.png" alt="Ayan Paul" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat"><span class="stat-num">150+</span><span class="stat-label">DSA Solved (LeetCode)</span></div>
+      <div class="stat"><span class="stat-num">8.32</span><span class="stat-label">CGPA (Brainware Univ)</span></div>
+      <div class="stat"><span class="stat-num">MERN+AI</span><span class="stat-label">TECH STACK</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH MARQUEE -->
+<div class="mq">
+  <div class="mq-track">
+    <span><img src="https://cdn.simpleicons.org/react/61dafb" class="mq-icon" alt="React">React.js</span>
+    <span><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="mq-icon" alt="Node.js">Node.js</span>
+    <span><img src="https://cdn.simpleicons.org/express/ffffff" class="mq-icon" alt="Express">Express.js</span>
+    <span><img src="https://cdn.simpleicons.org/mongodb/47a248" class="mq-icon" alt="MongoDB">MongoDB</span>
+    <span><img src="https://cdn.simpleicons.org/python/3776ab" class="mq-icon" alt="Python">Python</span>
+    <span><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" class="mq-icon" alt="PyTorch">PyTorch</span>
+    <span><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" class="mq-icon" alt="Tailwind">Tailwind CSS</span>
+    <span><img src="https://cdn.simpleicons.org/vite/646cff" class="mq-icon" alt="Vite">Vite</span>
+    <span><img src="https://cdn.simpleicons.org/flask/ffffff" class="mq-icon" alt="Flask">Flask</span>
+    <span><img src="https://cdn.simpleicons.org/github/ffffff" class="mq-icon" alt="GitHub">Git/GitHub</span>
+    <!-- Repeat for infinite marquee effect -->
+    <span><img src="https://cdn.simpleicons.org/react/61dafb" class="mq-icon" alt="React">React.js</span>
+    <span><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="mq-icon" alt="Node.js">Node.js</span>
+    <span><img src="https://cdn.simpleicons.org/express/ffffff" class="mq-icon" alt="Express">Express.js</span>
+    <span><img src="https://cdn.simpleicons.org/mongodb/47a248" class="mq-icon" alt="MongoDB">MongoDB</span>
+    <span><img src="https://cdn.simpleicons.org/python/3776ab" class="mq-icon" alt="Python">Python</span>
+    <span><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" class="mq-icon" alt="PyTorch">PyTorch</span>
+    <span><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" class="mq-icon" alt="Tailwind">Tailwind CSS</span>
+    <span><img src="https://cdn.simpleicons.org/vite/646cff" class="mq-icon" alt="Vite">Vite</span>
+    <span><img src="https://cdn.simpleicons.org/flask/ffffff" class="mq-icon" alt="Flask">Flask</span>
+    <span><img src="https://cdn.simpleicons.org/github/ffffff" class="mq-icon" alt="GitHub">Git/GitHub</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="sh fi"><span class="sn">01 —</span><h2 class="st">About Me</h2><span class="sl"></span></div>
+  <div class="about-wrap">
+    <div class="about-bio fi">
+      <p>I'm a <strong>final-year Computer Science and Engineering student</strong> specializing in <strong>AI &amp; Machine Learning</strong> at <strong>Brainware University</strong> (CGPA: 8.32/10.0). My technical expertise spans <strong>Full-Stack MERN Development</strong>, <strong>LLM-Integrated Web Applications</strong>, and <strong>Applied Machine Learning</strong>.</p>
+      <p>I build production-grade web applications with a focus on system architecture, clean UX, REST/JWT security, and efficient data pipelines. With over <strong>150+ problems solved on LeetCode</strong>, I bring rigorous algorithmic problem solving and optimization to every project.</p>
+      <p>From building full-stack AI interview scoring platforms (<strong>MockMentor AI</strong>) to deploying computer vision inference pipelines (<strong>WasteAI</strong>), secure voting systems (<strong>SecureVote</strong>), and live subscription managers (<strong>SubTrack</strong>), I take ideas from concept to deployment.</p>
+    </div>
+    <div class="info-table fi">
+      <div class="info-row"><span class="info-k">Name</span><span class="info-v">Ayan Paul</span></div>
+      <div class="info-row"><span class="info-k">Location</span><span class="info-v">Tribeni, West Bengal, India</span></div>
+      <div class="info-row"><span class="info-k">University</span><span class="info-v">Brainware University, Kolkata</span></div>
+      <div class="info-row"><span class="info-k">Degree</span><span class="info-v">B.Tech CSE (AI &amp; ML) — Aug 2023 – Jul 2027</span></div>
+      <div class="info-row"><span class="info-k">CGPA</span><span class="info-v">8.32 / 10.0</span></div>
+      <div class="info-row"><span class="info-k">Email</span><span class="info-v">ayanpaul626@gmail.com</span></div>
+      <div class="info-row"><span class="info-k">Status</span><span class="info-v gr">● Open to Work / Internships</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="sh fi"><span class="sn">02 —</span><h2 class="st">Education</h2><span class="sl"></span></div>
+  <div class="edu-grid">
+    <div class="edu-card fi">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-deg">B.Tech — Computer Science &amp; Engineering (AI &amp; ML)</div>
+      <div class="edu-sch">Brainware University, Kolkata</div>
+      <div class="edu-meta"><span class="etag">Aug 2023 — Jul 2027</span><span class="etag hl">CGPA: 8.32 / 10.0</span></div>
+      <div class="edu-desc">Specializing in AI &amp; Machine Learning. Coursework: Data Structures &amp; Algorithms, DBMS, Operating Systems, Computer Networks, Object-Oriented Programming, System Design, Generative AI.</div>
+    </div>
+    <div class="edu-card fi">
+      <div class="edu-icon">📚</div>
+      <div class="edu-deg">Higher Secondary &amp; Secondary Education</div>
+      <div class="edu-sch">Bagati Ramgopal Ghosh High School, West Bengal</div>
+      <div class="edu-meta"><span class="etag">2021 — 2023 (HS)</span><span class="etag hl">WBCHSE: 71%</span><span class="etag">WBBSE Class X: 84%</span></div>
+      <div class="edu-desc">Completed Higher Secondary in Science (PCMB) and Secondary Education with strong foundation in mathematics and logical reasoning.</div>
+    </div>
+    <div class="edu-card fi">
+      <div class="edu-icon">⚡</div>
+      <div class="edu-deg">AI &amp; Generative AI Bootcamps</div>
+      <div class="edu-sch">AlgoUniversity &amp; Brainware University</div>
+      <div class="edu-meta"><span class="etag">2025 — 2026</span><span class="etag hl">Gen-AI &amp; Multimodal</span></div>
+      <div class="edu-desc">
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li style="margin-bottom:6px;"><strong>GEN-AI Camp (AlgoUniversity)</strong>: Intensive training in Generative AI, Multimodal AI, Prompt Engineering, and NLP.</li>
+          <li><strong>Fly Smart AI Drone Innovation Camp</strong>: Brainware University (Feb 3–6, 2026).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="edu-card fi">
+      <div class="edu-icon">🏅</div>
+      <div class="edu-deg">Achievements &amp; Certifications</div>
+      <div class="edu-sch">Hackathons &amp; Industry Platforms</div>
+      <div class="edu-meta"><span class="etag">2023 — Present</span><span class="etag hl">Competitive &amp; Certified</span></div>
+      <div class="edu-desc">
+        <ul style="list-style:none;padding:0;margin-top:5px;">
+          <li style="margin-bottom:6px;"><a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" style="text-decoration:none;color:inherit;"><strong>Top 10 Rank</strong> — NEXATHON 1.0 (2025) &amp; Adobe India Hackathon</a></li>
+          <li style="margin-bottom:6px;"><a href="https://leetcode.com/u/ayanpaul14/" target="_blank" style="text-decoration:none;color:inherit;"><strong>LeetCode Profile</strong> — 150+ DSA Problems Solved</a></li>
+          <li style="margin-bottom:6px;"><a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" style="text-decoration:none;color:inherit;">Deloitte Data Analytics Simulation — Deloitte Australia</a></li>
+          <li style="margin-bottom:6px;"><a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" style="text-decoration:none;color:inherit;">Introduction to Artificial Intelligence — LinkedIn Learning</a></li>
+          <li><a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" style="text-decoration:none;color:inherit;">TCS iON Career Edge — Young Professional</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="sh fi"><span class="sn">03 —</span><h2 class="st">Experience</h2><span class="sl"></span></div>
+  <div class="exp-list">
+    <div class="exp-item fi">
+      <div class="exp-dot">💼</div>
+      <div>
+        <div class="exp-top"><div class="exp-role">Web Development Intern</div><span class="exp-badge">Internship</span></div>
+        <div class="exp-company">Future Interns · Remote</div>
+        <div class="exp-period">Jun 2025 — Jul 2025 · Completed</div>
+        <div class="exp-desc">Engineered responsive front-end components and integrated RESTful APIs using Node.js to improve page performance and reliability. Recognized for outstanding performance with a Certificate of Completion and a Letter of Recommendation for consistent collaboration, initiative, and technical execution throughout the program.</div>
+        <div class="exp-tags">
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React.js</span>
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/express/ffffff" class="tech-icon" alt="Express">Express.js</span>
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB</span>
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/postman/ff6c37" class="tech-icon" alt="REST APIs">REST APIs</span>
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/git/f05032" class="tech-icon" alt="Git">Git</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item fi">
+      <div class="exp-dot">🎓</div>
+      <div>
+        <div class="exp-top"><div class="exp-role">Intern – Blockchain, Big Data &amp; Data Science Bootcamp</div><span class="exp-badge">FutureSkills PRIME</span></div>
+        <div class="exp-company">NIELIT Kolkata · Kolkata, WB (Remote)</div>
+        <div class="exp-period">Jun 20 — Jun 28, 2025 · Completed</div>
+        <div class="exp-desc">Completed dual bootcamps on Blockchain and Big Data &amp; Data Science under NIELIT Kolkata's FutureSkills PRIME initiative. Explored real-world applications of blockchain workflows and data science techniques on large-scale datasets using Python tooling.</div>
+        <div class="exp-tags">
+          <span class="exp-tag"><img src="https://cdn.simpleicons.org/python/3776ab" class="tech-icon" alt="Python">Python</span>
+          <span class="exp-tag">Blockchain</span>
+          <span class="exp-tag">Big Data</span>
+          <span class="exp-tag">Data Science</span>
+          <span class="exp-tag">FutureSkills PRIME</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="sh fi"><span class="sn">04 —</span><h2 class="st">Skills</h2><span class="sl"></span></div>
+  <div class="sk-grid fi">
+    <div class="sk-card">
+      <span class="sk-ico">💻</span>
+      <div class="sk-name">Languages</div>
+      <div class="sk-tags">
+        <span class="sk-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" class="tech-icon" alt="Java">Java</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/python/3776ab" class="tech-icon" alt="Python">Python</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/c/a8b9cc" class="tech-icon" alt="C">C</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/cplusplus/00599c" class="tech-icon" alt="C++">C++</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/mysql/4479a1" class="tech-icon" alt="SQL">SQL</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/javascript/f7df1e" class="tech-icon" alt="JS">JavaScript</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/html5/e34f26" class="tech-icon" alt="HTML5">HTML5</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/css/1572b6" class="tech-icon" alt="CSS3">CSS3</span>
+      </div>
+    </div>
+
+    <div class="sk-card">
+      <span class="sk-ico">⚛️</span>
+      <div class="sk-name">Frontend &amp; UI</div>
+      <div class="sk-tags">
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React.js</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/vite/646cff" class="tech-icon" alt="Vite">Vite</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" class="tech-icon" alt="Tailwind">Tailwind CSS</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/framer/00d4ff" class="tech-icon" alt="Framer">Framer Motion</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/figma/f24e1e" class="tech-icon" alt="Figma">Figma</span>
+      </div>
+    </div>
+
+    <div class="sk-card">
+      <span class="sk-ico">🛠️</span>
+      <div class="sk-name">Backend &amp; Auth</div>
+      <div class="sk-tags">
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/express/ffffff" class="tech-icon" alt="Express">Express.js</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/postman/ff6c37" class="tech-icon" alt="REST">REST APIs</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/jsonwebtokens/00d4ff" class="tech-icon" alt="JWT">JWT Auth</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/google/ffffff" class="tech-icon" alt="OAuth">Google OAuth</span>
+        <span class="sk-tag">System Architecture</span>
+      </div>
+    </div>
+
+    <div class="sk-card">
+      <span class="sk-ico">🧠</span>
+      <div class="sk-name">AI / ML &amp; LLMs</div>
+      <div class="sk-tags">
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/meta/00d4ff" class="tech-icon" alt="LLaMA">LLaMA 3.3-70B</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/openai/00ff88" class="tech-icon" alt="Groq">Groq SDK</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" class="tech-icon" alt="PyTorch">PyTorch</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/flask/ffffff" class="tech-icon" alt="Flask">Flask</span>
+        <span class="sk-tag">Generative AI</span>
+        <span class="sk-tag">Prompt Engineering</span>
+        <span class="sk-tag">Machine Learning</span>
+        <span class="sk-tag">NLP Fundamentals</span>
+      </div>
+    </div>
+
+    <div class="sk-card">
+      <span class="sk-ico">☁️</span>
+      <div class="sk-name">Databases &amp; DevOps</div>
+      <div class="sk-tags">
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB Atlas</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/firebase/ffca28" class="tech-icon" alt="Firebase">Firebase</span>
+        <span class="sk-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" class="tech-icon" alt="AWS">AWS (EC2/S3)</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/git/f05032" class="tech-icon" alt="Git">Git/GitHub</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/vercel/ffffff" class="tech-icon" alt="Vercel">Vercel</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/render/00d4ff" class="tech-icon" alt="Render">Render</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/railway/ffffff" class="tech-icon" alt="Railway">Railway</span>
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/postman/ff6c37" class="tech-icon" alt="Postman">Postman</span>
+      </div>
+    </div>
+
+    <div class="sk-card">
+      <span class="sk-ico">⚡</span>
+      <div class="sk-name">Core CS &amp; Problem Solving</div>
+      <div class="sk-tags">
+        <span class="sk-tag"><img src="https://cdn.simpleicons.org/leetcode/ffa116" class="tech-icon" alt="LeetCode">150+ LeetCode Solved</span>
+        <span class="sk-tag">Data Structures &amp; Algorithms</span>
+        <span class="sk-tag">System Design</span>
+        <span class="sk-tag">DBMS</span>
+        <span class="sk-tag">Operating Systems</span>
+        <span class="sk-tag">OOP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="sh fi"><span class="sn">05 —</span><h2 class="st">Projects</h2><span class="sl"></span></div>
+  <div class="pj-grid fi">
+    
+    <!-- PROJECT 01: MockMentor AI (FLAGSHIP FEATURED) -->
+    <div class="pj-card pj-featured">
+      <div class="pj-preview">
+        <div class="pj-preview-inner">
+          <div class="mock-notmon" style="padding:20px;gap:10px;background:#060a14;">
+            <div class="m-ai-hdr" style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="color:var(--accent);">MOCKMENTOR AI · AI MOCK INTERVIEWER</span>
+              <span style="color:var(--green);font-size:8px;border:1px solid rgba(0,255,136,.3);padding:2px 6px;border-radius:2px;background:rgba(0,255,136,.06);">LLaMA 3.3-70B</span>
+            </div>
+            <div class="m-editor-window" style="background:rgba(13,26,42,.7);border-radius:6px;padding:12px;border:1px solid rgba(108,99,255,.25);">
+              <div style="font-size:10px;color:#fff;margin-bottom:6px;display:flex;justify-content:space-between;">
+                <span>📝 Coding_Round_Auditor.js (Monaco Editor)</span>
+                <span style="color:var(--cyan);font-size:8.5px;">[Voice Input 🎙️]</span>
+              </div>
+              <div style="font-size:9px;color:#00ff88;font-family:'JetBrains Mono',monospace;">&gt; AI Audit: Solution Optimal (O(N) Time, O(1) Space)</div>
+              <div style="font-size:8.5px;color:#7a8fa8;margin-top:4px;">Structured Feedback: Strong keyword coverage &amp; clear communication.</div>
+            </div>
+            <div class="m-insight-row">
+              <div class="m-ins" style="border-left-color:var(--accent);"><div class="m-ins-v">9.2 / 10</div><div class="m-ins-l">Answer Score</div></div>
+              <div class="m-ins" style="border-left-color:var(--cyan);"><div class="m-ins-v">Monaco</div><div class="m-ins-l">Code Auditor</div></div>
+              <div class="m-ins" style="border-left-color:var(--green);"><div class="m-ins-v">Heatmap</div><div class="m-ins-l">Progress Track</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pj-info">
+        <div class="pj-num">Project 01 · Flagship AI Platform</div>
+        <div class="pj-name">MockMentor AI</div>
+        <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
+        <div class="pj-stack">React · Node.js · Express.js · MongoDB · Groq SDK · Monaco Editor</div>
+        <div class="pj-desc">Full-stack AI mock interview platform scoring candidate answers on clarity, depth, and keyword coverage using LLaMA 3.3-70B via Groq SDK with structured JSON schemas. Features an in-browser coding round with Monaco Editor, AI code auditing, voice-input via Web Speech API, and GitHub-style session heatmap tracking.</div>
+        <div class="pj-tags">
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/express/ffffff" class="tech-icon" alt="Express">Express.js</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/meta/00d4ff" class="tech-icon" alt="LLaMA">LLaMA 3.3-70B</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/openai/00ff88" class="tech-icon" alt="Groq">Groq SDK</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/jsonwebtokens/00d4ff" class="tech-icon" alt="JWT">JWT Auth</span>
+        </div>
+        <div class="pj-actions">
+          <a href="https://mockmentor-ai.vercel.app/" target="_blank" rel="noopener" class="pl">View Live</a>
+          <a href="https://github.com/ayanpaul14/Mockmentor_AI" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 02: WasteAI – Smart Waste Classifier -->
+    <div class="pj-card">
+      <div class="pj-preview">
+        <div class="pj-preview-inner">
+          <div class="mock-ml">
+            <div class="m-ml-hdr">WASTEAI · COMPUTER VISION CLASSIFIER</div>
+            <div class="m-model-row"><div class="m-mn">Best Validation</div><div class="m-bar"><div class="m-fill" style="width:90.4%;background:#00ff88;"></div></div><div class="m-av">90.45%</div></div>
+            <div class="m-model-row"><div class="m-mn">Test Accuracy</div><div class="m-bar"><div class="m-fill" style="width:87.2%;background:#6c63ff;"></div></div><div class="m-av">87.24%</div></div>
+            <div style="font-size:9px;color:#818cf8;font-family:'JetBrains Mono',monospace;margin-top:12px;">MOBILENETV3 · LIVE ON RENDER</div>
+            <div class="m-conf">
+              <div class="m-cc hl"><div class="m-cc-v">6 Classes</div><div class="m-cc-l">Real-time UI</div></div>
+              <div class="m-cc"><div class="m-cc-v">PyTorch</div><div class="m-cc-l">Transfer Learn</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pj-info">
+        <div class="pj-num">Project 02</div>
+        <div class="pj-name">WasteAI – Smart Classifier</div>
+        <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
+        <div class="pj-stack">Python · PyTorch · MobileNetV3 · Flask · Render</div>
+        <div class="pj-desc">Trained and deployed a MobileNetV3-based image classifier sorting waste into 6 categories in real time, reaching 87.24% test accuracy (90.45% best validation) via two-phase transfer learning. Diagnosed cross-class contamination and built a Flask inference pipeline with drag-and-drop UI and confidence scoring.</div>
+        <div class="pj-tags">
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/python/3776ab" class="tech-icon" alt="Python">Python</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/pytorch/ee4c2c" class="tech-icon" alt="PyTorch">PyTorch</span>
+          <span class="pj-tag">MobileNetV3</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/flask/ffffff" class="tech-icon" alt="Flask">Flask</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/render/00d4ff" class="tech-icon" alt="Render">Render</span>
+        </div>
+        <div class="pj-actions">
+          <a href="https://waste-classifier-abgj.onrender.com/" target="_blank" rel="noopener" class="pl">View Live</a>
+          <a href="https://github.com/ayanpaul14/waste-classifier" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 03: SecureVote – Online Voting System -->
+    <div class="pj-card">
+      <div class="pj-preview">
+        <div class="pj-preview-inner">
+          <div class="mock-ml">
+            <div class="m-ml-hdr">SECUREVOTE · ONLINE VOTING SYSTEM</div>
+            <div class="m-model-row"><div class="m-mn">Candidate A</div><div class="m-bar"><div class="m-fill" style="width:65%;background:#00ff88;"></div></div><div class="m-av">428 Votes</div></div>
+            <div class="m-model-row"><div class="m-mn">Candidate B</div><div class="m-bar"><div class="m-fill" style="width:35%;background:#6c63ff;"></div></div><div class="m-av">214 Votes</div></div>
+            <div style="font-size:9px;color:#2d3a4a;font-family:'JetBrains Mono',monospace;margin-top:12px;">SYSTEM STATUS — AADHAAR AUTHENTICATED</div>
+            <div class="m-conf">
+              <div class="m-cc hl"><div class="m-cc-v">Aadhaar ID</div><div class="m-cc-l">Verified</div></div>
+              <div class="m-cc"><div class="m-cc-v">Chart.js</div><div class="m-cc-l">Live Stats</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pj-info">
+        <div class="pj-num">Project 03</div>
+        <div class="pj-name">SecureVote</div>
+        <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
+        <div class="pj-stack">React · Node.js · Express.js · MongoDB · JWT · Bcrypt</div>
+        <div class="pj-desc">Engineered a secure full-stack voting system with Aadhaar-based voter identity, JWT role-based access control (voter/admin), and bcrypt password hashing. Built a live results dashboard with Chart.js rendering real-time vote counts, optimizing voting flow with parallel DB calls (Promise.all).</div>
+        <div class="pj-tags">
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/express/ffffff" class="tech-icon" alt="Express">Express.js</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/jsonwebtokens/00d4ff" class="tech-icon" alt="JWT">JWT Auth</span>
+        </div>
+        <div class="pj-actions">
+          <a href="https://voting-app-azure-gamma.vercel.app/" target="_blank" rel="noopener" class="pl">View Live</a>
+          <a href="https://github.com/ayanpaul14/voting-app" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 04: SubTrack -->
+    <div class="pj-card">
+      <div class="pj-preview">
+        <div class="pj-preview-inner">
+          <div class="mock-subtrack">
+            <div class="m-topbar">
+              <span class="m-logo-txt">~/subtrack</span>
+              <span class="m-live-pill"><span class="live-dot"></span>LIVE</span>
+            </div>
+            <div class="m-stats">
+              <div class="m-stat-box"><div class="m-sv c-acc">₹4,230</div><div class="m-sl">Monthly spend</div></div>
+              <div class="m-stat-box"><div class="m-sv c-grn">8</div><div class="m-sl">Active subs</div></div>
+              <div class="m-stat-box"><div class="m-sv c-red">3</div><div class="m-sl">Renewing soon</div></div>
+            </div>
+            <div class="m-list">
+              <div class="m-row"><div class="m-dot" style="background:#6c63ff"></div><div class="m-rn">Netflix Premium</div><div class="m-rp">₹649/mo</div><span class="m-chip chip-soon">1 day</span></div>
+              <div class="m-row"><div class="m-dot" style="background:#00d4ff"></div><div class="m-rn">Spotify Family</div><div class="m-rp">₹179/mo</div><span class="m-chip chip-ok">Active</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pj-info">
+        <div class="pj-num">Project 04</div>
+        <div class="pj-name">SubTrack</div>
+        <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
+        <div class="pj-stack">React · Express · Node.js · MongoDB · Firebase · Vercel</div>
+        <div class="pj-desc">Full-stack subscription manager — tracks renewals, sends smart email alerts 7/3/1 days before charge. Features Gmail auto-detection, spending analytics, Google OAuth &amp; a rewards system.</div>
+        <div class="pj-tags">
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/firebase/ffca28" class="tech-icon" alt="Firebase">Firebase</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/vercel/ffffff" class="tech-icon" alt="Vercel">Vercel</span>
+        </div>
+        <div class="pj-actions">
+          <a href="https://subtrack-sooty.vercel.app/" target="_blank" rel="noopener" class="pl">View Live</a>
+          <a href="https://github.com/ayanpaul14/subscription-manager" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 05: NotMon AI -->
+    <div class="pj-card">
+      <div class="pj-preview">
+        <div class="pj-preview-inner">
+          <div class="mock-notmon">
+            <div class="m-ai-hdr">NOTMON AI · SMART NOTE GENERATOR</div>
+            <div class="m-editor-window" style="background:rgba(13,26,42,.5);border-radius:8px;padding:12px;border:1px solid rgba(0,212,255,.1);">
+              <div style="font-size:11px;color:#fff;margin-bottom:8px;border-bottom:1px solid #1e293b;padding-bottom:4px;">📝 Project_Architecture.md</div>
+              <div style="font-size:9px;color:#7a8fa8;line-height:1.5;">The MERN stack provides a robust foundation for... <span style="background:rgba(108,99,255,.2);color:var(--accent);padding:0 2px;">[AI Generating Summary]</span></div>
+            </div>
+            <div class="m-insight-row">
+              <div class="m-ins" style="border-left-color:var(--cyan);"><div class="m-ins-v">Summary</div><div class="m-ins-l">AI generated</div></div>
+              <div class="m-ins" style="border-left-color:var(--green);"><div class="m-ins-v">Tags</div><div class="m-ins-l">Auto-categorized</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pj-info">
+        <div class="pj-num">Project 05</div>
+        <div class="pj-name">NotMon AI</div>
+        <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
+        <div class="pj-stack">React · Node.js · Google Gemini API · Tailwind</div>
+        <div class="pj-desc">An AI-powered note generation and productivity tool. Automatically generates structured notes, summaries, and action items from raw text using Large Language Models.</div>
+        <div class="pj-tags">
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/google/ffffff" class="tech-icon" alt="Gemini">Gemini API</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" class="tech-icon" alt="Tailwind">Tailwind</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/firebase/ffca28" class="tech-icon" alt="Firebase">Firebase</span>
+        </div>
+        <div class="pj-actions">
+          <a href="https://notmon-ai.vercel.app/" target="_blank" rel="noopener" class="pl">View Live</a>
+          <a href="https://github.com/ayanpaul14/notmon-ai" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="sh fi"><span class="sn">06 —</span><h2 class="st">Contact</h2><span class="sl"></span></div>
+  <div class="contact-inner">
+    <div class="fi">
+      <div class="contact-big">LET'S<br>BUILD<br><span>TOGETHER</span></div>
+      <div class="contact-sub">Open to internships, full-time engineering roles, and exciting AI/Full-Stack projects. Let's create something extraordinary.</div>
+    </div>
+    <div class="c-links fi">
+      <a href="mailto:ayanpaul626@gmail.com" class="c-link"><div><div class="c-plat">Email</div><div class="c-val">ayanpaul626@gmail.com</div></div><span class="c-arr">↗</span></a>
+      <a href="tel:+918017926684" class="c-link"><div><div class="c-plat">Phone</div><div class="c-val">+91 8017926684</div></div><span class="c-arr">↗</span></a>
+      <a href="https://www.linkedin.com/in/ayan-paul-0b63a2336" target="_blank" rel="noopener" class="c-link"><div><div class="c-plat">LinkedIn</div><div class="c-val">linkedin.com/in/ayan-paul-0b63a2336</div></div><span class="c-arr">↗</span></a>
+      <a href="https://github.com/ayanpaul14" target="_blank" rel="noopener" class="c-link"><div><div class="c-plat">GitHub</div><div class="c-val">github.com/ayanpaul14</div></div><span class="c-arr">↗</span></a>
+      <a href="https://leetcode.com/u/ayanpaul14/" target="_blank" rel="noopener" class="c-link"><div><div class="c-plat">LeetCode</div><div class="c-val">leetcode.com/u/ayanpaul14 (150+ Solved)</div></div><span class="c-arr">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Ayan Paul. All rights reserved.</p>
+</footer>
+
 <script>
-/* ── Particle Background Canvas ── */
+/* ── Particle canvas ── */
 (function(){
-  var cv = document.getElementById('bg-canvas'), cx = cv.getContext('2d');
-  var W = window.innerWidth, H = window.innerHeight;
-  function resize(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
-  resize(); window.addEventListener('resize', resize);
-  
-  var COLORS = ['#6366f1', '#06b6d4', '#10b981', '#f97316'];
-  var pts = [];
-  for(var i=0; i<45; i++){
-    pts.push({
-      x: Math.random()*W, y: Math.random()*H,
-      vx: (Math.random()-.5)*0.25, vy: (Math.random()-.5)*0.25,
-      r: Math.random()*1.8+1, color: COLORS[Math.floor(Math.random()*COLORS.length)],
-      alpha: Math.random()*0.4+0.15
-    });
+  var cv=document.getElementById('particles'),cx=cv.getContext('2d');
+  var W=window.innerWidth,H=window.innerHeight;
+  var mx=W/2,my=H/2,mactive=false;
+  function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+  resize();window.addEventListener('resize',function(){resize();init();});
+  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;mactive=true;});
+  var COLORS=['#6c63ff','#00d4ff','#00ff88','#ff6b35'];
+  var N=Math.min(90, Math.floor(window.innerWidth / 12));
+  var pts=[];
+  function init(){
+    pts=[];
+    for(var i=0;i<N;i++){
+      var c=COLORS[Math.floor(Math.random()*COLORS.length)];
+      pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*2+1,color:c,alpha:Math.random()*.6+.2,pulse:Math.random()*Math.PI*2,pspeed:Math.random()*.02+.01});
+    }
   }
+  init();
+  var MAX_DIST=140,MOUSE_DIST=160;
   function draw(){
     cx.clearRect(0,0,W,H);
-    for(var i=0; i<pts.length; i++){
-      var p = pts[i];
-      p.x += p.vx; p.y += p.vy;
-      if(p.x<0) p.x=W; if(p.x>W) p.x=0;
-      if(p.y<0) p.y=H; if(p.y>H) p.y=0;
-      cx.beginPath();
-      cx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-      cx.fillStyle = p.color;
-      cx.globalAlpha = p.alpha;
-      cx.fill();
+    var vg=cx.createRadialGradient(W/2,H/2,H*.1,W/2,H/2,H*.75);
+    vg.addColorStop(0,'rgba(4,5,10,0)');vg.addColorStop(1,'rgba(4,5,10,0.55)');
+    cx.fillStyle=vg;cx.fillRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;
+      if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
+      p.pulse+=p.pspeed;
+      var pr=p.r*(1+Math.sin(p.pulse)*.35);
+      if(mactive){
+        var dx=p.x-mx,dy=p.y-my,dd=Math.sqrt(dx*dx+dy*dy);
+        if(dd<MOUSE_DIST){var force=(MOUSE_DIST-dd)/MOUSE_DIST*.012;p.vx+=dx*force;p.vy+=dy*force;var spd=Math.sqrt(p.vx*p.vx+p.vy*p.vy);if(spd>1.8){p.vx=p.vx/spd*1.8;p.vy=p.vy/spd*1.8;}}
+      }
+      cx.save();
+      cx.shadowColor=p.color;cx.shadowBlur=8+Math.sin(p.pulse)*4;
+      cx.beginPath();cx.arc(p.x,p.y,pr,0,Math.PI*2);
+      var hex=p.color;
+      var r2=parseInt(hex.slice(1,3),16),g2=parseInt(hex.slice(3,5),16),b2=parseInt(hex.slice(5,7),16);
+      cx.fillStyle='rgba('+r2+','+g2+','+b2+','+p.alpha+')';
+      cx.fill();cx.restore();
+    }
+    for(var i=0;i<pts.length;i++){
+      for(var j=i+1;j<pts.length;j++){
+        var a=pts[i],b=pts[j];
+        var dx=a.x-b.x,dy=a.y-b.y,dd=Math.sqrt(dx*dx+dy*dy);
+        if(dd<MAX_DIST){
+          var alpha=(1-dd/MAX_DIST)*.35;
+          var ha=a.color,hb=b.color;
+          var ra=parseInt(ha.slice(1,3),16),ga=parseInt(ha.slice(3,5),16),ba2=parseInt(ha.slice(5,7),16);
+          var rb=parseInt(hb.slice(1,3),16),gb=parseInt(hb.slice(3,5),16),bb2=parseInt(hb.slice(5,7),16);
+          var rm=Math.round((ra+rb)/2),gm=Math.round((ga+gb)/2),bm2=Math.round((ba2+bb2)/2);
+          cx.save();cx.strokeStyle='rgba('+rm+','+gm+','+bm2+','+alpha+')';cx.lineWidth=.8;
+          cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();cx.restore();
+        }
+      }
+    }
+    if(mactive){
+      for(var i=0;i<pts.length;i++){
+        var p=pts[i];var dx=p.x-mx,dy=p.y-my,dd=Math.sqrt(dx*dx+dy*dy);
+        if(dd<MOUSE_DIST*.8){
+          var a=(1-dd/(MOUSE_DIST*.8))*.6;
+          var hx=p.color;var rx=parseInt(hx.slice(1,3),16),gx=parseInt(hx.slice(3,5),16),bx=parseInt(hx.slice(5,7),16);
+          cx.save();cx.strokeStyle='rgba('+rx+','+gx+','+bx+','+a+')';cx.lineWidth=1.2;
+          cx.shadowColor=p.color;cx.shadowBlur=6;
+          cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mx,my);cx.stroke();cx.restore();
+        }
+      }
+      cx.save();cx.beginPath();cx.arc(mx,my,5,0,Math.PI*2);
+      cx.fillStyle='rgba(108,99,255,.8)';cx.shadowColor='#6c63ff';cx.shadowBlur=20;cx.fill();cx.restore();
     }
     requestAnimationFrame(draw);
   }
   draw();
 })();
 
-/* ── Active Tab Switcher ── */
-function setTab(tabId){
-  document.querySelectorAll('.dock-item').forEach(function(t){ t.classList.remove('active'); });
-  var active = document.getElementById('tab-' + tabId);
-  if(active) active.classList.add('active');
+/* ── Letter animation ── */
+function animLine(id,delay){
+  var el=document.getElementById(id);if(!el)return;
+  var txt=el.textContent.trim();el.textContent='';
+  txt.split('').forEach(function(ch,j){
+    var s=document.createElement('span');
+    s.className='ltr';s.textContent=ch===' '?'\u00a0':ch;
+    s.style.animationDelay=(delay+j*.075)+'s';
+    el.appendChild(s);
+  });
+}
+animLine('nl1',.4);
+animLine('nl2',.4+6*.075+.2);
+
+/* ── Typewriter roles ── */
+var ROLES=['Full-Stack MERN Developer','AI & ML Engineer','CSE (AI & ML) Student','150+ DSA Solved on LeetCode','Open Source Builder'];
+var roleEl=document.getElementById('role-text');
+var ri=0,ci=0,del=false;
+function type(){
+  var t=ROLES[ri];
+  if(!del){ci++;roleEl.textContent=t.slice(0,ci);if(ci===t.length){del=true;setTimeout(type,2000);return;}}
+  else{ci--;roleEl.textContent=t.slice(0,ci);if(ci===0){del=false;ri=(ri+1)%ROLES.length;setTimeout(type,350);return;}}
+  setTimeout(type,del?42:78);
+}
+setTimeout(type,600);
+
+/* ── Custom cursor (Desktop only) ── */
+var cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+if(cur && ring && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+  var mx2=0,my2=0,rx=0,ry=0;
+  document.addEventListener('mousemove',function(e){mx2=e.clientX;my2=e.clientY;cur.style.left=mx2+'px';cur.style.top=my2+'px';});
+  (function animC(){rx+=(mx2-rx)*.12;ry+=(my2-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animC);})();
+  document.querySelectorAll('a,button,.pj-card,.sk-card,.edu-card').forEach(function(el){
+    el.addEventListener('mouseenter',function(){cur.style.width='20px';cur.style.height='20px';ring.style.width='58px';ring.style.height='58px';});
+    el.addEventListener('mouseleave',function(){cur.style.width='12px';cur.style.height='12px';ring.style.width='38px';ring.style.height='38px';});
+  });
 }
 
-// Auto highlight tab on window scroll
-var sections = ['hero', 'about', 'experience', 'skills', 'projects', 'contact'];
-window.addEventListener('scroll', function(){
-  var scrollPos = window.scrollY + 140;
-  for(var i = sections.length - 1; i >= 0; i--){
-    var sec = document.getElementById(sections[i]);
-    if(sec && sec.offsetTop <= scrollPos){
-      setTab(sections[i]);
-      break;
-    }
-  }
+/* ── Scroll reveal ── */
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});},{threshold:.08});
+document.querySelectorAll('.fi').forEach(function(f){obs.observe(f);});
+
+/* ── Hamburger / Mobile Nav ── */
+var hamburger=document.getElementById('hamburger');
+var mobileNav=document.getElementById('mobileNav');
+var navOverlay=document.getElementById('navOverlay');
+var navOpen=false;
+
+function openNav(){
+  navOpen=true;
+  hamburger.classList.add('open');
+  mobileNav.classList.add('open');
+  navOverlay.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeNav(){
+  navOpen=false;
+  hamburger.classList.remove('open');
+  mobileNav.classList.remove('open');
+  navOverlay.classList.remove('open');
+  document.body.style.overflow='';
+}
+hamburger.addEventListener('click',function(){
+  navOpen ? closeNav() : openNav();
 });
-
-/* ── Typewriter Role Animation ── */
-var ROLES = ['Full-Stack MERN Dev', 'AI & ML Engineer', 'CSE (AI/ML) Student', '150+ DSA Solved'];
-var roleEl = document.getElementById('role-type');
-var rIdx = 0, cIdx = 0, isDel = false;
-function typeRole(){
-  var cur = ROLES[rIdx];
-  if(!isDel){
-    cIdx++;
-    roleEl.textContent = cur.slice(0, cIdx);
-    if(cIdx === cur.length){
-      isDel = true;
-      setTimeout(typeRole, 2000);
-      return;
-    }
-  } else {
-    cIdx--;
-    roleEl.textContent = cur.slice(0, cIdx);
-    if(cIdx === 0){
-      isDel = false;
-      rIdx = (rIdx + 1) % ROLES.length;
-      setTimeout(typeRole, 350);
-      return;
-    }
-  }
-  setTimeout(typeRole, isDel ? 40 : 80);
-}
-setTimeout(typeRole, 500);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeNav();});
 </script>
 </body>
 </html>
