@@ -258,21 +258,223 @@ section{padding:6.5rem 3.5rem;max-width:1400px;margin:0 auto;}
 .sk-tag:hover{border-color:var(--accent);color:var(--white);background:rgba(108,99,255,.14);transform:translateY(-1px);}
 .sk-tag img{width:13px;height:13px;}
 
-/* ── PROJECTS ── */
-.projects{background:rgba(4,5,10,.88);}
-.pj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
-.pj-card{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:6px;background:rgba(8,10,22,.95);transition:border-color .35s ease,transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;}
-.pj-card:hover{border-color:rgba(108,99,255,.45);transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(108,99,255,.06);}
-.pj-card.pj-featured{grid-column:1 / -1;display:grid;grid-template-columns:1.15fr 1fr;min-height:340px;}
-.pj-preview{position:relative;height:240px;overflow:hidden;background:#060810;flex-shrink:0;}
-.pj-card.pj-featured .pj-preview{height:auto;min-height:340px;}
+/* ── PROJECTS (INTERACTIVE COMMAND DECK) ── */
+.projects{background:rgba(4,5,10,.88);position:relative;}
+.pj-top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.8rem;}
+.pj-filters{display:flex;flex-wrap:wrap;gap:.5rem;}
+.pj-filter-btn{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:.5rem 1rem;border-radius:999px;border:1px solid var(--border);
+  background:rgba(8,10,22,.75);color:var(--dim);cursor:pointer;transition:all .25s ease;
+}
+.pj-filter-btn:hover{border-color:rgba(108,99,255,.5);color:var(--white);}
+.pj-filter-btn.active{
+  background:linear-gradient(135deg,rgba(108,99,255,.24),rgba(0,212,255,.14));
+  border-color:var(--accent);color:var(--white);box-shadow:0 0 20px rgba(108,99,255,.2);
+}
+.pj-view-toggle{
+  display:inline-flex;background:rgba(8,10,22,.85);border:1px solid var(--border);
+  border-radius:999px;padding:3px;gap:3px;
+}
+.pj-view-btn{
+  font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.42rem .9rem;border-radius:999px;border:none;background:transparent;color:var(--dim);
+  cursor:pointer;transition:all .25s ease;
+}
+.pj-view-btn.active{background:var(--accent);color:#fff;box-shadow:0 2px 12px rgba(108,99,255,.35);}
+
+/* Project Dock Selector */
+.pj-dock{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem;margin-bottom:2rem;
+}
+.pj-dock-item{
+  position:relative;text-align:left;padding:.95rem 1rem;border-radius:8px;
+  border:1px solid var(--border);background:rgba(8,10,22,.72);
+  cursor:pointer;transition:all .28s cubic-bezier(.22,1,.36,1);overflow:hidden;
+}
+.pj-dock-item::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--cyan));
+  transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
+}
+.pj-dock-item:hover{border-color:rgba(108,99,255,.45);transform:translateY(-2px);background:rgba(12,15,32,.9);}
+.pj-dock-item.active{
+  border-color:var(--cyan);background:linear-gradient(160deg,rgba(108,99,255,.14),rgba(0,212,255,.06));
+  box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 24px rgba(0,212,255,.08);
+}
+.pj-dock-item.active::before,.pj-dock-item:hover::before{transform:scaleX(1);}
+.pj-dock-item.hidden-filter{opacity:.28;pointer-events:none;}
+.pj-dock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;}
+.pj-dock-idx{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--cyan);letter-spacing:.16em;}
+.pj-dock-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);}
+.pj-dock-title{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:.05em;color:var(--white);line-height:1.05;margin-bottom:.25rem;}
+.pj-dock-sub{font-family:'JetBrains Mono',monospace;font-size:.53rem;color:var(--dim);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* Spotlight Stage */
+.pj-spotlight{
+  position:relative;border:1px solid rgba(108,99,255,.25);border-radius:12px;
+  background:radial-gradient(circle at 20% 20%,rgba(108,99,255,.09),transparent 55%),
+             radial-gradient(circle at 85% 80%,rgba(0,212,255,.07),transparent 50%),
+             rgba(7,9,20,.92);
+  padding:2.4rem;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+}
+.pj-spotlight::before,.pj-spotlight::after{
+  content:'';position:absolute;width:22px;height:22px;pointer-events:none;
+}
+.pj-spotlight::before{top:12px;left:12px;border-top:1.5px solid rgba(0,212,255,.5);border-left:1.5px solid rgba(0,212,255,.5);}
+.pj-spotlight::after{bottom:12px;right:12px;border-bottom:1.5px solid rgba(108,99,255,.5);border-right:1.5px solid rgba(108,99,255,.5);}
+
+.pj-stage-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.pj-stage-grid.switching{opacity:0;transform:translateY(8px);}
+
+/* Browser Mockup Frame with 3D Tilt */
+.pj-device-wrap{position:relative;perspective:1200px;}
+.pj-ghost-num{
+  position:absolute;top:-26px;left:-6px;font-family:'Bebas Neue',sans-serif;
+  font-size:6.2rem;line-height:.85;color:transparent;
+  -webkit-text-stroke:1px rgba(0,212,255,.22);pointer-events:none;user-select:none;z-index:0;
+}
+.pj-browser{
+  position:relative;z-index:1;border-radius:10px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.1);background:#050812;
+  box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 36px rgba(108,99,255,.12);
+  transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .3s ease;
+}
+.pj-browser-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  padding:.65rem .95rem;background:#090d1c;border-bottom:1px solid rgba(255,255,255,.06);
+}
+.pj-dots{display:flex;gap:6px;}
+.pj-dots span{width:9px;height:9px;border-radius:50%;display:block;}
+.pj-dots span:nth-child(1){background:#ff5f56;}
+.pj-dots span:nth-child(2){background:#ffbd2e;}
+.pj-dots span:nth-child(3){background:#27c93f;}
+.pj-url-bar{
+  flex:1;max-width:290px;font-family:'JetBrains Mono',monospace;font-size:.58rem;
+  color:var(--dim);background:rgba(4,5,10,.8);border:1px solid rgba(255,255,255,.06);
+  border-radius:999px;padding:.24rem .75rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pj-frame-tabs{display:flex;gap:4px;}
+.pj-ftab{
+  font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:.26rem .6rem;border-radius:4px;border:1px solid transparent;background:transparent;
+  color:var(--dim);cursor:pointer;transition:all .2s;
+}
+.pj-ftab:hover{color:var(--white);}
+.pj-ftab.active{background:rgba(108,99,255,.22);border-color:rgba(108,99,255,.45);color:var(--white);}
+
+.pj-browser-body{min-height:300px;background:#050914;position:relative;}
+.pj-arch-panel{
+  padding:1.4rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;
+  min-height:300px;font-family:'JetBrains Mono',monospace;
+}
+.pj-arch-flow{display:flex;flex-direction:column;gap:.6rem;}
+.pj-arch-step{
+  display:flex;align-items:center;gap:.75rem;padding:.65rem .85rem;border-radius:6px;
+  background:rgba(12,18,36,.85);border:1px solid rgba(108,99,255,.2);font-size:.66rem;color:var(--white);
+}
+.pj-arch-badge{
+  font-size:.55rem;padding:.18rem .48rem;border-radius:3px;
+  background:rgba(0,212,255,.14);color:var(--cyan);border:1px solid rgba(0,212,255,.3);flex-shrink:0;
+}
+.pj-arch-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;}
+.pj-am-box{
+  background:rgba(10,15,28,.9);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:.7rem;text-align:center;
+}
+.pj-am-val{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:var(--cyan);letter-spacing:.04em;}
+.pj-am-lbl{font-size:.52rem;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;}
+
+/* Interactive Inside-Preview Controls */
+.mock-interactive-pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;}
+.mock-ipill{
+  font-family:'JetBrains Mono',monospace;font-size:8.5px;padding:3px 8px;border-radius:4px;
+  border:1px solid rgba(255,255,255,.1);background:rgba(12,20,36,.8);color:var(--dim);cursor:pointer;transition:all .2s;
+}
+.mock-ipill.active,.mock-ipill:hover{border-color:var(--cyan);color:var(--white);background:rgba(0,212,255,.12);}
+
+/* Spotlight Right Info Column */
+.pj-spot-info{display:flex;flex-direction:column;gap:1rem;}
+.pj-spot-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;}
+.pj-cat-pill{
+  font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--cyan);background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.25);
+  padding:.28rem .75rem;border-radius:999px;
+}
+.pj-spot-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,4vw,3.4rem);line-height:.95;
+  letter-spacing:.03em;background:linear-gradient(95deg,#ffffff 35%,var(--cyan) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.pj-spot-desc{font-size:.87rem;line-height:1.82;color:var(--dim);font-weight:300;}
+.pj-spot-highlights{display:flex;flex-direction:column;gap:.45rem;margin:.2rem 0;}
+.pj-spot-highlights li{
+  list-style:none;display:flex;align-items:flex-start;gap:.55rem;
+  font-size:.76rem;color:#c3cbe0;line-height:1.55;
+}
+.pj-spot-highlights li::before{content:'▹';color:var(--green);font-size:.8rem;line-height:1.3;flex-shrink:0;}
+
+.pj-icon-strip{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.2rem 0;}
+.pj-ico-badge{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.32rem .68rem;border-radius:999px;
+  border:1px solid rgba(255,255,255,.08);background:rgba(12,16,32,.75);
+  font-family:'JetBrains Mono',monospace;font-size:.56rem;color:var(--white);
+  transition:border-color .2s,transform .2s;
+}
+.pj-ico-badge:hover{border-color:var(--accent);transform:translateY(-2px);}
+.pj-ico-badge img{width:13px;height:13px;}
+
+.pj-spot-actions{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;margin-top:.35rem;}
+.pj-cta-btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.55rem;border-radius:999px;
+  font-family:'Space Grotesk',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;text-decoration:none;transition:all .25s ease;
+}
+.pj-cta-primary{
+  background:linear-gradient(135deg,var(--accent),#564df5);color:#fff;
+  box-shadow:0 6px 22px rgba(108,99,255,.35);
+}
+.pj-cta-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(108,99,255,.5);}
+.pj-cta-ghost{
+  border:1px solid rgba(255,255,255,.18);color:var(--white);background:rgba(12,15,30,.5);
+}
+.pj-cta-ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px);}
+
+.pj-nav-footer{
+  display:flex;justify-content:space-between;align-items:center;margin-top:1.8rem;
+  padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.06);
+}
+.pj-counter{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--dim);letter-spacing:.18em;}
+.pj-counter strong{color:var(--cyan);}
+.pj-arrows{display:flex;gap:.6rem;}
+.pj-arrow-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--border);
+  background:rgba(10,13,26,.85);color:var(--white);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:all .2s;
+}
+.pj-arrow-btn:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.08);}
+
+/* Grid View Mode */
+.pj-grid{display:none;grid-template-columns:repeat(2,1fr);gap:20px;}
+.pj-grid.active{display:grid;}
+.pj-spotlight.hidden{display:none;}
+.pj-dock.hidden{display:none;}
+.pj-card{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:10px;background:rgba(8,10,22,.95);transition:border-color .35s ease,transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;}
+.pj-card:hover{border-color:rgba(108,99,255,.45);transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(108,99,255,.08);}
+.pj-card.pj-featured{grid-column:1 / -1;display:grid;grid-template-columns:1.15fr 1fr;min-height:330px;}
+.pj-card.hidden-filter{display:none;}
+.pj-preview{position:relative;height:245px;overflow:hidden;background:#060810;flex-shrink:0;}
+.pj-card.pj-featured .pj-preview{height:auto;min-height:330px;}
 .pj-preview-inner{width:100%;height:100%;transition:transform .6s cubic-bezier(.22,1,.36,1);}
 .pj-card:hover .pj-preview-inner{transform:scale(1.03);}
 .pj-info{padding:26px 30px;display:flex;flex-direction:column;justify-content:center;gap:12px;}
-.pj-card.pj-featured .pj-info{padding:36px 42px;}
+.pj-card.pj-featured .pj-info{padding:34px 40px;}
 .pj-num{font-family:'JetBrains Mono',monospace;font-size:.57rem;color:var(--accent);letter-spacing:.22em;text-transform:uppercase;}
 .pj-name{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--white);letter-spacing:.04em;line-height:1;}
-.pj-card.pj-featured .pj-name{font-size:2.6rem;}
+.pj-card.pj-featured .pj-name{font-size:2.5rem;}
 .pj-stack{font-family:'JetBrains Mono',monospace;font-size:.57rem;color:var(--cyan);letter-spacing:.1em;}
 .pj-desc{font-size:.82rem;line-height:1.8;color:var(--dim);font-weight:300;}
 .pj-tags{display:flex;flex-wrap:wrap;gap:5px;}
@@ -285,7 +487,7 @@ section{padding:6.5rem 3.5rem;max-width:1400px;margin:0 auto;}
 .pl:hover::after{transform:translate(2px,-2px);}
 .pl.ghost{color:var(--dim);}
 .pl.ghost:hover{color:var(--accent);}
-.live-badge{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.18em;padding:3px 10px;border:1px solid rgba(0,255,136,.25);color:var(--green);background:rgba(0,255,136,.05);border-radius:2px;width:fit-content;}
+.live-badge{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.18em;padding:3px 10px;border:1px solid rgba(0,255,136,.25);color:var(--green);background:rgba(0,255,136,.05);border-radius:999px;width:fit-content;}
 .live-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:ldot 1.8s ease-in-out infinite;}
 @keyframes ldot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.6);}}
 
@@ -298,6 +500,8 @@ section{padding:6.5rem 3.5rem;max-width:1400px;margin:0 auto;}
 .m-stat-box{background:#0c1828;border:1px solid rgba(255,255,255,.04);border-radius:6px;padding:10px;}
 .m-sv{font-size:17px;font-weight:700;color:#fff;}
 .m-sv.c-acc{color:#6c63ff;}
+.m-sv.c-grn{color:var(--green);}
+.m-sv.c-red{color:#f87171;}
 .m-sl{font-size:8px;color:#4a5568;margin-top:2px;}
 .m-list{display:flex;flex-direction:column;gap:6px;}
 .m-row{display:flex;align-items:center;gap:9px;background:#0c1828;border-radius:6px;padding:8px 10px;border:1px solid rgba(255,255,255,.03);}
@@ -308,14 +512,14 @@ section{padding:6.5rem 3.5rem;max-width:1400px;margin:0 auto;}
 .chip-soon{background:rgba(248,113,113,.12);color:#f87171;}
 .chip-ok{background:rgba(0,255,136,.1);color:var(--green);}
 
-.mock-notmon{width:100%;height:100%;background:#060810;padding:16px;display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;}
+.mock-notmon{width:100%;height:100%;background:#060810;padding:18px;display:flex;flex-direction:column;gap:9px;font-family:'JetBrains Mono',monospace;}
 .m-ai-hdr{font-size:9px;color:var(--cyan);letter-spacing:2px;margin-bottom:2px;}
 .m-insight-row{display:flex;gap:6px;margin-top:4px;}
 .m-ins{flex:1;background:#0d1a2a;border-radius:6px;padding:9px;border-left:2px solid var(--accent);}
-.m-ins-v{font-size:15px;font-weight:700;color:#fff;}
-.m-ins-l{font-size:8px;color:#4a5568;margin-top:2px;}
+.m-ins-v{font-size:14px;font-weight:700;color:#fff;}
+.m-ins-l{font-size:8px;color:#64748b;margin-top:2px;}
 
-.mock-ml{width:100%;height:100%;background:#060810;padding:16px;display:flex;flex-direction:column;gap:9px;font-family:'JetBrains Mono',monospace;}
+.mock-ml{width:100%;height:100%;background:#060810;padding:18px;display:flex;flex-direction:column;gap:9px;font-family:'JetBrains Mono',monospace;}
 .m-ml-hdr{font-size:9px;color:#818cf8;letter-spacing:2px;}
 .m-model-row{display:flex;align-items:center;gap:9px;background:#0d1a2a;border-radius:6px;padding:8px 10px;}
 .m-mn{font-size:10px;color:#c8d3e0;flex:1;}
@@ -325,7 +529,7 @@ section{padding:6.5rem 3.5rem;max-width:1400px;margin:0 auto;}
 .m-conf{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:2px;}
 .m-cc{background:#0d1a2a;border-radius:5px;padding:8px;text-align:center;}
 .m-cc-v{font-size:13px;font-weight:700;color:#fff;}
-.m-cc-l{font-size:8px;color:#4a5568;margin-top:2px;}
+.m-cc-l{font-size:8px;color:#64748b;margin-top:2px;}
 .m-cc.hl .m-cc-v{color:#818cf8;}
 
 /* ── CONTACT ── */
@@ -411,6 +615,28 @@ footer p{font-size:.62rem;color:#475569;font-family:'JetBrains Mono',monospace;l
   .sk-grid{
     grid-template-columns:1fr;
   }
+  .pj-dock{
+    grid-template-columns:repeat(2,1fr);
+  }
+  .pj-spotlight{
+    padding:1.4rem;
+  }
+  .pj-stage-grid{
+    grid-template-columns:1fr;
+    gap:1.8rem;
+  }
+  .pj-ghost-num{
+    font-size:4.2rem;
+    top:-16px;
+  }
+  .pj-browser-bar{
+    flex-wrap:wrap;
+  }
+  .pj-url-bar{
+    order:3;
+    max-width:100%;
+    flex:1 1 100%;
+  }
   .pj-grid{
     grid-template-columns:1fr;
   }
@@ -463,6 +689,12 @@ footer p{font-size:.62rem;color:#475569;font-family:'JetBrains Mono',monospace;l
   }
   .stat-num{
     font-size:1.6rem;
+  }
+  .pj-dock{
+    grid-template-columns:1fr;
+  }
+  .pj-arch-metrics{
+    grid-template-columns:1fr;
   }
 }
 </style>
@@ -569,7 +801,7 @@ footer p{font-size:.62rem;color:#475569;font-family:'JetBrains Mono',monospace;l
     <div class="about-bio fi">
       <p>I'm a <strong>final-year Computer Science and Engineering student</strong> specializing in <strong>AI &amp; Machine Learning</strong> at <strong>Brainware University</strong> (CGPA: 8.32/10.0). My technical expertise spans <strong>Full-Stack MERN Development</strong>, <strong>LLM-Integrated Web Applications</strong>, and <strong>Applied Machine Learning</strong>.</p>
       <p>I build production-grade web applications with a focus on system architecture, clean UX, REST/JWT security, and efficient data pipelines. With over <strong>150+ problems solved on LeetCode</strong>, I bring rigorous algorithmic problem solving and optimization to every project.</p>
-      <p>From building full-stack AI interview scoring platforms (<strong>MockMentor AI</strong>) to deploying computer vision inference pipelines (<strong>WasteAI</strong>), secure voting systems (<strong>SecureVote</strong>), and live subscription managers (<strong>SubTrack</strong>), I take ideas from concept to deployment.</p>
+      <p>From building full-stack AI interview scoring platforms (<strong>MockMentor AI</strong>) and multi-agent RAG startup feasibility desks (<strong>PitchVane</strong>) to LegalTech patent intelligence for SIH 2K26 (<strong>Ayur-IP</strong>), computer vision inference pipelines (<strong>WasteAI</strong>), and live subscription managers (<strong>SubTrack</strong>), I take ideas from concept to deployment.</p>
     </div>
     <div class="info-table fi">
       <div class="info-row"><span class="info-k">Name</span><span class="info-v">Ayan Paul</span></div>
@@ -763,10 +995,99 @@ footer p{font-size:.62rem;color:#475569;font-family:'JetBrains Mono',monospace;l
 <!-- PROJECTS -->
 <section class="projects" id="projects">
   <div class="sh fi"><span class="sn">05 —</span><h2 class="st">Projects</h2><span class="sl"></span></div>
-  <div class="pj-grid fi">
-    
-    <!-- PROJECT 01: MockMentor AI (FLAGSHIP FEATURED) -->
-    <div class="pj-card pj-featured">
+
+  <!-- Interactive Command Deck Controls -->
+  <div class="pj-top-bar fi">
+    <div class="pj-filters" role="tablist" aria-label="Filter projects by category">
+      <button class="pj-filter-btn active" data-filter="all">All (05)</button>
+      <button class="pj-filter-btn" data-filter="ai">AI &amp; Agents</button>
+      <button class="pj-filter-btn" data-filter="fullstack">Full-Stack</button>
+      <button class="pj-filter-btn" data-filter="cv">Computer Vision</button>
+    </div>
+    <div class="pj-view-toggle" aria-label="Switch projects layout">
+      <button class="pj-view-btn active" data-view="spotlight">Spotlight</button>
+      <button class="pj-view-btn" data-view="grid">Grid View</button>
+    </div>
+  </div>
+
+  <!-- 5-Project Selector Dock -->
+  <div class="pj-dock fi" id="pjDock">
+    <button class="pj-dock-item active" data-index="0" data-cat="ai fullstack">
+      <div class="pj-dock-top"><span class="pj-dock-idx">01</span><span class="pj-dock-dot"></span></div>
+      <div class="pj-dock-title">MockMentor AI</div>
+      <div class="pj-dock-sub">AI Interview · LLaMA 3.3</div>
+    </button>
+    <button class="pj-dock-item" data-index="1" data-cat="ai fullstack">
+      <div class="pj-dock-top"><span class="pj-dock-idx">02</span><span class="pj-dock-dot"></span></div>
+      <div class="pj-dock-title">Ayur-IP</div>
+      <div class="pj-dock-sub">SIH 2K26 · Hybrid RAG</div>
+    </button>
+    <button class="pj-dock-item" data-index="2" data-cat="ai fullstack">
+      <div class="pj-dock-top"><span class="pj-dock-idx">03</span><span class="pj-dock-dot"></span></div>
+      <div class="pj-dock-title">PitchVane</div>
+      <div class="pj-dock-sub">Multi-Agent Startup Desk</div>
+    </button>
+    <button class="pj-dock-item" data-index="3" data-cat="cv ai">
+      <div class="pj-dock-top"><span class="pj-dock-idx">04</span><span class="pj-dock-dot"></span></div>
+      <div class="pj-dock-title">WasteAI</div>
+      <div class="pj-dock-sub">PyTorch · MobileNetV3</div>
+    </button>
+    <button class="pj-dock-item" data-index="4" data-cat="fullstack">
+      <div class="pj-dock-top"><span class="pj-dock-idx">05</span><span class="pj-dock-dot"></span></div>
+      <div class="pj-dock-title">SubTrack</div>
+      <div class="pj-dock-sub">SaaS · Gmail Detection</div>
+    </button>
+  </div>
+
+  <!-- Interactive Spotlight Stage -->
+  <div class="pj-spotlight fi" id="pjSpotlight">
+    <div class="pj-stage-grid" id="pjStageGrid">
+      <!-- Left: 3D Tilting Interactive Browser Frame -->
+      <div class="pj-device-wrap" id="pjDeviceWrap">
+        <div class="pj-ghost-num" id="pjGhostNum">01</div>
+        <div class="pj-browser" id="pjBrowser">
+          <div class="pj-browser-bar">
+            <div class="pj-dots"><span></span><span></span><span></span></div>
+            <div class="pj-url-bar" id="pjUrlBar">mockmentor-ai.vercel.app</div>
+            <div class="pj-frame-tabs">
+              <button class="pj-ftab active" data-tab="preview">UI Preview</button>
+              <button class="pj-ftab" data-tab="arch">Architecture</button>
+            </div>
+          </div>
+          <div class="pj-browser-body" id="pjBrowserBody"></div>
+        </div>
+      </div>
+
+      <!-- Right: Project Details -->
+      <div class="pj-spot-info">
+        <div class="pj-spot-meta">
+          <span class="pj-cat-pill" id="pjCatPill">Flagship AI Platform</span>
+          <span class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</span>
+        </div>
+        <h3 class="pj-spot-title" id="pjSpotTitle">MockMentor AI</h3>
+        <p class="pj-spot-desc" id="pjSpotDesc"></p>
+        <ul class="pj-spot-highlights" id="pjSpotHighlights"></ul>
+        <div class="pj-icon-strip" id="pjIconStrip"></div>
+        <div class="pj-spot-actions">
+          <a href="https://mockmentor-ai.vercel.app/" target="_blank" rel="noopener" class="pj-cta-btn pj-cta-primary" id="pjLiveBtn">Launch Live ↗</a>
+          <a href="https://github.com/ayanpaul14/Mockmentor_AI" target="_blank" rel="noopener" class="pj-cta-btn pj-cta-ghost" id="pjGitBtn">GitHub Repo ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pj-nav-footer">
+      <div class="pj-counter">PROJECT <strong id="pjCounterCur">01</strong> / <span id="pjCounterTot">05</span> · USE ← → KEYS OR CLICK DOCK</div>
+      <div class="pj-arrows">
+        <button class="pj-arrow-btn" id="pjPrevBtn" aria-label="Previous project">←</button>
+        <button class="pj-arrow-btn" id="pjNextBtn" aria-label="Next project">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Grid View (Toggleable) -->
+  <div class="pj-grid" id="pjGrid">
+    <!-- PROJECT 01: MockMentor AI -->
+    <div class="pj-card pj-featured" data-cat="ai fullstack">
       <div class="pj-preview">
         <div class="pj-preview-inner">
           <div class="mock-notmon" style="padding:20px;gap:10px;background:#060a14;">
@@ -803,7 +1124,6 @@ footer p{font-size:.62rem;color:#475569;font-family:'JetBrains Mono',monospace;l
           <span class="pj-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB</span>
           <span class="pj-tag"><img src="https://cdn.simpleicons.org/meta/00d4ff" class="tech-icon" alt="LLaMA">LLaMA 3.3-70B</span>
           <span class="pj-tag"><img src="https://cdn.simpleicons.org/openai/00ff88" class="tech-icon" alt="Groq">Groq SDK</span>
-          <span class="pj-tag"><img src="https://cdn.simpleicons.org/jsonwebtokens/00d4ff" class="tech-icon" alt="JWT">JWT Auth</span>
         </div>
         <div class="pj-actions">
           <a href="https://mockmentor-ai.vercel.app/" target="_blank" rel="noopener" class="pl">View Live</a>
@@ -812,8 +1132,84 @@ footer p{font-size:.62rem;color:#475569;font-family:'JetBrains Mono',monospace;l
       </div>
     </div>
 
-    <!-- PROJECT 02: WasteAI – Smart Waste Classifier -->
-    <div class="pj-card">
+    <!-- PROJECT 02: Ayur-IP (SIH 2K26) -->
+    <div class="pj-card" data-cat="ai fullstack">
+      <div class="pj-preview">
+        <div class="pj-preview-inner">
+          <div class="mock-notmon">
+            <div class="m-ai-hdr">AYUR-IP · SIH 2K26 PATENT INTELLIGENCE</div>
+            <div class="m-editor-window" style="background:rgba(13,26,42,.55);border-radius:8px;padding:12px;border:1px solid rgba(0,212,255,.15);">
+              <div style="font-size:10px;color:#fff;margin-bottom:6px;display:flex;justify-content:space-between;">
+                <span>🌿 TKDL + Qdrant Hybrid RAG</span>
+                <span style="color:var(--green);font-size:8.5px;">Bhashini AI</span>
+              </div>
+              <div style="font-size:9px;color:#7a8fa8;line-height:1.5;">Prior-Art Match: Sec 3(p) Traditional Knowledge Check · Auto-populated IPO/WIPO compliance draft.</div>
+            </div>
+            <div class="m-insight-row">
+              <div class="m-ins" style="border-left-color:var(--cyan);"><div class="m-ins-v">Qdrant</div><div class="m-ins-l">Hybrid RAG</div></div>
+              <div class="m-ins" style="border-left-color:var(--green);"><div class="m-ins-v">Indic</div><div class="m-ins-l">Bhashini AI</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pj-info">
+        <div class="pj-num">Project 02 · Smart India Hackathon 2026</div>
+        <div class="pj-name">Ayur-IP</div>
+        <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
+        <div class="pj-stack">React · Python · Hybrid RAG · Qdrant · Bhashini AI · Tailwind</div>
+        <div class="pj-desc">AI-powered LegalTech and patent intelligence platform for Ayurveda IPR built for SIH 2K26. Combines Hybrid RAG over Qdrant with TKDL prior-art search, Sec 3(p)/3(e) &amp; WIPO legal reasoning, Bhashini AI Indic translations, and automated statutory filing forms.</div>
+        <div class="pj-tags">
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/python/3776ab" class="tech-icon" alt="Python">Python</span>
+          <span class="pj-tag">Qdrant Hybrid RAG</span>
+          <span class="pj-tag">Bhashini AI</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/vercel/ffffff" class="tech-icon" alt="Vercel">Vercel</span>
+        </div>
+        <div class="pj-actions">
+          <a href="https://ayur-ip-frontend.vercel.app/" target="_blank" rel="noopener" class="pl">View Live</a>
+          <a href="https://github.com/ayanpaul14/SIH-2K26" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 03: PitchVane -->
+    <div class="pj-card" data-cat="ai fullstack">
+      <div class="pj-preview">
+        <div class="pj-preview-inner">
+          <div class="mock-ml">
+            <div class="m-ml-hdr">PITCHVANE · MULTI-AGENT FEASIBILITY DESK</div>
+            <div class="m-model-row"><div class="m-mn">Market &amp; Competitor Agents</div><div class="m-bar"><div class="m-fill" style="width:88%;background:#00d4ff;"></div></div><div class="m-av">88%</div></div>
+            <div class="m-model-row"><div class="m-mn">Financial &amp; Risk Agents</div><div class="m-bar"><div class="m-fill" style="width:82%;background:#6c63ff;"></div></div><div class="m-av">82%</div></div>
+            <div style="font-size:9px;color:#00ff88;font-family:'JetBrains Mono',monospace;margin-top:8px;">LANGGRAPH ORCHESTRATOR · RAG PIPELINE</div>
+            <div class="m-conf">
+              <div class="m-cc hl"><div class="m-cc-v">4 Agents</div><div class="m-cc-l">Parallel Eval</div></div>
+              <div class="m-cc"><div class="m-cc-v">Groq LLM</div><div class="m-cc-l">Fast Inference</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pj-info">
+        <div class="pj-num">Project 03 · Multi-Agent RAG System</div>
+        <div class="pj-name">PitchVane</div>
+        <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
+        <div class="pj-stack">React · LangGraph · Groq · Python · RAG · Tailwind CSS</div>
+        <div class="pj-desc">Multi-agent RAG startup feasibility desk orchestrating specialized Market, Competitor, Financial, and Risk agents to stress-test startup ideas, synthesize grounded competitive intelligence, and generate structured feasibility verdicts.</div>
+        <div class="pj-tags">
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/python/3776ab" class="tech-icon" alt="Python">Python</span>
+          <span class="pj-tag">LangGraph</span>
+          <span class="pj-tag">Multi-Agent RAG</span>
+          <span class="pj-tag"><img src="https://cdn.simpleicons.org/vercel/ffffff" class="tech-icon" alt="Vercel">Vercel</span>
+        </div>
+        <div class="pj-actions">
+          <a href="https://pitch-vane.vercel.app/" target="_blank" rel="noopener" class="pl">View Live</a>
+          <a href="https://github.com/ayanpaul14/PitchVane" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 04: WasteAI – Smart Waste Classifier -->
+    <div class="pj-card" data-cat="cv ai">
       <div class="pj-preview">
         <div class="pj-preview-inner">
           <div class="mock-ml">
@@ -829,7 +1225,7 @@ footer p{font-size:.62rem;color:#475569;font-family:'JetBrains Mono',monospace;l
         </div>
       </div>
       <div class="pj-info">
-        <div class="pj-num">Project 02</div>
+        <div class="pj-num">Project 04 · Computer Vision</div>
         <div class="pj-name">WasteAI – Smart Classifier</div>
         <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
         <div class="pj-stack">Python · PyTorch · MobileNetV3 · Flask · Render</div>
@@ -848,44 +1244,8 @@ footer p{font-size:.62rem;color:#475569;font-family:'JetBrains Mono',monospace;l
       </div>
     </div>
 
-    <!-- PROJECT 03: SecureVote – Online Voting System -->
-    <div class="pj-card">
-      <div class="pj-preview">
-        <div class="pj-preview-inner">
-          <div class="mock-ml">
-            <div class="m-ml-hdr">SECUREVOTE · ONLINE VOTING SYSTEM</div>
-            <div class="m-model-row"><div class="m-mn">Candidate A</div><div class="m-bar"><div class="m-fill" style="width:65%;background:#00ff88;"></div></div><div class="m-av">428 Votes</div></div>
-            <div class="m-model-row"><div class="m-mn">Candidate B</div><div class="m-bar"><div class="m-fill" style="width:35%;background:#6c63ff;"></div></div><div class="m-av">214 Votes</div></div>
-            <div style="font-size:9px;color:#2d3a4a;font-family:'JetBrains Mono',monospace;margin-top:12px;">SYSTEM STATUS — AADHAAR AUTHENTICATED</div>
-            <div class="m-conf">
-              <div class="m-cc hl"><div class="m-cc-v">Aadhaar ID</div><div class="m-cc-l">Verified</div></div>
-              <div class="m-cc"><div class="m-cc-v">Chart.js</div><div class="m-cc-l">Live Stats</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="pj-info">
-        <div class="pj-num">Project 03</div>
-        <div class="pj-name">SecureVote</div>
-        <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
-        <div class="pj-stack">React · Node.js · Express.js · MongoDB · JWT · Bcrypt</div>
-        <div class="pj-desc">Engineered a secure full-stack voting system with Aadhaar-based voter identity, JWT role-based access control (voter/admin), and bcrypt password hashing. Built a live results dashboard with Chart.js rendering real-time vote counts, optimizing voting flow with parallel DB calls (Promise.all).</div>
-        <div class="pj-tags">
-          <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
-          <span class="pj-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
-          <span class="pj-tag"><img src="https://cdn.simpleicons.org/express/ffffff" class="tech-icon" alt="Express">Express.js</span>
-          <span class="pj-tag"><img src="https://cdn.simpleicons.org/mongodb/47a248" class="tech-icon" alt="MongoDB">MongoDB</span>
-          <span class="pj-tag"><img src="https://cdn.simpleicons.org/jsonwebtokens/00d4ff" class="tech-icon" alt="JWT">JWT Auth</span>
-        </div>
-        <div class="pj-actions">
-          <a href="https://voting-app-azure-gamma.vercel.app/" target="_blank" rel="noopener" class="pl">View Live</a>
-          <a href="https://github.com/ayanpaul14/voting-app" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- PROJECT 04: SubTrack -->
-    <div class="pj-card">
+    <!-- PROJECT 05: SubTrack -->
+    <div class="pj-card" data-cat="fullstack">
       <div class="pj-preview">
         <div class="pj-preview-inner">
           <div class="mock-subtrack">
@@ -906,7 +1266,7 @@ footer p{font-size:.62rem;color:#475569;font-family:'JetBrains Mono',monospace;l
         </div>
       </div>
       <div class="pj-info">
-        <div class="pj-num">Project 04</div>
+        <div class="pj-num">Project 05 · Full-Stack SaaS</div>
         <div class="pj-name">SubTrack</div>
         <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
         <div class="pj-stack">React · Express · Node.js · MongoDB · Firebase · Vercel</div>
@@ -924,44 +1284,6 @@ footer p{font-size:.62rem;color:#475569;font-family:'JetBrains Mono',monospace;l
         </div>
       </div>
     </div>
-
-    <!-- PROJECT 05: NotMon AI -->
-    <div class="pj-card">
-      <div class="pj-preview">
-        <div class="pj-preview-inner">
-          <div class="mock-notmon">
-            <div class="m-ai-hdr">NOTMON AI · SMART NOTE GENERATOR</div>
-            <div class="m-editor-window" style="background:rgba(13,26,42,.5);border-radius:8px;padding:12px;border:1px solid rgba(0,212,255,.1);">
-              <div style="font-size:11px;color:#fff;margin-bottom:8px;border-bottom:1px solid #1e293b;padding-bottom:4px;">📝 Project_Architecture.md</div>
-              <div style="font-size:9px;color:#7a8fa8;line-height:1.5;">The MERN stack provides a robust foundation for... <span style="background:rgba(108,99,255,.2);color:var(--accent);padding:0 2px;">[AI Generating Summary]</span></div>
-            </div>
-            <div class="m-insight-row">
-              <div class="m-ins" style="border-left-color:var(--cyan);"><div class="m-ins-v">Summary</div><div class="m-ins-l">AI generated</div></div>
-              <div class="m-ins" style="border-left-color:var(--green);"><div class="m-ins-v">Tags</div><div class="m-ins-l">Auto-categorized</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="pj-info">
-        <div class="pj-num">Project 05</div>
-        <div class="pj-name">NotMon AI</div>
-        <div class="live-badge"><span class="live-dot"></span>DEPLOYED &amp; LIVE</div>
-        <div class="pj-stack">React · Node.js · Google Gemini API · Tailwind</div>
-        <div class="pj-desc">An AI-powered note generation and productivity tool. Automatically generates structured notes, summaries, and action items from raw text using Large Language Models.</div>
-        <div class="pj-tags">
-          <span class="pj-tag"><img src="https://cdn.simpleicons.org/react/61dafb" class="tech-icon" alt="React">React</span>
-          <span class="pj-tag"><img src="https://cdn.simpleicons.org/nodedotjs/5fa04e" class="tech-icon" alt="Node.js">Node.js</span>
-          <span class="pj-tag"><img src="https://cdn.simpleicons.org/google/ffffff" class="tech-icon" alt="Gemini">Gemini API</span>
-          <span class="pj-tag"><img src="https://cdn.simpleicons.org/tailwindcss/06b6d4" class="tech-icon" alt="Tailwind">Tailwind</span>
-          <span class="pj-tag"><img src="https://cdn.simpleicons.org/firebase/ffca28" class="tech-icon" alt="Firebase">Firebase</span>
-        </div>
-        <div class="pj-actions">
-          <a href="https://notmon-ai.vercel.app/" target="_blank" rel="noopener" class="pl">View Live</a>
-          <a href="https://github.com/ayanpaul14/notmon-ai" target="_blank" rel="noopener" class="pl ghost">GitHub</a>
-        </div>
-      </div>
-    </div>
-
   </div>
 </section>
 
@@ -1092,13 +1414,489 @@ function type(){
 }
 setTimeout(type,600);
 
+/* ── Interactive Projects Command Deck ── */
+(function(){
+  var PROJECTS_DATA=[
+    {
+      num:'01',
+      cat:'Flagship AI Platform',
+      catKeys:['all','ai','fullstack'],
+      title:'MockMentor AI',
+      url:'mockmentor-ai.vercel.app',
+      live:'https://mockmentor-ai.vercel.app/',
+      github:'https://github.com/ayanpaul14/Mockmentor_AI',
+      desc:'Full-stack AI mock interview platform scoring candidate answers on clarity, depth, and keyword coverage using LLaMA 3.3-70B via Groq SDK with structured JSON schemas.',
+      highlights:[
+        'In-browser coding round powered by Monaco Editor & AI code auditing',
+        'Voice-input interview mode via Web Speech API + missed-point feedback',
+        'GitHub-style session heatmap & score trends via MongoDB aggregation'
+      ],
+      tags:[
+        {name:'React',icon:'https://cdn.simpleicons.org/react/61dafb'},
+        {name:'Node.js',icon:'https://cdn.simpleicons.org/nodedotjs/5fa04e'},
+        {name:'Express',icon:'https://cdn.simpleicons.org/express/ffffff'},
+        {name:'MongoDB',icon:'https://cdn.simpleicons.org/mongodb/47a248'},
+        {name:'LLaMA 3.3',icon:'https://cdn.simpleicons.org/meta/00d4ff'},
+        {name:'Groq SDK',icon:'https://cdn.simpleicons.org/openai/00ff88'}
+      ],
+      archSteps:[
+        {badge:'01 · INPUT',text:'Voice (Web Speech API) or Monaco Editor code submission'},
+        {badge:'02 · LLM ENGINE',text:'Groq SDK + LLaMA 3.3-70B structured JSON scoring schema'},
+        {badge:'03 · ANALYTICS',text:'JWT-secured Express API + MongoDB session heatmap aggregation'}
+      ],
+      metrics:[
+        {val:'9.2/10',lbl:'Avg Score UI'},
+        {val:'70B',lbl:'LLaMA Model'},
+        {val:'JWT',lbl:'Secured Auth'}
+      ],
+      subStates:{
+        code:{label:'Monaco Audit',title:'Coding_Round_Auditor.js',out:'> AI Audit: Solution Optimal — O(N) Time, O(1) Space',sub:'Edge cases verified. Strong clarity & variable naming.'},
+        voice:{label:'Voice Mode',title:'System_Design_Prompt.wav',out:'> Web Speech Transcript Captured (142 WPM)',sub:'Keyword coverage: 94% · Depth: 9.1/10 · Model answer ready.'},
+        score:{label:'Analytics',title:'Session_Progress_Heatmap',out:'> 14-Day Streak Active · +18% Clarity Gain',sub:'Missed points logged to revision queue automatically.'}
+      },
+      defaultSub:'code',
+      renderPreview:function(subKey){
+        var s=this.subStates[subKey]||this.subStates.code;
+        var pills=Object.keys(this.subStates).map(function(k){
+          return '<button class="mock-ipill'+(k===subKey?' active':'')+'" data-sub="'+k+'">'+PROJECTS_DATA[0].subStates[k].label+'</button>';
+        }).join('');
+        return '<div class="mock-notmon" style="padding:20px;gap:12px;background:#060a14;">'+
+          '<div class="m-ai-hdr" style="display:flex;justify-content:space-between;align-items:center;">'+
+            '<span style="color:var(--accent);">MOCKMENTOR AI · INTERACTIVE SIMULATOR</span>'+
+            '<span style="color:var(--green);font-size:8px;border:1px solid rgba(0,255,136,.3);padding:2px 7px;border-radius:999px;background:rgba(0,255,136,.06);">LLaMA 3.3-70B</span>'+
+          '</div>'+
+          '<div class="mock-interactive-pills">'+pills+'</div>'+
+          '<div style="background:rgba(13,26,42,.75);border-radius:8px;padding:14px;border:1px solid rgba(108,99,255,.28);">'+
+            '<div style="font-size:10px;color:#fff;margin-bottom:7px;display:flex;justify-content:space-between;">'+
+              '<span>📝 '+s.title+'</span><span style="color:var(--cyan);font-size:8.5px;">LIVE SANDBOX</span>'+
+            '</div>'+
+            '<div style="font-size:9.5px;color:#00ff88;">'+s.out+'</div>'+
+            '<div style="font-size:8.5px;color:#8892aa;margin-top:5px;line-height:1.5;">'+s.sub+'</div>'+
+          '</div>'+
+          '<div class="m-insight-row">'+
+            '<div class="m-ins" style="border-left-color:var(--accent);"><div class="m-ins-v">9.2 / 10</div><div class="m-ins-l">Answer Score</div></div>'+
+            '<div class="m-ins" style="border-left-color:var(--cyan);"><div class="m-ins-v">Monaco</div><div class="m-ins-l">Code Auditor</div></div>'+
+            '<div class="m-ins" style="border-left-color:var(--green);"><div class="m-ins-v">Heatmap</div><div class="m-ins-l">Streak Track</div></div>'+
+          '</div>'+
+        '</div>';
+      }
+    },
+    {
+      num:'02',
+      cat:'SIH 2K26 · LegalTech AI',
+      catKeys:['all','ai','fullstack'],
+      title:'Ayur-IP',
+      url:'ayur-ip-frontend.vercel.app',
+      live:'https://ayur-ip-frontend.vercel.app/',
+      github:'https://github.com/ayanpaul14/SIH-2K26',
+      desc:'AI-powered LegalTech and patent intelligence platform built for Smart India Hackathon (SIH) 2K26 to protect Ayurvedic traditional knowledge and accelerate IPR compliance.',
+      highlights:[
+        'Hybrid RAG over Qdrant across classical Ayurvedic texts & India’s TKDL',
+        'Multi-jurisdictional reasoning (Indian Patents Act Sec 3(p)/3(e) & WIPO)',
+        'Bhashini AI Indic translations + automated IPO/WIPO statutory form drafting'
+      ],
+      tags:[
+        {name:'React',icon:'https://cdn.simpleicons.org/react/61dafb'},
+        {name:'Python',icon:'https://cdn.simpleicons.org/python/3776ab'},
+        {name:'Tailwind',icon:'https://cdn.simpleicons.org/tailwindcss/06b6d4'},
+        {name:'Qdrant RAG',icon:''},
+        {name:'Bhashini AI',icon:''},
+        {name:'Vercel',icon:'https://cdn.simpleicons.org/vercel/ffffff'}
+      ],
+      archSteps:[
+        {badge:'01 · HYBRID RAG',text:'Semantic + keyword retrieval across Qdrant & TKDL prior-art corpus'},
+        {badge:'02 · LEGAL ENGINE',text:'Statutory patentability check (Sec 3(p)/3(e) & WIPO rules)'},
+        {badge:'03 · BHASHINI + FORMS',text:'Cached Indic translation + auto-populated IPO/WIPO filing forms'}
+      ],
+      metrics:[
+        {val:'SIH 2K26',lbl:'Hackathon Build'},
+        {val:'Qdrant',lbl:'Hybrid Vector DB'},
+        {val:'Indic',lbl:'Bhashini AI'}
+      ],
+      subStates:{
+        en:{label:'English',query:'Formulation: Curcuma longa + Piper nigrum extract',verdict:'TKDL Match Found · Sec 3(p) Traditional Knowledge Alert'},
+        hi:{label:'हिन्दी (Bhashini)',query:'सूत्रीकरण: हल्दी (Curcuma longa) + काली मिर्च अर्क',verdict:'TKDL मिलान · भारतीय पेटेंट अधिनियम धारा 3(p) समीक्षा'},
+        sa:{label:'संस्कृतम् (Classical)',query:'योगः: हरिद्रा + मरिच कषायः (चरक संहिता संदर्भः)',verdict:'प्राचीन ग्रंथ प्रमाणम् · Prior-Art Citation Linked'}
+      },
+      defaultSub:'en',
+      renderPreview:function(subKey){
+        var s=this.subStates[subKey]||this.subStates.en;
+        var pills=Object.keys(this.subStates).map(function(k){
+          return '<button class="mock-ipill'+(k===subKey?' active':'')+'" data-sub="'+k+'">'+PROJECTS_DATA[1].subStates[k].label+'</button>';
+        }).join('');
+        return '<div class="mock-notmon" style="padding:20px;gap:12px;background:#060c14;">'+
+          '<div class="m-ai-hdr" style="display:flex;justify-content:space-between;align-items:center;">'+
+            '<span style="color:var(--cyan);">AYUR-IP · SIH 2K26 PATENT INTELLIGENCE</span>'+
+            '<span style="color:var(--green);font-size:8px;border:1px solid rgba(0,255,136,.3);padding:2px 7px;border-radius:999px;background:rgba(0,255,136,.06);">TKDL + QDRANT</span>'+
+          '</div>'+
+          '<div class="mock-interactive-pills">'+pills+'</div>'+
+          '<div style="background:rgba(13,26,42,.75);border-radius:8px;padding:14px;border:1px solid rgba(0,212,255,.25);">'+
+            '<div style="font-size:10px;color:#fff;margin-bottom:6px;">🌿 '+s.query+'</div>'+
+            '<div style="font-size:9px;color:#00d4ff;">&gt; '+s.verdict+'</div>'+
+            '<div style="font-size:8.5px;color:#8892aa;margin-top:5px;">Auto-drafted IPO Form-1 &amp; WIPO Prior-Art Dossier ready for export.</div>'+
+          '</div>'+
+          '<div class="m-insight-row">'+
+            '<div class="m-ins" style="border-left-color:var(--cyan);"><div class="m-ins-v">Hybrid RAG</div><div class="m-ins-l">Qdrant + TKDL</div></div>'+
+            '<div class="m-ins" style="border-left-color:var(--accent);"><div class="m-ins-v">Sec 3(p)</div><div class="m-ins-l">Legal Reasoning</div></div>'+
+            '<div class="m-ins" style="border-left-color:var(--green);"><div class="m-ins-v">IPO/WIPO</div><div class="m-ins-l">Auto Forms</div></div>'+
+          '</div>'+
+        '</div>';
+      }
+    },
+    {
+      num:'03',
+      cat:'Multi-Agent RAG System',
+      catKeys:['all','ai','fullstack'],
+      title:'PitchVane',
+      url:'pitch-vane.vercel.app',
+      live:'https://pitch-vane.vercel.app/',
+      github:'https://github.com/ayanpaul14/PitchVane',
+      desc:'Multi-agent RAG startup feasibility desk deploying specialized Market, Competitor, Financial, and Risk agents to evaluate startup concepts with grounded intelligence.',
+      highlights:[
+        '4-Agent orchestration (Market, Competitor, Financial, Risk) via LangGraph',
+        'RAG-grounded market sizing, moat comparison & unit-economics stress test',
+        'Consolidated executive feasibility verdict with actionable risk mitigation'
+      ],
+      tags:[
+        {name:'React',icon:'https://cdn.simpleicons.org/react/61dafb'},
+        {name:'Python',icon:'https://cdn.simpleicons.org/python/3776ab'},
+        {name:'Tailwind',icon:'https://cdn.simpleicons.org/tailwindcss/06b6d4'},
+        {name:'LangGraph',icon:''},
+        {name:'Multi-Agent RAG',icon:''},
+        {name:'Vercel',icon:'https://cdn.simpleicons.org/vercel/ffffff'}
+      ],
+      archSteps:[
+        {badge:'01 · PITCH INGEST',text:'Startup thesis parsed & indexed into RAG context store'},
+        {badge:'02 · 4-AGENT GRAPH',text:'LangGraph runs Market, Competitor, Financial & Risk agents'},
+        {badge:'03 · VERDICT DESK',text:'Synthesized feasibility scorecard + risk mitigation matrix'}
+      ],
+      metrics:[
+        {val:'4 Agents',lbl:'LangGraph Flow'},
+        {val:'RAG',lbl:'Grounded Intel'},
+        {val:'Live',lbl:'Vercel App'}
+      ],
+      subStates:{
+        market:{label:'Market Agent',score:'89%',bar:'#00d4ff',note:'TAM/SAM growth validated at 24% CAGR across B2B SaaS vertical.'},
+        competitor:{label:'Competitor Agent',score:'78%',bar:'#6c63ff',note:'3 direct incumbents mapped; differentiation gap found in workflow automation.'},
+        financial:{label:'Financial Agent',score:'84%',bar:'#00ff88',note:'Healthy LTV:CAC projected (3.8x) with 14-month payback horizon.'},
+        risk:{label:'Risk Agent',score:'72%',bar:'#ff6b35',note:'Flagged cold-start distribution risk; recommended API-first GTM.'}
+      },
+      defaultSub:'market',
+      renderPreview:function(subKey){
+        var s=this.subStates[subKey]||this.subStates.market;
+        var pills=Object.keys(this.subStates).map(function(k){
+          return '<button class="mock-ipill'+(k===subKey?' active':'')+'" data-sub="'+k+'">'+PROJECTS_DATA[2].subStates[k].label+'</button>';
+        }).join('');
+        return '<div class="mock-ml" style="padding:20px;gap:12px;">'+
+          '<div class="m-ml-hdr" style="display:flex;justify-content:space-between;align-items:center;">'+
+            '<span style="color:var(--cyan);">PITCHVANE · MULTI-AGENT FEASIBILITY DESK</span>'+
+            '<span style="color:#00ff88;font-size:8px;border:1px solid rgba(0,255,136,.3);padding:2px 7px;border-radius:999px;">LANGGRAPH</span>'+
+          '</div>'+
+          '<div class="mock-interactive-pills">'+pills+'</div>'+
+          '<div class="m-model-row" style="padding:11px 12px;border:1px solid rgba(108,99,255,.25);">'+
+            '<div class="m-mn" style="color:#fff;">'+s.label+' Confidence</div>'+
+            '<div class="m-bar" style="width:110px;height:5px;"><div class="m-fill" style="width:'+s.score+';background:'+s.bar+';"></div></div>'+
+            '<div class="m-av" style="color:'+s.bar+';font-weight:700;">'+s.score+'</div>'+
+          '</div>'+
+          '<div style="background:rgba(13,26,42,.7);border-radius:8px;padding:12px;border-left:3px solid '+s.bar+';">'+
+            '<div style="font-size:9px;color:'+s.bar+';margin-bottom:4px;">AGENT VERDICT</div>'+
+            '<div style="font-size:9.5px;color:#dbe4f3;line-height:1.55;">'+s.note+'</div>'+
+          '</div>'+
+          '<div class="m-conf">'+
+            '<div class="m-cc hl"><div class="m-cc-v">4 Agents</div><div class="m-cc-l">Parallel RAG</div></div>'+
+            '<div class="m-cc"><div class="m-cc-v">Feasibility</div><div class="m-cc-l">Full Breakdown</div></div>'+
+          '</div>'+
+        '</div>';
+      }
+    },
+    {
+      num:'04',
+      cat:'Computer Vision',
+      catKeys:['all','cv','ai'],
+      title:'WasteAI – Smart Classifier',
+      url:'waste-classifier-abgj.onrender.com',
+      live:'https://waste-classifier-abgj.onrender.com/',
+      github:'https://github.com/ayanpaul14/waste-classifier',
+      desc:'Trained and deployed a MobileNetV3-based image classifier sorting waste into 6 categories in real time with 87.24% test accuracy (90.45% best validation).',
+      highlights:[
+        'Two-phase transfer learning pipeline built with PyTorch & MobileNetV3',
+        'Diagnosed cross-class contamination during 7th-class experiments to protect accuracy',
+        'Flask drag-and-drop inference UI with per-class confidence & low-confidence warnings'
+      ],
+      tags:[
+        {name:'Python',icon:'https://cdn.simpleicons.org/python/3776ab'},
+        {name:'PyTorch',icon:'https://cdn.simpleicons.org/pytorch/ee4c2c'},
+        {name:'MobileNetV3',icon:''},
+        {name:'Flask',icon:'https://cdn.simpleicons.org/flask/ffffff'},
+        {name:'Render',icon:'https://cdn.simpleicons.org/render/00d4ff'}
+      ],
+      archSteps:[
+        {badge:'01 · TRAIN',text:'PyTorch two-phase transfer learning on 6 waste categories'},
+        {badge:'02 · VALIDATE',text:'Per-class confusion audit reaching 90.45% best val / 87.24% test'},
+        {badge:'03 · INFERENCE',text:'Flask REST pipeline + drag-and-drop confidence UI on Render'}
+      ],
+      metrics:[
+        {val:'90.45%',lbl:'Best Validation'},
+        {val:'87.24%',lbl:'Test Accuracy'},
+        {val:'6',lbl:'Waste Classes'}
+      ],
+      subStates:{
+        plastic:{label:'Plastic',conf:'93.8%',sec:'Glass (4.1%)',bar:'#00ff88'},
+        metal:{label:'Metal',conf:'91.2%',sec:'Plastic (5.3%)',bar:'#00d4ff'},
+        paper:{label:'Paper',conf:'89.6%',sec:'Cardboard (7.2%)',bar:'#6c63ff'},
+        organic:{label:'Organic',conf:'94.5%',sec:'Paper (3.0%)',bar:'#00ff88'}
+      },
+      defaultSub:'plastic',
+      renderPreview:function(subKey){
+        var s=this.subStates[subKey]||this.subStates.plastic;
+        var pills=Object.keys(this.subStates).map(function(k){
+          return '<button class="mock-ipill'+(k===subKey?' active':'')+'" data-sub="'+k+'">'+PROJECTS_DATA[3].subStates[k].label+'</button>';
+        }).join('');
+        return '<div class="mock-ml" style="padding:20px;gap:11px;">'+
+          '<div class="m-ml-hdr" style="display:flex;justify-content:space-between;align-items:center;">'+
+            '<span>WASTEAI · TEST INFERENCE SAMPLE</span>'+
+            '<span style="color:var(--green);font-size:8px;">MOBILENETV3</span>'+
+          '</div>'+
+          '<div class="mock-interactive-pills">'+pills+'</div>'+
+          '<div class="m-model-row"><div class="m-mn">Predicted: '+s.label+'</div><div class="m-bar" style="width:95px;"><div class="m-fill" style="width:'+s.conf+';background:'+s.bar+';"></div></div><div class="m-av" style="color:'+s.bar+';">'+s.conf+'</div></div>'+
+          '<div class="m-model-row"><div class="m-mn">Runner-Up: '+s.sec+'</div><div class="m-bar" style="width:95px;"><div class="m-fill" style="width:12%;background:#64748b;"></div></div><div class="m-av">Low</div></div>'+
+          '<div class="m-conf">'+
+            '<div class="m-cc hl"><div class="m-cc-v">90.45%</div><div class="m-cc-l">Best Val Acc</div></div>'+
+            '<div class="m-cc"><div class="m-cc-v">87.24%</div><div class="m-cc-l">Test Acc</div></div>'+
+          '</div>'+
+        '</div>';
+      }
+    },
+    {
+      num:'05',
+      cat:'Full-Stack SaaS',
+      catKeys:['all','fullstack'],
+      title:'SubTrack',
+      url:'subtrack-sooty.vercel.app',
+      live:'https://subtrack-sooty.vercel.app/',
+      github:'https://github.com/ayanpaul14/subscription-manager',
+      desc:'Full-stack subscription manager that tracks recurring renewals, auto-detects receipts via Gmail, and sends smart email reminders 7/3/1 days before billing.',
+      highlights:[
+        'Automated Gmail receipt detection + 7/3/1-day renewal alert workflows',
+        'Spending analytics dashboard, Google OAuth, and user rewards system',
+        'MERN backend paired with Firebase & deployed on Vercel'
+      ],
+      tags:[
+        {name:'React',icon:'https://cdn.simpleicons.org/react/61dafb'},
+        {name:'Node.js',icon:'https://cdn.simpleicons.org/nodedotjs/5fa04e'},
+        {name:'Express',icon:'https://cdn.simpleicons.org/express/ffffff'},
+        {name:'MongoDB',icon:'https://cdn.simpleicons.org/mongodb/47a248'},
+        {name:'Firebase',icon:'https://cdn.simpleicons.org/firebase/ffca28'},
+        {name:'Vercel',icon:'https://cdn.simpleicons.org/vercel/ffffff'}
+      ],
+      archSteps:[
+        {badge:'01 · AUTH + SYNC',text:'Google OAuth + Gmail API auto-detects subscription invoices'},
+        {badge:'02 · SCHEDULER',text:'Node/Express cron evaluates 7/3/1-day renewal alert windows'},
+        {badge:'03 · ANALYTICS',text:'MongoDB spend aggregation + React dashboard on Vercel'}
+      ],
+      metrics:[
+        {val:'7/3/1d',lbl:'Smart Alerts'},
+        {val:'OAuth',lbl:'Google Sign-In'},
+        {val:'Gmail',lbl:'Auto-Detect'}
+      ],
+      subStates:{
+        monthly:{label:'Monthly View',spend:'₹4,230',period:'Monthly spend',n:'₹649/mo',sp:'₹179/mo'},
+        yearly:{label:'Annual View',spend:'₹50,760',period:'Projected yearly',n:'₹7,788/yr',sp:'₹2,148/yr'}
+      },
+      defaultSub:'monthly',
+      renderPreview:function(subKey){
+        var s=this.subStates[subKey]||this.subStates.monthly;
+        var pills=Object.keys(this.subStates).map(function(k){
+          return '<button class="mock-ipill'+(k===subKey?' active':'')+'" data-sub="'+k+'">'+PROJECTS_DATA[4].subStates[k].label+'</button>';
+        }).join('');
+        return '<div class="mock-subtrack" style="padding:20px;gap:11px;">'+
+          '<div class="m-topbar">'+
+            '<span class="m-logo-txt">~/subtrack</span>'+
+            '<span class="m-live-pill"><span class="live-dot"></span>LIVE</span>'+
+          '</div>'+
+          '<div class="mock-interactive-pills">'+pills+'</div>'+
+          '<div class="m-stats">'+
+            '<div class="m-stat-box"><div class="m-sv c-acc">'+s.spend+'</div><div class="m-sl">'+s.period+'</div></div>'+
+            '<div class="m-stat-box"><div class="m-sv c-grn">8</div><div class="m-sl">Active subs</div></div>'+
+            '<div class="m-stat-box"><div class="m-sv c-red">3</div><div class="m-sl">Renewing soon</div></div>'+
+          '</div>'+
+          '<div class="m-list">'+
+            '<div class="m-row"><div class="m-dot" style="background:#6c63ff"></div><div class="m-rn">Netflix Premium</div><div class="m-rp">'+s.n+'</div><span class="m-chip chip-soon">1 day</span></div>'+
+            '<div class="m-row"><div class="m-dot" style="background:#00d4ff"></div><div class="m-rn">Spotify Family</div><div class="m-rp">'+s.sp+'</div><span class="m-chip chip-ok">Active</span></div>'+
+          '</div>'+
+        '</div>';
+      }
+    }
+  ];
+
+  var curIdx=0, curTab='preview', curFilter='all';
+  var subState={};
+  PROJECTS_DATA.forEach(function(p,i){subState[i]=p.defaultSub;});
+
+  var dockItems=document.querySelectorAll('.pj-dock-item');
+  var filterBtns=document.querySelectorAll('.pj-filter-btn');
+  var viewBtns=document.querySelectorAll('.pj-view-btn');
+  var frameTabs=document.querySelectorAll('.pj-ftab');
+  var stageGrid=document.getElementById('pjStageGrid');
+  var browserBody=document.getElementById('pjBrowserBody');
+  var pjDock=document.getElementById('pjDock');
+  var pjSpotlight=document.getElementById('pjSpotlight');
+  var pjGrid=document.getElementById('pjGrid');
+  var gridCards=document.querySelectorAll('.pj-card');
+
+  function renderFrameBody(){
+    var p=PROJECTS_DATA[curIdx];
+    if(curTab==='preview'){
+      browserBody.innerHTML=p.renderPreview(subState[curIdx]);
+      browserBody.querySelectorAll('.mock-ipill').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          subState[curIdx]=btn.getAttribute('data-sub');
+          renderFrameBody();
+        });
+      });
+    }else{
+      var stepsHtml=p.archSteps.map(function(st){
+        return '<div class="pj-arch-step"><span class="pj-arch-badge">'+st.badge+'</span><span>'+st.text+'</span></div>';
+      }).join('');
+      var metHtml=p.metrics.map(function(m){
+        return '<div class="pj-am-box"><div class="pj-am-val">'+m.val+'</div><div class="pj-am-lbl">'+m.lbl+'</div></div>';
+      }).join('');
+      browserBody.innerHTML='<div class="pj-arch-panel"><div class="pj-arch-flow">'+stepsHtml+'</div><div class="pj-arch-metrics">'+metHtml+'</div></div>';
+    }
+  }
+
+  function renderProject(idx,animate){
+    curIdx=(idx+PROJECTS_DATA.length)%PROJECTS_DATA.length;
+    var p=PROJECTS_DATA[curIdx];
+    var apply=function(){
+      document.getElementById('pjGhostNum').textContent=p.num;
+      document.getElementById('pjUrlBar').textContent=p.url;
+      document.getElementById('pjCatPill').textContent=p.cat;
+      document.getElementById('pjSpotTitle').textContent=p.title;
+      document.getElementById('pjSpotDesc').textContent=p.desc;
+      document.getElementById('pjLiveBtn').href=p.live;
+      document.getElementById('pjGitBtn').href=p.github;
+      document.getElementById('pjCounterCur').textContent=p.num;
+      document.getElementById('pjSpotHighlights').innerHTML=p.highlights.map(function(h){
+        return '<li>'+h+'</li>';
+      }).join('');
+      document.getElementById('pjIconStrip').innerHTML=p.tags.map(function(t){
+        var img=t.icon?'<img src="'+t.icon+'" alt="'+t.name+'">':'';
+        return '<span class="pj-ico-badge">'+img+t.name+'</span>';
+      }).join('');
+      dockItems.forEach(function(d,i){d.classList.toggle('active',i===curIdx);});
+      renderFrameBody();
+    };
+    if(animate){
+      stageGrid.classList.add('switching');
+      setTimeout(function(){apply();stageGrid.classList.remove('switching');},160);
+    }else{
+      apply();
+    }
+  }
+
+  dockItems.forEach(function(item){
+    item.addEventListener('click',function(){
+      var idx=parseInt(item.getAttribute('data-index'),10);
+      if(idx!==curIdx)renderProject(idx,true);
+    });
+  });
+
+  frameTabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      curTab=tab.getAttribute('data-tab');
+      frameTabs.forEach(function(t){t.classList.toggle('active',t===tab);});
+      renderFrameBody();
+    });
+  });
+
+  function getVisibleIndices(){
+    var arr=[];
+    PROJECTS_DATA.forEach(function(p,i){
+      if(curFilter==='all'||p.catKeys.indexOf(curFilter)!==-1)arr.push(i);
+    });
+    return arr.length?arr:[0];
+  }
+
+  document.getElementById('pjPrevBtn').addEventListener('click',function(){
+    var vis=getVisibleIndices();
+    var pos=vis.indexOf(curIdx);
+    var next=pos===-1?vis[0]:vis[(pos-1+vis.length)%vis.length];
+    renderProject(next,true);
+  });
+  document.getElementById('pjNextBtn').addEventListener('click',function(){
+    var vis=getVisibleIndices();
+    var pos=vis.indexOf(curIdx);
+    var next=pos===-1?vis[0]:vis[(pos+1)%vis.length];
+    renderProject(next,true);
+  });
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      curFilter=btn.getAttribute('data-filter');
+      filterBtns.forEach(function(b){b.classList.toggle('active',b===btn);});
+      dockItems.forEach(function(d){
+        var cats=d.getAttribute('data-cat').split(' ');
+        d.classList.toggle('hidden-filter',curFilter!=='all'&&cats.indexOf(curFilter)===-1);
+      });
+      gridCards.forEach(function(c){
+        var cats=c.getAttribute('data-cat').split(' ');
+        c.classList.toggle('hidden-filter',curFilter!=='all'&&cats.indexOf(curFilter)===-1);
+      });
+      var vis=getVisibleIndices();
+      if(vis.indexOf(curIdx)===-1)renderProject(vis[0],true);
+    });
+  });
+
+  viewBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var view=btn.getAttribute('data-view');
+      viewBtns.forEach(function(b){b.classList.toggle('active',b===btn);});
+      var isGrid=view==='grid';
+      pjGrid.classList.toggle('active',isGrid);
+      pjSpotlight.classList.toggle('hidden',isGrid);
+      pjDock.classList.toggle('hidden',isGrid);
+    });
+  });
+
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    var sec=document.getElementById('projects');
+    if(!sec)return;
+    var rect=sec.getBoundingClientRect();
+    if(rect.top<window.innerHeight*.75 && rect.bottom>window.innerHeight*.25){
+      var vis=getVisibleIndices();
+      var pos=vis.indexOf(curIdx);
+      var next=e.key==='ArrowRight'?vis[(pos+1)%vis.length]:vis[(pos-1+vis.length)%vis.length];
+      renderProject(next,true);
+    }
+  });
+
+  /* Subtle 3D tilt on browser mockup (desktop only) */
+  var deviceWrap=document.getElementById('pjDeviceWrap');
+  var browserEl=document.getElementById('pjBrowser');
+  if(deviceWrap && browserEl && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    deviceWrap.addEventListener('mousemove',function(e){
+      var r=deviceWrap.getBoundingClientRect();
+      var x=((e.clientX-r.left)/r.width-.5)*8;
+      var y=((e.clientY-r.top)/r.height-.5)*-8;
+      browserEl.style.transform='rotateX('+y.toFixed(2)+'deg) rotateY('+x.toFixed(2)+'deg)';
+    });
+    deviceWrap.addEventListener('mouseleave',function(){
+      browserEl.style.transform='rotateX(0deg) rotateY(0deg)';
+    });
+  }
+
+  renderProject(0,false);
+})();
+
 /* ── Custom cursor (Desktop only) ── */
 var cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
 if(cur && ring && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
   var mx2=0,my2=0,rx=0,ry=0;
   document.addEventListener('mousemove',function(e){mx2=e.clientX;my2=e.clientY;cur.style.left=mx2+'px';cur.style.top=my2+'px';});
   (function animC(){rx+=(mx2-rx)*.12;ry+=(my2-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animC);})();
-  document.querySelectorAll('a,button,.pj-card,.sk-card,.edu-card').forEach(function(el){
+  document.querySelectorAll('a,button,.pj-card,.sk-card,.edu-card,.pj-dock-item').forEach(function(el){
     el.addEventListener('mouseenter',function(){cur.style.width='20px';cur.style.height='20px';ring.style.width='58px';ring.style.height='58px';});
     el.addEventListener('mouseleave',function(){cur.style.width='12px';cur.style.height='12px';ring.style.width='38px';ring.style.height='38px';});
   });
